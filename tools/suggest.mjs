@@ -1,7 +1,8 @@
 // Builds the autocomplete list from the bundled text: terms of one to three words used on many pages, and every 10 CFR section title.
 // usage: node suggest.mjs WWW_DATA_DIR   Run after any refresh of the regulations or documents.
 import fs from 'fs';
-const [,, D] = process.argv, J = p => JSON.parse(fs.readFileSync(`${D}/${p}`, 'utf8')), SCOPE = { cfr:1, NUREG:2, IP:4, IMC:8, RG:16 };
+import { BOXES, boxDocs } from '../www/toolbox.js';
+const [,, D] = process.argv, J = p => JSON.parse(fs.readFileSync(`${D}/${p}`, 'utf8')), SCOPE = { cfr:1, NUREG:2, IP:4, IMC:8, RG:16, MD:32, OTH:64, ENF:128, ALG:256, RIS:512, EGM:1024 };
 const STOP = new Set('a about above according after all also although among an and another any appropriate are as at based be because been before being below between both but by can could did do does due during each either etc following for from had has have having he her his how however i if in into is it its made make may me might more must my no nor not of on one only or other otherwise our per please see shall she should since so some such than that the their them then there therefore these they this those three through to two under unless until up upon use used using via was we were what when where whether which while who why will with within without would yes you your'.split(' '));
 const seen = new Map(), src = new Map(), sections = [];
 function add(text, scope, doc) {
@@ -12,7 +13,8 @@ function add(text, scope, doc) {
   for (const g of page) { const e = seen.get(g) || [0, 0]; e[0]++; e[1] |= scope; seen.set(g, e); if (!src.has(g)) src.set(g, new Set()); src.get(g).add(doc); }
 }
 for (const p of J('cfr/index.json').parts) for (const s of J(`cfr/part-${p.n}.json`).sections) { sections.push([p.n, s.id, s.head]); add((s.head + ' . ' + s.html.replace(/<\/?(i|em|b|strong|sup|sub|a|span)\b[^>]*>/g, '').replace(/<[^>]+>/g, ' . ')).replace(/&[a-z#0-9]+;/g, ' '), SCOPE.cfr, 'p' + p.n); }
-for (const d of J('docs/index.json').docs) for (const t of J(`docs/${d.id}.json`).pages) add(t, SCOPE[d.type], d.id);
+const tags = BOXES.map(b => [SCOPE[b.id], boxDocs(b.id)]);
+for (const d of J('docs/index.json').docs) for (const t of J(`docs/${d.id}.json`).pages) add(t, tags.reduce((m, [bit, L]) => L.has(d.id) ? m | bit : m, SCOPE[d.type]), d.id);
 // A term must be common, and spread over several documents, so one document's page headers do not fill the list.
 let L = [...seen].filter(([g, [c]]) => { const n = g.split(' ').length; return g.length > 3 && src.get(g).size >= 5 && c >= [0, 15, 14, 14][n]; });
 // Drop "radiation safety" cut out of "radiation safety officer" when it hardly ever stands alone.

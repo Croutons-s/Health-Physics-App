@@ -45,8 +45,10 @@ public class MainActivity extends Activity {
       }
       @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
         if (HOST.equals(r.getUrl().getHost())) return false;
-        if (r.hasGesture() && "https".equals(r.getUrl().getScheme()))
-          try { startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, r.getUrl())); } catch (android.content.ActivityNotFoundException e) { /* no browser */ }
+        // ACTION_DIAL only fills in the number. The user still presses Call, so no phone permission is needed.
+        String how = r.getUrl().getScheme(); how = "https".equals(how) ? android.content.Intent.ACTION_VIEW : "tel".equals(how) ? android.content.Intent.ACTION_DIAL : "mailto".equals(how) ? android.content.Intent.ACTION_SENDTO : null;
+        if (r.hasGesture() && how != null)
+          try { startActivity(new android.content.Intent(how, r.getUrl())); } catch (android.content.ActivityNotFoundException e) { /* no app for it, such as a tablet without a dialer */ }
         return true;
       }
     });
@@ -74,6 +76,7 @@ public class MainActivity extends Activity {
     return "application/octet-stream";
   }
   @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); web.saveState(b); }
-  @Override public void onBackPressed() { if (web.canGoBack()) web.goBack(); else super.onBackPressed(); }
+  /** Back closes the menu first, if it is open. */
+  @Override public void onBackPressed() { web.evaluateJavascript("!!(window.closeMenu&&closeMenu())", r -> { if ("true".equals(r)) return; if (web.canGoBack()) web.goBack(); else finish(); }); }
   @Override protected void onDestroy() { if (web.getParent() != null) ((android.view.ViewGroup) web.getParent()).removeView(web); web.destroy(); super.onDestroy(); }
 }
