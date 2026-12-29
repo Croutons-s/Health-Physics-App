@@ -1,4 +1,5 @@
 import * as D from './decay.js';
+import { check } from './check.js';
 const $ = (s, r = document) => r.querySelector(s), main = $('#main');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
 const cache = new Map();
@@ -96,8 +97,8 @@ async function isotope(id) {
 
 /* 10 CFR */
 async function cfr() {
-  title('10 CFR'); const I = await json('data/cfr/index.json');
-  main.innerHTML = `<p class="mute">eCFR text current as of ${esc(I.date)}</p><ul class="list">${I.parts.map(p => `<li><a href="#/cfr/${p.n}"><span><strong>Part ${p.n}</strong> ${esc(p.title)}</span></a></li>`).join('')}</ul>`;
+  title('10 CFR'); const I = await json('data/cfr/index.json'), u = await updates(), ch = new Set((u?.cfr || []).map(c => c.part)), ban = await uBanner();
+  main.innerHTML = `<p class="mute">eCFR text current as of ${esc(I.date)}</p>${ban}<ul class="list">${I.parts.map(p => `<li><a href="#/cfr/${p.n}"><span><strong>Part ${p.n}</strong> ${esc(p.title)}</span>${ch.has(p.n) ? '<span class="new">Changed</span>' : ''}</a></li>`).join('')}</ul>`;
 }
 async function cfrPart(n) {
   const P = await json(`data/cfr/part-${n}.json`); title('Part ' + n, 1); let g = null;
@@ -109,8 +110,9 @@ async function cfrPart(n) {
 }
 async function cfrSec(n, id, q) {
   const P = await json(`data/cfr/part-${n}.json`), I = await json('data/cfr/index.json'), i = P.sections.findIndex(s => s.id === id), s = P.sections[i]; if (!s) return cfrPart(n);
+  const chg = ((await updates())?.cfr || []).find(c => c.part === n && c.id === id);
   title(/^[\d.]+[a-z]?$/.test(id) ? '§ ' + id : id, 1); const nb = (x, l) => x ? `<a class="b" href="#/cfr/${n}/${encodeURIComponent(x.id)}">${l} ${esc(x.id)}</a>` : '<span></span>';
-  main.innerHTML = `<article class="cfr"><h2>${esc(s.head)}</h2>${s.html}</article><p class="row">${nb(P.sections[i - 1], '‹')}<span style="text-align:right">${nb(P.sections[i + 1], '›')}</span></p><p class="mute">eCFR, current as of ${esc(I.date)}</p>`;
+  main.innerHTML = `${chg ? `<p class="result warn">${chg.removed ? 'Removed from' : 'Changed in'} the eCFR ${cday(chg.date)}. The text below is the older version. <a href="#/updates">See updates</a></p>` : ''}<article class="cfr"><h2>${esc(s.head)}</h2>${s.html}</article><p class="row">${nb(P.sections[i - 1], '‹')}<span style="text-align:right">${nb(P.sections[i + 1], '›')}</span></p><p class="mute">eCFR, current as of ${esc(I.date)}</p>`;
   document.querySelectorAll('.cfr img').forEach(m => { const w = document.createElement('div'); w.className = 'fig'; m.replaceWith(w); w.append(m); m.onclick = () => w.classList.toggle('big'); });
   if (q?.startsWith('appb-')) document.getElementById(q)?.scrollIntoView(); else if (q) highlight($('.cfr'), q);
 }
@@ -123,23 +125,33 @@ function highlight(root, q) {
   first?.scrollIntoView({ block: 'center' });
 }
 
-/* NUREG */
-async function nureg() {
-  title('NUREG-1556'); const I = await json('data/nureg/index.json');
-  main.innerHTML = `<p class="mute">Consolidated Guidance About Materials Licenses. ${new Set(I.vols.map(v => v.vol)).size} volumes, plus a supplement to Volume 2. Collected ${esc(I.date)}.</p><ul class="list">${I.vols.map(v => `<li><a href="#/nureg/${v.id}"><span><strong>Vol. ${v.vol}${v.rev ? `, Rev. ${v.rev}` : ''}</strong> ${esc(v.title)}</span><span>${esc(v.date || '')}</span></a></li>`).join('')}</ul>`;
+/* Documents */
+const TYPES = { NUREG:'NUREG', IP:'Inspection Procedures (IP)', IMC:'Inspection Manual Chapters (IMC)', RG:'Regulatory Guides' }, SHORT = { NUREG:'NUREG', IP:'IP', IMC:'IMC', RG:'Reg Guide' };
+const SERIES = { 'NUREG-1556':'NUREG-1556, Materials Licenses', 'NUREG-1757':'NUREG-1757, Decommissioning', 'NUREG-2155':'NUREG-2155, Part 37 Security' };
+async function docs() {
+  title('Documents'); const I = await json('data/docs/index.json'), nw = new Set(((await updates())?.docs || []).map(d => d.id)), ban = await uBanner(); let type = store.get('dtype', 'all');
+  main.innerHTML = `<div class="chips" role="group" aria-label="Document type">${['all', ...Object.keys(TYPES)].map(k => `<button class="b" data-k="${k}">${k === 'all' ? 'All' : SHORT[k]}</button>`).join('')}</div><input id="q" type="search" placeholder="Filter by number or title" aria-label="Filter documents">${ban}<div id="r"></div><p class="mute">${I.docs.length} documents from nrc.gov, collected ${esc(I.date)}. <a href="#/about">Sources</a></p>`;
+  const go = () => { const w = $('#q').value.toLowerCase().split(/\s+/).filter(Boolean); let h = '', g = null;
+    for (const k of Object.keys(TYPES)) { if (type !== 'all' && type !== k) continue; const L = I.docs.filter(d => d.type === k && w.every(x => (d.label + ' ' + d.title).toLowerCase().includes(x))); if (!L.length) continue;
+      h += `<h2>${TYPES[k]}</h2>`; g = null; let open = false;
+      for (const d of L) { const ser = k === 'NUREG' ? d.label.slice(0, 10) : ''; if (ser !== g) { h += (open ? '</ul>' : '') + (ser ? `<h3>${SERIES[ser] || ser}</h3>` : '') + '<ul class="list">'; g = ser; open = true; }
+        h += `<li><a href="#/doc/${d.id}"><span><strong>${esc(k === 'NUREG' ? d.label.replace(/^NUREG-1\d+ /, '') : d.label)}</strong> ${esc(d.title)}</span>${nw.has(d.id) ? '<span class="new">Newer version</span>' : `<span>${esc(d.date || '')}</span>`}</a></li>`; }
+      h += '</ul>'; }
+    $('#r').innerHTML = h || '<p>No document matches.</p>'; document.querySelectorAll('.chips button').forEach(b => { b.classList.toggle('on', b.dataset.k === type); b.setAttribute('aria-pressed', b.dataset.k === type); }); };
+  $('#q').oninput = go; $('.chips').onclick = e => { const b = e.target.closest('button'); if (b) { type = b.dataset.k; store.set('dtype', type); go(); } }; go();
 }
 let pdfjs;
-async function nuregVol(id, page, q) {
-  const I = await json('data/nureg/index.json'), v = I.vols.find(x => x.id === id); if (!v) return nureg();
-  title(`Vol. ${v.vol}${v.rev ? ` Rev. ${v.rev}` : ''} ${v.title}`, 1); const tok = route.tok;
-  main.innerHTML = `<div class="pdfbar"><input id="pg" inputmode="numeric" aria-label="Page"><span class="mute">of ${v.sizes.length}</span><button class="b" id="toc">Contents</button><button class="b" id="zo" aria-label="Zoom out">−</button><button class="b" id="zi" aria-label="Zoom in">+</button></div><div id="tocl" hidden></div><div id="pages"></div>`;
+async function docPage(id, page) {
+  const I = await json('data/docs/index.json'), v = I.docs.find(x => x.id === id); if (!v) return docs();
+  title(`${v.label.replace('NUREG-1556 ', '')} ${v.title}`, 1); const tok = route.tok, nv = ((await updates())?.docs || []).some(d => d.id === id);
+  main.innerHTML = `<div class="pdfbar"><input id="pg" inputmode="numeric" aria-label="Page"><span class="mute">of ${v.sizes.length}</span><button class="b" id="toc">Contents</button><button class="b" id="zo" aria-label="Zoom out">−</button><button class="b" id="zi" aria-label="Zoom in">+</button>${nv ? '<a class="old" href="#/updates">The NRC lists a newer PDF for this document</a>' : ''}</div><div id="tocl" hidden></div><div id="pages"></div>`;
   const box = $('#pages'), base = main.clientWidth - 28; let z = store.get('zoom', 1), cur = 1;
   if (v.toc.length) $('#tocl').innerHTML = `<ul class="list">${v.toc.map(([l, t, p]) => `<li><a data-p="${p}" href="#" style="padding-left:${14 + l * 14}px"><span>${esc(t)}</span><span>${p}</span></a></li>`).join('')}</ul>`; else $('#toc').hidden = true;
   box.innerHTML = v.sizes.map((_, i) => `<div class="page" data-p="${i + 1}"></div>`).join(''); const pages = [...box.children];
   const layout = () => { pages.forEach((d, i) => { const [w, h] = v.sizes[i]; d.style.width = base * z + 'px'; d.style.height = base * z * h / w + 'px'; d.replaceChildren(); d.r = 0; }); };
   const goTo = p => { cur = Math.min(Math.max(1, p | 0), pages.length); main.scrollTop = pages[cur - 1].offsetTop - 64; $('#pg').value = cur; };
   if (!pdfjs) { const m = await import('./lib/pdf.min.mjs'); globalThis.pdfjsWorker = await import('./lib/pdf.worker.min.mjs'); pdfjs = m; }
-  const buf = await (await fetch('data/nureg/' + v.file)).arrayBuffer(); if (tok !== route.tok) return;
+  const buf = await (await fetch('data/docs/' + v.file)).arrayBuffer(); if (tok !== route.tok) return;
   const doc = await pdfjs.getDocument({ data: buf, cMapUrl: 'lib/cmaps/', cMapPacked: true, standardFontDataUrl: 'lib/standard_fonts/', isEvalSupported: false }).promise;
   if (tok !== route.tok) return doc.destroy(); cleanup = () => { io.disconnect(); main.onscroll = null; doc.destroy(); };
   const draw = async d => { const my = d.r = Symbol(), pg = await doc.getPage(+d.dataset.p); if (d.r !== my) return;
@@ -155,10 +167,43 @@ async function nuregVol(id, page, q) {
   main.onscroll = () => { const y = main.scrollTop + 100; let lo = 0, hi = pages.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (pages[m].offsetTop <= y) lo = m; else hi = m - 1; } if (cur !== lo + 1) { cur = lo + 1; if (document.activeElement !== $('#pg')) $('#pg').value = cur; store.set('pg-' + id, cur); } };
 }
 
+/* Update check */
+const WEEK = 7 * 864e5, day = t => new Date(t).toLocaleDateString([], { dateStyle: 'medium' }), cday = d => day(d + 'T12:00');
+const stamp = async () => { const [d, c] = await Promise.all([json('data/docs/index.json'), json('data/cfr/index.json')]); return d.date + ' ' + c.date; };
+const updates = async () => { const u = store.get('upd', null); return u && u.data === await stamp() ? u : null; };   // results from an older install are dropped
+let running = null, progress = '';
+function runCheck() {
+  return running ||= (async () => { try {
+    const W = await json('data/docs/watch.json'), old = await updates(), get = async u => { const r = await fetch('/net?u=' + encodeURIComponent(u)); if (!r.ok) throw Error('No answer'); return r.text(); };
+    const r = await check(get, W, (n, t) => { progress = `Checking ${n} of ${t}`; const e = $('#ustat'); if (e) e.textContent = progress; });
+    if (r.failed.length > W.sources.length) return { offline: true };
+    const keep = (o, n, k) => [...n, ...(o || []).filter(x => !n.some(y => k(x) === k(y)))];   // a failed page must not hide an earlier finding
+    const u = { data: await stamp(), at: Date.now(), docs: keep(old?.docs, r.docs, x => x.name + (x.ml || x.note)), cfr: r.failed.includes('10 CFR') ? old?.cfr || [] : r.cfr, failed: r.failed };
+    store.set('upd', u); return u;
+  } finally { running = null; progress = ''; } })();
+}
+const uCount = u => u ? u.docs.length + new Set(u.cfr.map(c => c.part)).size : 0;
+const uBanner = async () => { const u = await updates(), n = uCount(u); return n ? `<p class="result warn"><a href="#/updates">${n} update${n > 1 ? 's' : ''} available from the NRC or eCFR</a></p>` : `<p class="mute"><a href="#/updates">Check for updates</a>${u ? `, last checked ${day(u.at)}` : ''}</p>`; };
+async function updatesPage(msg = '') {
+  title('Updates', 1); const u = await updates(), I = await json('data/docs/index.json'), C = await json('data/cfr/index.json'), n = uCount(u), parts = u ? [...new Set(u.cfr.map(c => c.part))] : [];
+  main.innerHTML = `<p>This app holds NRC documents collected ${cday(I.date)} and 10 CFR text current as of ${cday(C.date)}.</p>
+  <button class="b on" id="go"${running ? ' disabled' : ''}>Check now</button> <span id="ustat" class="mute" aria-live="polite">${esc(progress || msg || (u ? 'Last checked ' + day(u.at) : 'Not checked yet'))}</span>
+  <label class="tick"><input type="checkbox" id="auto"${store.get('auto', true) ? ' checked' : ''}> Check weekly when I open the app and have service</label>
+  ${u && !n && !u.failed.length ? '<div class="result"><b>Everything is current</b>No newer versions were listed.</div>' : ''}${u && !n && u.failed.length ? '<div class="result warn">No newer versions found, but not everything could be checked.</div>' : ''}
+  ${u?.docs.length ? `<h2>Documents</h2><ul class="list">${u.docs.map(d => `<li><a class="hit" href="${esc(d.url)}"><strong>${esc(d.name)}</strong><small>${d.ml ? `New PDF on nrc.gov, ${esc(d.ml)}` : esc(d.note)}</small></a></li>`).join('')}</ul>` : ''}
+  ${parts.length ? `<h2>10 CFR</h2>${parts.map(p => { const L = u.cfr.filter(c => c.part === p); return `<details><summary><strong>Part ${p}</strong>, ${L.length} section${L.length > 1 ? 's' : ''} changed</summary><ul class="list">${L.map(c => `<li><a class="hit" href="https://www.ecfr.gov/current/title-10/${/^\d+\.\d/.test(c.id) ? 'section-' + esc(c.id) : 'part-' + p}"><strong>${esc(c.name)}</strong><small>${c.removed ? 'Removed' : 'Changed'} ${cday(c.date)}</small></a></li>`).join('')}</ul></details>`; }).join('')}` : ''}
+  ${n ? '<p class="mute">Links open the current version in your browser. The copies in this app stay as they are until you install a newer version of the app.</p>' : ''}
+  ${u?.failed.length ? `<details><summary>${u.failed.length} could not be checked</summary><p>${u.failed.map(esc).join('<br>')}</p></details>` : ''}`;
+  $('#auto').onchange = e => store.set('auto', e.target.checked);
+  const tok = route.tok, wait = () => { $('#go').disabled = true; $('#ustat').textContent = progress || 'Checking'; runCheck().then(r => { if (tok === route.tok) updatesPage(r.offline ? 'No connection. Try again when you have service.' : ''); }, e => { if (tok === route.tok) updatesPage('The check failed: ' + e.message); }); };
+  $('#go').onclick = wait; if (running) wait();
+}
+setTimeout(async () => { const u = await updates().catch(() => null); if (store.get('auto', true) && !(u && Date.now() - u.at < WEEK)) runCheck().then(r => { if (!r.offline && /^#\/(docs|cfr|updates)$/.test(location.hash)) route(); }, () => {}); }, 4000);
+
 /* Search across everything */
 async function search(q0 = '') {
   title('Search'); main.innerHTML = `<form id="f" class="row"><input id="q" type="search" placeholder="Leak test, 20.1301, survey meter" aria-label="Search regulations and guidance" value="${esc(q0)}"><button class="b u">Search</button></form>
-  <label for="in">Search in</label><select id="in">${opts([['all','10 CFR and NUREG-1556'],['cfr','10 CFR only'],['nureg','NUREG-1556 only']], store.get('in', 'all'))}</select><div id="r"></div>`;
+  <label for="in">Search in</label><select id="in">${opts([['all','Everything'],['cfr','10 CFR'],...Object.entries(TYPES)], store.get('in', 'all'))}</select><div id="r"></div>`;
   $('#f').onsubmit = e => { e.preventDefault(); $('#q').blur(); store.set('in', $('#in').value); const h = '#/search/' + encodeURIComponent($('#q').value.trim()); if (location.hash === h) route(); else location.hash = h; };
   $('#in').onchange = () => { store.set('in', $('#in').value); if (q0) route(); };
   if (!q0) return; const tok = route.tok, r = $('#r'), where = $('#in').value, q = q0.toLowerCase().replace(/^§\s*/, ''), terms = q.split(/\s+/); r.innerHTML = '<p class="mute">Searching…</p>';
@@ -168,27 +213,27 @@ async function search(q0 = '') {
   const rank = t => { for (const a of alts) { const i = at(t, a); if (i >= 0) return [i, 2, a]; } if (same) return null; let f = -1; for (const w of terms) { const j = t.indexOf(w); if (j < 0) return null; if (f < 0) f = j; } return [f, 1]; };
   const snip = (t, i) => (i > 60 ? '…' : '') + esc(t.slice(Math.max(0, i - 60), i + 140)) + '…'; let html = '', total = 0;
   const block = (h, hits) => { if (!hits.length) return; total += hits.length; hits.sort((a, b) => b.s - a.s); html += `<details${total < 40 ? ' open' : ''}><summary><strong>${h}</strong> (${hits.length})</summary><ul class="list">${hits.slice(0, 50).map(x => `<li><a class="hit" href="${x.u}"><strong>${esc(x.h)}</strong><small>${x.t}</small></a></li>`).join('')}</ul>${hits.length > 50 ? `<p class="mute">Showing the best 50 of ${hits.length}. Add a word to narrow it.</p>` : ''}</details>`; r.innerHTML = html; };
-  if (where !== 'nureg') for (const p of (await json('data/cfr/index.json')).parts) { const P = await json(`data/cfr/part-${p.n}.json`); if (tok !== route.tok) return; const hits = [];
+  if (where === 'all' || where === 'cfr') for (const p of (await json('data/cfr/index.json')).parts) { const P = await json(`data/cfr/part-${p.n}.json`); if (tok !== route.tok) return; const hits = [];
     for (const s of P.sections) { s.text ||= (s.head + ' ' + new DOMParser().parseFromString(s.html.replace(/<(\/p|\/td|\/h\d|br)/g, ' <$1'), 'text/html').body.textContent).replace(/\s+/g, ' '); s.low ||= s.text.toLowerCase(); const m = rank(s.low); if (m) hits.push({ s: m[1] + (m[0] < s.head.length ? 2 : 0), h: s.head, u: `#/cfr/${p.n}/${encodeURIComponent(s.id)}/${encodeURIComponent(m[2] || q)}`, t: snip(s.text, m[0]) }); }
     block('10 CFR Part ' + p.n, hits); }
-  if (where !== 'cfr') for (const v of (await json('data/nureg/index.json')).vols) { const T = await json(`data/nureg/${v.id}.json`); if (tok !== route.tok) return; T.low ||= T.pages.map(x => x.toLowerCase()); const hits = [];
-    T.low.forEach((t, i) => { const m = rank(t); if (m) hits.push({ s: m[1], h: 'Page ' + (i + 1), u: `#/nureg/${v.id}/${i + 1}`, t: snip(T.pages[i], m[0]) }); });
-    block(`NUREG-1556 Vol. ${v.vol} ${esc(v.title)}`, hits); }
+  if (where !== 'cfr') for (const v of (await json('data/docs/index.json')).docs) { if (where !== 'all' && where !== v.type) continue; const T = await json(`data/docs/${v.id}.json`); if (tok !== route.tok) return; T.low ||= T.pages.map(x => x.toLowerCase()); const hits = [];
+    T.low.forEach((t, i) => { const m = rank(t); if (m) hits.push({ s: m[1], h: 'Page ' + (i + 1), u: `#/doc/${v.id}/${i + 1}`, t: snip(T.pages[i], m[0]) }); });
+    block(`${esc(v.label)} ${esc(v.title)}`, hits); }
   r.innerHTML = html || '<p>Nothing matches. Try fewer or different words.</p>';
 }
 async function about() {
-  title('Sources', 1); const N = await nuc(); let c = {}, n = {}; try { c = await json('data/cfr/index.json'); n = await json('data/nureg/index.json'); } catch {}
+  title('Sources', 1); const N = await nuc(); let c = {}, n = {}; try { c = await json('data/cfr/index.json'); n = await json('data/docs/index.json'); } catch {}
   main.innerHTML = `<h2>Decay data</h2><p>${esc(N.source)}. Calculations use these values. The isotope page also shows the ENSDF half-life where there is one, from ${esc(N.ensdf)}. The two can differ, so check which half-life your procedures or source certificate use.</p>
-  <h2>10 CFR</h2><p>Text from the Electronic Code of Federal Regulations (ecfr.gov), current as of ${esc(c.date)}. The Part 20 Appendix B tables are from the 2026 annual edition. Not updated automatically.</p><h2>NUREG-1556</h2><p>Published NRC documents from nrc.gov, collected ${esc(n.date)}.</p>
-  <p>Unofficial reference copies. Confirm against the current regulation and your license conditions before relying on them for compliance.</p><details><summary>Decay data licence</summary><pre style="white-space:pre-wrap">${esc(await (await fetch('data/LICENSE-ICRP-107.txt')).text())}</pre></details>`;
+  <h2>10 CFR</h2><p>Text from the Electronic Code of Federal Regulations (ecfr.gov), current as of ${esc(c.date)}. The Part 20 Appendix B tables are from the 2026 annual edition. Not updated automatically.</p><h2>NRC documents</h2><p>NUREGs, inspection procedures, inspection manual chapters and regulatory guides as published on nrc.gov, collected ${esc(n.date)}. Not updated automatically.</p>
+  <p>Unofficial reference copies. Confirm against the current regulation and your license conditions before relying on them for compliance.</p><p class="mute">HP Field Reference 1.1</p><details><summary>Decay data licence</summary><pre style="white-space:pre-wrap">${esc(await (await fetch('data/LICENSE-ICRP-107.txt')).text())}</pre></details>`;
 }
 
 let cleanup = null; window.appReady = true;
 async function route() {
   route.tok = Symbol(); const tok = route.tok; cleanup?.(); cleanup = null; main.onscroll = null; main.scrollTop = 0;
   const [, a = 'decay', b, c, d] = location.hash.split('/').map(decodeURIComponent);
-  const tab = { isotope:'isotopes', about:'isotopes' }[a] || a; document.querySelectorAll('nav a').forEach(x => x.classList.toggle('on', x.hash === '#/' + tab));
-  try { await ({ decay: () => decay(b), isotopes, isotope: () => isotope(b), cfr: () => c ? cfrSec(b, c, d) : b ? cfrPart(b) : cfr(), nureg: () => b ? nuregVol(b, +c) : nureg(), search: () => search(b), about }[a] || (() => decay()))(); }
+  const tab = { isotope:'isotopes', about:'docs', updates:'docs', doc:'docs' }[a] || a; document.querySelectorAll('nav a').forEach(x => x.classList.toggle('on', x.hash === '#/' + tab));
+  try { await ({ decay: () => decay(b), isotopes, isotope: () => isotope(b), cfr: () => c ? cfrSec(b, c, d) : b ? cfrPart(b) : cfr(), docs, doc: () => docPage(b, +c), search: () => search(b), updates: () => updatesPage(), about }[a] || (() => decay()))(); }
   catch (e) { if (tok === route.tok) main.innerHTML = `<div class="result err">This could not be opened: ${esc(e.message)}</div>`; console.error(e); }
 }
 $('#back').onclick = () => history.back(); addEventListener('hashchange', route); route();

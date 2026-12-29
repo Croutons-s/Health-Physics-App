@@ -13,4 +13,4 @@ def f(v):
             if len(o)>len(t): J['pages'][i]=o; n+=1
     json.dump(J,open(D+v['id']+'.json','w'),ensure_ascii=False,separators=(',',':')); return v['id'],n
 if __name__=='__main__':
-    with ProcessPoolExecutor(4) as e: print(list(e.map(f,json.load(open(D+'index.json'))['vols'])))
+    with ProcessPoolExecutor(4) as e: print(list(e.map(f,json.load(open(D+'index.json'))['docs'])))

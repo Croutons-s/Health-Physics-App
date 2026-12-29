@@ -5,7 +5,7 @@ import android.webkit.*;
 import java.io.*;
 import java.util.*;
 
-/** Shows the bundled web app. Every request is answered from the APK; the app has no internet permission. */
+/** Shows the bundled web app. Pages and documents come from the APK. Only the update check (Net) uses the network. */
 public class MainActivity extends Activity {
   static final String HOST = "app.local";
   private WebView web;
@@ -23,6 +23,10 @@ public class MainActivity extends Activity {
       @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
         String path = r.getUrl().getPath();
         if (HOST.equals(r.getUrl().getHost()) && path != null) {
+          if (path.equals("/net")) {
+            try { return new WebResourceResponse("text/plain", "utf-8", 200, "OK", new HashMap<String, String>(), new ByteArrayInputStream(Net.get(r.getUrl().getQueryParameter("u")))); }
+            catch (Exception e) { return new WebResourceResponse("text/plain", "utf-8", 502, "No connection", new HashMap<String, String>(), new ByteArrayInputStream(new byte[0])); }
+          }
           if (path.equals("/")) path = "/index.html";
           try { return new WebResourceResponse(type(path), path.matches(".*\\.(html|css|js|mjs|json|txt)") ? "utf-8" : null, 200, "OK", new HashMap<String, String>(), getAssets().open(path.substring(1))); }
           catch (IOException e) { /* answered as 404 below */ }
@@ -35,7 +39,12 @@ public class MainActivity extends Activity {
         if (now - lastLoss > 15000) { lastLoss = now; recreate(); } else finish();
         return true;
       }
-      @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return !HOST.equals(r.getUrl().getHost()); }
+      @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+        if (HOST.equals(r.getUrl().getHost())) return false;
+        if (r.hasGesture() && "https".equals(r.getUrl().getScheme()))
+          try { startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, r.getUrl())); } catch (android.content.ActivityNotFoundException e) { /* no browser */ }
+        return true;
+      }
     });
     setContentView(web);
     if (state == null || web.restoreState(state) == null) web.loadUrl("https://" + HOST + "/index.html");
