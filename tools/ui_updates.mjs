@@ -1,0 +1,20 @@
+// Update check in the real UI, against live NRC and eCFR pages. usage: node ui_updates.mjs WWW_DIR OUT_DIR
+import {createRequire} from 'module';const {chromium}=createRequire('/opt/node-tools/')('playwright');import http from 'http';import fs from 'fs';
+const [,,W,O]=process.argv,T={mjs:'text/javascript',js:'text/javascript',html:'text/html',css:'text/css',json:'application/json'},C=new Map();let mode='live',hits=0;
+const srv=http.createServer(async(q,r)=>{const u=new URL(q.url,'http://x');if(u.pathname==='/net'){hits++;const a=u.searchParams.get('u');try{if(mode==='off')throw 0;if(!C.has(a)){const x=await fetch(a);if(!x.ok)throw 0;C.set(a,await x.text())}let t=C.get(a);
+ if(mode==='new'){if(a.includes('ecfr.gov'))t=JSON.stringify({content_versions:[{part:'34',identifier:'34.27',name:'§ 34.27   Leak testing',issue_date:'2027-01-05'},{part:'50',identifier:'50.2',name:'x',issue_date:'2027-01-05'}]});t=t.replace('ML24128A234','ML27001A001').replace(/ML19256C219/g,'ML27002A002')}
+ if(mode==='partial'&&a.includes('inspection-procedures'))t='<html></html>';r.end(t)}catch{r.writeHead(502);r.end()}return}
+ const f=W+decodeURIComponent(u.pathname).replace(/^\/$/,'/index.html');if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':T[f.split('.').pop()]||'application/octet-stream'});fs.createReadStream(f).pipe(r)}).listen(0);
+const U='http://localhost:'+srv.address().port+'/',b=await chromium.launch(),p=await b.newPage({viewport:{width:412,height:860},deviceScaleFactor:2});let bad=0;p.on('pageerror',e=>{bad++;console.log('pageerror',e.message)});
+const ok=(n,x,d='')=>{if(!x)bad++;console.log(x?'ok':'FAIL',n,d)},txt=()=>p.innerText('#main'),go=async h=>{await p.goto(U+h);await p.waitForTimeout(300)},run=async()=>{await go('#/updates');await p.click('#go');await p.waitForFunction(()=>!document.querySelector('#go')?.disabled,null,{timeout:60000});await p.waitForTimeout(200)};
+await go('#/updates');ok('starts unchecked',/Not checked yet/.test(await txt()));await p.uncheck('#auto');
+mode='off';await run();ok('offline message',/No connection/.test(await txt())&&!/current\nNo/.test(await txt()));
+mode='live';await run();ok('live check: current',/Everything is current/.test(await txt()));await p.screenshot({path:O+'/u1.png'});
+mode='partial';await run();let t=await txt();ok('partial failure is not called current',/not everything could be checked/.test(t)&&!/Everything is current/.test(t));
+mode='new';await run();t=await txt();ok('finds changes',/IP 87121/.test(t)&&/Vol\. 9/.test(t)&&/Part 34/.test(t)&&!/Part 50/.test(t));await p.click('summary');await p.screenshot({path:O+'/u2.png'});
+await go('#/docs');t=await txt();ok('Documents banner and marks',/3 updates available/.test(t)&&(await p.locator('.new').count())===2);await p.click('.seg [data-k=IP]');await p.screenshot({path:O+'/u3.png'});
+await go('#/cfr/34/34.27');ok('changed section warns',/Changed in the eCFR Jan 5, 2027/.test(await txt()));await p.screenshot({path:O+'/u4.png'});await go('#/cfr/34/34.25');ok('unchanged section does not',!/Changed in/.test(await txt()));await go('#/cfr');ok('part marked',(await p.locator('.new').count())===1);await go('#/doc/ip-87121/1');await p.waitForTimeout(500);ok('old document warns',await p.locator('.old').isVisible());await p.screenshot({path:O+'/u5.png'});
+mode='off';await run();t=await txt();ok('offline keeps earlier findings',/IP 87121/.test(t)&&/No connection/.test(t));
+await p.evaluate(()=>{const u=JSON.parse(localStorage.upd);u.at-=8*864e5;localStorage.upd=JSON.stringify(u)});mode='live';hits=0;await go('#/decay');await p.reload();await p.waitForTimeout(5000);ok('auto off: no requests',hits===0);
+await p.evaluate(()=>localStorage.auto='true');await p.reload();await p.waitForTimeout(9000);ok('auto on after a week: checks',hits>30,hits);hits=0;await p.reload();await p.waitForTimeout(5000);ok('not again within the week',hits===0);
+await b.close();srv.close();console.log(bad?'FAILURES '+bad:'ALL PASS');process.exit(bad?1:0);

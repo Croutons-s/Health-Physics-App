@@ -1,8 +1,165 @@
-# HP Field Reference (Android, fully offline)
-- `www/` app and bundled data. `android/` thin WebView wrapper. `tools/` data and build scripts. The signing key `hpfield.jks` is deliberately not in this repository. Every update must be signed with it, or phones refuse to install it over the old version.
-- Rebuild the APK: raise `versionCode` in `android/AndroidManifest.xml`, set `HPFIELD_KEY_PASSWORD`, then run `tools/build.sh /path/to/hpfield.jks out.apk` (needs Android build-tools 35.0.0 and platform 35 in `~/sdk`, and `npm i esbuild` in `~/esb`).
-- Refresh 10 CFR: download each part from the eCFR versioner API, then `cfr.py`, `appb.py`, `appb_apply.py`, in that order. `appb_apply.py` has page ranges read by eye for the 2026 annual edition; recheck them for a new edition.
-- Refresh NUREG-1556: `nureg.py`, then `ocr.py`. Half-lives: `nuclides.py`, then `ensdf.py`.
-- Tests: `ref.py /tmp/ref.json && node test_decay.mjs`, and `node ui_test.mjs ../www /tmp/shots`.
-- The installer (APK) is too large for git. Attach it to a GitHub release, or rebuild it with the steps above.
-- Decay data is from ICRP Publication 107; see `www/data/LICENSE-ICRP-107.txt` (educational, research and not-for-profit use).
+<div align="center">
+
+<img src="android/res/mipmap-xxhdpi/icon.png" alt="HP Field Reference app icon" width="96">
+
+# HP Field Reference
+
+**An offline health physics reference and decay calculator for Android**
+
+![Android 8.0 or newer](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
+![Works offline](https://img.shields.io/badge/works-offline-1f6feb)
+
+[Install](#install) · [How to use it](#how-to-use-it) · [Data sources](#data-sources) · [Development](docs/DEVELOPMENT.md)
+
+</div>
+
+HP Field Reference puts the regulations, licensing guidance and decay data used in byproduct materials work on your phone. Everything is stored in the app, so it works on job sites with no cell service.
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/decay-dark.webp">
+  <img src="docs/screenshots/decay-light.webp" alt="Decay calculator showing 100 mCi of Mo-99 decayed for 24 hours" width="23%">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/isotope-dark.webp">
+  <img src="docs/screenshots/isotope-light.webp" alt="Cs-137 page with half-life, specific activity and decay products" width="23%">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/cfr-dark.webp">
+  <img src="docs/screenshots/cfr-light.webp" alt="List of 10 CFR parts" width="23%">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/documents-dark.webp">
+  <img src="docs/screenshots/documents-light.webp" alt="List of NRC documents with type filters" width="23%">
+</picture>
+
+</div>
+
+## What's inside
+
+| | |
+|---|---|
+| **Decay calculator** | Current activity, original activity, or time to reach a target activity, with decay product ingrowth |
+| **Isotope lookup** | Half-life, specific activity, decay modes and decay products for 1,269 radionuclides |
+| **10 CFR** | 21 parts, including Parts 19, 20, 30 to 37, 39, 40, 70, 71 and 150 |
+| **NRC documents** | 53 PDFs: every NUREG-1556 volume, NUREG-1757, NUREG-2155, inspection procedures, manual chapters and Regulatory Guide 8.39 |
+| **Search** | One search across all the regulations and documents |
+
+<details>
+<summary><strong>Full list of 10 CFR parts and NRC documents</strong></summary>
+
+**10 CFR parts:** 2, 19, 20, 21, 30, 31, 32, 33, 34, 35, 36, 37, 39, 40, 61, 70, 71, 110, 150, 170 and 171
+
+**NUREG:** NUREG-1556 Volumes 1 to 22 (Volume 22 is a draft for comment), NUREG-1757 Volumes 1 to 3, and NUREG-2155
+
+**Inspection Procedures:** 87102, 87103, 87104, 87121 to 87130, 87132, 87133, 87134, 87137, 87139 and 87141 to 87144
+
+**Inspection Manual Chapters:** 0610, 0610 Appendix B and 2800
+
+**Regulatory Guides:** 8.39
+
+</details>
+
+## Install
+
+You need a phone or tablet with Android 8.0 or newer. The download is about 137 MB, so use Wi-Fi if you can. There is no iPhone version.
+
+### With Obtainium (recommended)
+
+[Obtainium](https://github.com/ImranR98/Obtainium) is a free app that installs Android apps straight from their release pages and tells you when a new version is out.
+
+1. Install Obtainium from its [releases page](https://github.com/ImranR98/Obtainium/releases/latest).
+2. In Obtainium, open **Add app**.
+3. Paste this address into **App source URL**, then tap **Add**:
+
+   ```text
+   https://github.com/Croutons-s/Health-Physics-App
+   ```
+
+4. Tap **Install**. If Android asks, allow Obtainium to install apps.
+
+### By hand
+
+1. On your phone, open the [latest release](https://github.com/Croutons-s/Health-Physics-App/releases/latest).
+2. Under **Assets**, download the file ending in `.apk`.
+3. Open the file. If Android asks, allow your browser or file manager to install apps, then tap **Install**.
+
+To update, install the newer APK over the old one. You don't need to uninstall first.
+
+<details>
+<summary><strong>Check that an APK is genuine</strong></summary>
+
+Every release is signed with the same key. Run `apksigner verify --print-certs` on the APK and compare the certificate's SHA-256 fingerprint:
+
+```text
+32:E1:9A:58:9F:B5:06:C0:08:CC:E9:04:B8:7E:66:05:88:36:25:09:99:19:51:7F:D3:98:61:FD:87:C0:39:24
+```
+
+The package name is `com.hpapp.field`.
+
+</details>
+
+## How to use it
+
+The app has five tabs, and follows your phone's light or dark setting.
+
+### Decay
+
+1. Under **Find**, choose what you want to work out: the activity on a later date, the original activity on an earlier date, or the time to reach a target activity.
+2. Type the isotope. `Co-60`, `60Co` and `cobalt 60` all work.
+3. Enter the activity and pick a unit, from Ci to pCi, TBq to Bq, or dpm.
+4. Enter two dates or an elapsed time. For a target activity, enter the target instead. A reference date is optional there.
+
+The answer appears as you type. Activities are shown in the unit you chose, with the curie or becquerel equivalent below. For an activity on a later date, open **Decay products grown in** to see the activity of each radioactive decay product. That calculation assumes a pure parent source and that no decay product escapes.
+
+### Isotopes
+
+Search by symbol, name or mass number. Each isotope's page shows its half-life, decay constant, specific activity, atomic mass, decay modes and decay products. It also links to the decay calculator and, where the element is listed, to its limits in 10 CFR 20 Appendix B.
+
+### 10 CFR
+
+Pick a part, then a section. Type in the filter box to narrow the list by section title.
+
+### Documents
+
+Choose a type at the top, or filter by number or title. In a document, you can jump to a page, open its contents list and zoom. The app remembers the page you were on.
+
+### Search
+
+Search everything at once, or limit it to 10 CFR or one type of document. Try `leak test`, `20.1301` or `Ir-192`. Tap a result to open that section or page.
+
+## Keeping it current
+
+There are two kinds of update:
+
+- **New versions of the app** come from this page, through Obtainium or by hand. They carry the updated regulations and documents.
+- **New versions of the source documents** are flagged inside the app. When you open it with service, it checks nrc.gov and ecfr.gov about once a week and marks anything that has changed. It links to the new version but doesn't replace the copy on your phone.
+
+To check right away or turn off the weekly check, open **10 CFR** or **Documents** and tap the update line near the top.
+
+This check is the only time the app uses the network. It has no accounts, ads or tracking.
+
+## Data sources
+
+| Content | Source | Current as of |
+|---|---|---|
+| 10 CFR | [eCFR](https://www.ecfr.gov/current/title-10). Part 20 Appendix B tables are from the 2026 annual edition. | December 23, 2026 |
+| NRC documents | [nrc.gov](https://www.nrc.gov) | December 29, 2026 |
+| Half-lives and decay modes | [ENSDF](https://www.nndc.bnl.gov/ensdf/), National Nuclear Data Center, Brookhaven National Laboratory | December 7, 2026 |
+| Decay products | ENDF/B-VIII.1 decay sublibrary, with some fractions from ENSDF | |
+| Atomic masses | AME2020 | |
+
+Full citations are in [DECAY-DATA-CREDITS.txt](www/data/DECAY-DATA-CREDITS.txt). Versions 1.0 and 1.1 used ICRP Publication 107, so some half-lives and decay fractions differ from theirs.
+
+## Important notice
+
+This is an unofficial reference. Confirm against the current regulation and your license conditions before relying on it for compliance, and verify critical decay values against the primary source or your source certificate.
+
+HP Field Reference is not affiliated with or endorsed by the U.S. Nuclear Regulatory Commission, the U.S. Department of Energy or Brookhaven National Laboratory.
+
+## Development
+
+The app is plain JavaScript in a thin Android wrapper. Build steps, data refresh steps and tests are in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). To report a problem, [open an issue](https://github.com/Croutons-s/Health-Physics-App/issues).
+
+PDFs are displayed with [PDF.js](https://mozilla.github.io/pdf.js/), under the [Apache License 2.0](www/lib/LICENSE).
