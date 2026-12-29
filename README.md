@@ -4,5 +4,5 @@
 - Refresh 10 CFR: download each part from the eCFR versioner API, then `cfr.py`, `appb.py`, `appb_apply.py`, in that order. `appb_apply.py` has page ranges read by eye for the 2026 annual edition; recheck them for a new edition.
 - Refresh NUREG-1556: `nureg.py`, then `ocr.py`. Half-lives: `nuclides.py`, then `ensdf.py`.
 - Tests: `ref.py /tmp/ref.json && node test_decay.mjs`, and `node ui_test.mjs ../www /tmp/shots`.
-- Installers are attached to GitHub releases, since they are too large for git.
+- The installer (APK) is too large for git. Attach it to a GitHub release, or rebuild it with the steps above.
 - Decay data is from ICRP Publication 107; see `www/data/LICENSE-ICRP-107.txt` (educational, research and not-for-profit use).
