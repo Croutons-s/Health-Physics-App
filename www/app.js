@@ -223,6 +223,7 @@ async function search(q0 = '') {
 async function about() {
   title('Sources', 1); const N = await nuc(); let c = {}, n = {}; try { c = await json('data/cfr/index.json'); n = await json('data/docs/index.json'); } catch {}
   main.innerHTML = `<h2>Decay data</h2><p>${esc(N.source)}. Calculations use these values. Versions 1.0 and 1.1 used ICRP Publication 107, so some half-lives and decay fractions differ. Check which half-life your procedures or source certificate use.</p>
+  <p>This app is not affiliated with or endorsed by Brookhaven National Laboratory or the U.S. Department of Energy. Verify critical values against the primary sources.</p>
   <h2>10 CFR</h2><p>Text from the Electronic Code of Federal Regulations (ecfr.gov), current as of ${esc(c.date)}. The Part 20 Appendix B tables are from the 2026 annual edition. Not updated automatically.</p><h2>NRC documents</h2><p>NUREGs, inspection procedures, inspection manual chapters and regulatory guides as published on nrc.gov, collected ${esc(n.date)}. Not updated automatically.</p>
   <p>Unofficial reference copies. Confirm against the current regulation and your license conditions before relying on them for compliance.</p><p class="mute">HP Field Reference 1.2</p><details><summary>Decay data credits</summary><pre style="white-space:pre-wrap">${esc(await (await fetch('data/DECAY-DATA-CREDITS.txt')).text())}</pre></details>`;
 }
