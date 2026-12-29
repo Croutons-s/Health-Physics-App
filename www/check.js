@@ -8,10 +8,11 @@ export const pdfUrl = ml => `https://www.nrc.gov/docs/${ml.slice(0, 6)}/${ml}.pd
 export function parse(src, html) {
   if (src.kind === 'page') return { [src.id]: [...new Set(mls(html))] };
   if (src.kind === 'first') return { [src.id]: mls(html).slice(0, 1) };
+  if (src.kind === 'after') { const i = html.replace(/&nbsp;/g, '\u00a0').indexOf(src.text); return { [src.id]: i < 0 ? [] : mls(html.replace(/&nbsp;/g, '\u00a0').slice(i)).slice(0, 1) }; }   // the first PDF linked after some words
   if (src.kind === 'index') return { index: [...new Set([...html.matchAll(new RegExp(src.pattern, 'g'))].map(m => m[1]))] };
   const out = {};
   for (const [r] of html.matchAll(/<tr[\s>][\s\S]*?<\/tr>/g)) {
-    const c = [...r.matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/g)].map(m => strip(m[1])), id = src.rows[c[0] + '|' + c[1]] || src.rows['#' + (r.match(/^<tr[^>]*\sid="([^"]+)"/) || [])[1]];
+    const c = [...r.matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/g)].map(m => strip(m[1])), id = src.rows[c[0] + '|' + c[1]] || src.rows['=' + c[0]] || src.rows['#' + (r.match(/^<tr[^>]*\sid="([^"]+)"/) || [])[1]];
     if (id && mls(r).length) out[id] = [mls(r)[0]];
   }
   return out;

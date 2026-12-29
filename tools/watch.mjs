@@ -10,6 +10,15 @@ const V = 'consolidated-guidance-about-materials-licenses-nureg-1556', W = 'cons
 for (let i = 1; i <= 22; i++) S.push({ kind: 'page', id: 'v' + i, name: nm('v' + i), url: `${P}${V}/v${i}` });
 for (let i = 1; i <= 3; i++) S.push({ kind: 'page', id: 'nureg-1757-v' + i, name: nm('nureg-1757-v' + i), url: `${P}${W}/v${i}` });
 S.push({ kind: 'first', id: 'enforcement-policy', name: nm('enforcement-policy'), url: 'https://www.nrc.gov/about-nrc/regulatory/enforcement/enforce-pol' });   // lists the current policy first, then its history
+const E = 'https://www.nrc.gov/regulations-legislation/how-we-regulate/', after = (id, url, text) => S.push({ kind: 'after', id, name: nm(id), url, text });
+after('enforcement-manual', E + 'enforcement/guidance', 'the NRC issued Revision'); after('enforcement-manual-appendix-c', E + 'enforcement/guidance', 'Appendix C: Standard'); after('enforcement-manual-appendix-e', E + 'enforcement/guidance', 'Appendix E: Examples'); after('allegation-manual', E + 'allegations', 'Management of Allegations');
+S.push({ kind: 'index', name: 'Enforcement Manual', what: 'A new change notice is listed', pattern: '/enf-man/((?:cn|revision)[\\w-]+)"', url: E + 'enforcement/guidance/change-notice-index' });
+S.push(T('Management directives', 'https://www.nrc.gov/documents-reports/document-collections/management-directives/volume-8', 'MD', d => '=' + d.label.slice(3)));
+for (const n of ['0240', '0313']) S.push({ kind: 'page', id: 'nureg-br-' + n, name: nm('nureg-br-' + n), url: `${B}nureg-series-publications/brochures-prepared-by-nrc-staff/br${n}` });
+const RIS = 'https://www.nrc.gov/documents-reports/generic-communications/regulatory-issue-summaries', yr = I.date.slice(0, 4);   // the year page is the one the library was collected in; a new year is reported by the first source
+S.push({ kind: 'index', name: 'RIS', what: 'The # list has started', pattern: '/regulatory-issue-summaries/(20\\d\\d)"', url: RIS }, { kind: 'index', name: 'RIS', what: 'RIS # is listed', pattern: `RIS-(${yr.slice(2)}-\\d+)`, url: `${RIS}/${yr}` },
+  { kind: 'index', name: 'Enforcement guidance memoranda', what: 'The NRC changed its list (#)', pattern: '/docs/ML\\w+/(ML\\w+)\\.pdf', url: E + 'enforcement/guidance/appendix-a' });
+S.push({ kind: 'page', id: 'form-3', name: nm('form-3'), url: 'https://www.nrc.gov/documents-reports/forms-nrc/nrc-form-3---notice-to-employees' });
 S.push({ kind: 'page', id: 'nureg-2155', name: nm('nureg-2155'), url: P + 'nureg-2155/r2' }, { kind: 'index', name: 'NUREG-2155', what: 'Revision # is listed', pattern: '/nureg-2155/(r\\d+)"', url: P + 'nureg-2155' },
   { kind: 'index', name: 'NUREG-1556', what: 'Volume # is listed', pattern: '/' + V + '/(v\\d+)"', url: P + V }, { kind: 'index', name: 'NUREG-1757', what: 'Volume # is listed', pattern: '/' + W + '/(v\\d+)"', url: P + W });
 const q = S.slice(); await Promise.all([1, 2, 3].map(async () => { for (let s; (s = q.shift());) s.known = parse(s, await get(s.url)); }));
