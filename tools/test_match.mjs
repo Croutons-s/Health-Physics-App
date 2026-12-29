@@ -1,0 +1,27 @@
+// Search rules, checked on short text and on the bundled regulations. usage: node test_match.mjs
+import fs from 'fs'; import { matcher, marks, words } from '../www/match.js';
+let bad = 0; const eq = (n, a, b) => { a = JSON.stringify(a); b = JSON.stringify(b); if (a !== b) bad++; console.log(a === b ? 'ok' : 'FAIL', n, a === b ? '' : a + ' expected ' + b); };
+const hl = (q, t, m = 'all') => { for (const re of marks(q, m)) { const x = t.match(re); if (x) return x; } return []; }, hit = (q, t, m = 'all') => !!matcher(q, m)(t.toLowerCase());
+eq('"a" is not marked', hl('Adding a licensee', 'Licensee means a holder that has a padding material'), ['Licensee']);
+eq('"a" is not marked in partial', hl('Adding a licensee', 'Licensee means a holder that has a padding material', 'part'), ['Licensee', 'adding']);
+eq('word forms', hl('Adding a licensee', 'Before it adds, added or is adding; licensees address additional ads'), ['adds', 'added', 'adding', 'licensees']);
+eq('phrase first', hl('leak test', 'The leak tests. A test of a leak. Leak\ntest'), ['leak tests', 'Leak\ntest']);
+eq('not inside a word', hit('adding a licensee', 'the licensee sheds padding'), false);
+eq('only small words', hl('a', 'a cat at a mat'), ['a', 'a']);
+eq('meaningful words', words('How long do I keep "survey records"?'), ['long', 'keep', 'survey', 'records']);
+eq('section number', hl('§ 20.1301', 'See § 20.1301(a), not 120.1301'), ['20.1301']);
+eq('paragraph', hl('20.1301(a)', 'See 20.1301(a)'), ['20.1301(a)']);
+eq('numbers', [hit('0.1', '0.15 rem'), hit('0.1', '0.1 rem'), hit('30.3', '30.34'), hit('30.3', '30.34', 'part')], [false, true, false, true]);
+eq('partial', [hit('licens', 'a licensee'), hit('licens', 'a licensee', 'part'), hit('curie', '10 millicuries', 'part'), hl('licens', 'License, licensee and licensing', 'part').length, hit('ci', 'specific', 'part')], [false, true, true, 3, false]);
+eq('exact', [hit('leak test', 'leak tests', 'exact'), hit('leak test', 'a leak test.', 'exact'), hit('leak test', 'test the leak', 'exact'), hit('Adding a licensee', 'adding licensee', 'exact'), hit('test', 'tests', 'exact')], [false, true, false, false, false]);
+eq('exact highlight', hl('dose to the public', 'A dose to the public and the dose', 'exact'), ['dose to the public']);
+eq('more word forms', [['shipping', 'must ship it'], ['ship', 'shipped'], ['storing', 'to store it'], ['store', 'storing'], ['survey', 'surveyed'], ['bodies', 'the body'], ['source', 'sources'], ['sources', 'a source'], ['licensed', 'license']].map(x => hit(...x)), Array(9).fill(true));
+eq('unrelated words', [['notes', 'not'], ['noted', 'not'], ['numb', 'number'], ['glass', 'glas'], ['need', 'ne'], ['test', 'latest'], ['planes', 'plan']].map(x => hit(...x)), Array(7).fill(false));
+eq('nothing typed', [marks('??', 'all'), hit('()', 'x()'), hit('()', 'x()', 'exact')], [[], false, false]);
+const ir = m => matcher('ir-192', m, ['iridium-192', 'ir-192']); eq('isotope names', [ir('all')('iridium-192m'), ir('all')('an ir-192 source')], [null, [3, 3, 'ir-192']]);
+const near = matcher('leak records', 'all'); eq('close words rank higher', near('records of each leak')[1] > near('leak ' + 'x '.repeat(400) + 'records')[1], true);
+const D = new URL('../www/data/cfr/', import.meta.url), find = (q, mode) => { const m = matcher(q, mode), L = []; for (const p of JSON.parse(fs.readFileSync(new URL('index.json', D))).parts) for (const s of JSON.parse(fs.readFileSync(new URL(`part-${p.n}.json`, D))).sections) if (m((s.head + ' ' + s.html.replace(/<[^>]+>/g, ' ')).toLowerCase())) L.push(s.id); return L; };
+const L = find('Adding a licensee', 'all'); eq('reported search', [L.includes('35.13'), L.includes('70.4'), L.length < 40], [true, false, true]); console.log('  ' + L.join(' '));
+eq('section by number', find('20.1301', 'all').includes('20.1301'), true);
+const [x, a, p] = ['exact', 'all', 'part'].map(m => find('leak test', m)); eq('exact is within all, all is wider', [x.length > 0, x.every(i => a.includes(i)), a.length > x.length, p.length >= x.length], [true, true, true, true]); console.log('  leak test:', x.length, a.length, p.length);
+console.log(bad ? 'FAILURES ' + bad : 'ALL PASS'); process.exit(bad ? 1 : 0);

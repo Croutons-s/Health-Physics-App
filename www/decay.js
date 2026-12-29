@@ -49,9 +49,15 @@ export function ingrowth(byName, parent, a0, t) {
   return order.map((n, i) => ({ n, a: a0 / lam[0] * E[i][0] * lam[i] }));
 }
 
+const plain = s => s.trim().toLowerCase().replace(/[\s\-_]+/g, '');
+// The one nuclide this names in full ("co60", "60Co", "cobalt-60"), or undefined for a partial name such as "co".
+export function exactNuclide(list, q) {
+  q = plain(q); return q ? list.find(n => { const id = plain(n.n), [, sym, a] = id.match(/^([a-z]+)(.+)$/), e = n.e.toLowerCase(); return q === id || q === e + a || q === a + sym || q === a + e; }) : undefined;
+}
+
 // "co60", "60Co", "Co-60", "cobalt 60", "tc99m" -> matching nuclides, best first
 export function findNuclides(list, q) {
-  q = q.trim().toLowerCase().replace(/[\s\-_]+/g, '');
+  q = plain(q);
   if (!q) return [];
   let m = q.match(/^(\d+)(m|n)?([a-z]+)$/);        // mass first: 60co, 99mtc, 99mo
   const forms = new Set([q]);

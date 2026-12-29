@@ -1,5 +1,7 @@
 import * as D from './decay.js';
 import { check } from './check.js';
+import { MATCH, matcher, marks } from './match.js';
+import { COMMON, isotopesFor, searchFor } from './suggest.js';
 const $ = (s, r = document) => r.querySelector(s), main = $('#main');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
 const cache = new Map();
@@ -15,6 +17,24 @@ const MODES = { 'β-':'beta minus', 'β+ & EC':'positron or electron capture', E
 const local = d => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
 const title = (t, back) => { $('#title').textContent = t; $('#back').hidden = !back; };
 const opts = (o, sel) => o.map(x => { const [v, l] = Array.isArray(x) ? x : [x, x]; return `<option value="${esc(v)}"${v === sel ? ' selected' : ''}>${esc(l)}</option>`; }).join('');
+
+/* Autocomplete: a list under a text field. source(text) gives rows { h: html, k: note at the right, ... }, pick(row) acts on the chosen one. */
+function complete(inp, source, pick) {
+  const w = document.createElement('div'), box = document.createElement('ul'); let L = [], cur = -1, n = 0;
+  w.className = 'ac'; box.className = 'sug'; box.id = inp.id + '-s'; box.hidden = true; box.setAttribute('role', 'listbox'); box.setAttribute('aria-label', 'Suggestions');
+  inp.replaceWith(w); w.append(inp, box); for (const [k, v] of [['role','combobox'],['aria-autocomplete','list'],['aria-expanded','false'],['aria-controls',box.id]]) inp.setAttribute(k, v);
+  const hide = () => { n++; cur = -1; box.hidden = true; inp.setAttribute('aria-expanded', 'false'); inp.removeAttribute('aria-activedescendant'); };
+  const show = async () => { const my = ++n, R = await source(inp.value); if (my !== n || document.activeElement !== inp) return; if (!R.length) return hide(); L = R; cur = -1; inp.removeAttribute('aria-activedescendant');
+    box.innerHTML = L.map((x, i) => `<li role="option" id="${box.id}${i}" data-i="${i}" aria-selected="false"><span>${x.h}</span><span>${esc(x.k)}</span></li>`).join(''); box.hidden = false; box.scrollTop = 0; inp.setAttribute('aria-expanded', 'true'); };
+  const choose = i => { hide(); inp.blur(); pick(L[i]); };
+  inp.addEventListener('input', show); inp.addEventListener('focus', show); inp.addEventListener('blur', hide);
+  inp.addEventListener('keydown', e => { if (box.hidden) return; if (e.key === 'Escape') { e.preventDefault(); return hide(); } if (e.key === 'Enter' && cur >= 0) { e.preventDefault(); return choose(cur); }
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return; e.preventDefault(); box.children[cur]?.setAttribute('aria-selected', 'false'); cur = (cur + (e.key === 'ArrowDown' ? 1 : cur < 0 ? 0 : -1) + L.length) % L.length;
+    const o = box.children[cur]; o.setAttribute('aria-selected', 'true'); o.scrollIntoView({ block: 'nearest' }); inp.setAttribute('aria-activedescendant', o.id); });
+  box.addEventListener('mousedown', e => e.preventDefault());   // keeps the field focused until the tap lands
+  box.addEventListener('click', e => { const o = e.target.closest('li'); if (o) choose(+o.dataset.i); });
+  return hide;
+}
 
 // Pages check tk before drawing, so a slow page cannot draw over one opened after it.
 
@@ -42,9 +62,9 @@ async function decay(preset) {
     $('#t1l').textContent = s.mode === 'orig' ? 'Date and time of that activity' : 'Calculate for';
     $('#t0l').textContent = s.mode === 'orig' ? 'Earlier date and time' : when ? 'Reference date and time (optional)' : 'Reference date and time';
     const out = $('#out'), say = (m, e) => out.innerHTML = m ? `<div class="result${e ? ' err' : ''}">${m}</div>` : '';
-    const n = D.findNuclides(N.nuclides, s.n)[0];
+    const some = D.findNuclides(N.nuclides, s.n), n = D.exactNuclide(N.nuclides, s.n) || (some.length === 1 ? some[0] : null);   // never guess between isotopes
     $('#ni').innerHTML = n ? `Using <a href="#/isotope/${n.n}">${n.n} (${n.e})</a>, half-life ${hl(n)}` : '';
-    if (!n) return say(s.n.trim() ? 'No radionuclide matches that name.' : '', 1);
+    if (!n && some.length) return say('Choose an isotope from the list, or type its mass number.'); if (!n) return say(s.n.trim() ? 'No radionuclide matches that name.' : '', 1);
     const a = num('a'); if (s.a.trim() === '') return say('');
     if (!(a > 0) || !isFinite(a)) return say('Enter an activity greater than zero.', 1);
     const bq = a * D.ACT_UNITS[s.u];
@@ -70,12 +90,15 @@ async function decay(preset) {
     }
   };
   for (const i of ids) $('#' + i).addEventListener('input', calc);
+  const f = $('#n'), row = n => ({ h: `<strong>${n.n}</strong> ${n.e}`, k: hl(n), n: n.n });
+  complete(f, q => (!q.trim() || D.exactNuclide(N.nuclides, q) && q === picked ? COMMON.map(x => N.map.get(x)) : isotopesFor(N.nuclides, q).slice(0, 30)).map(row), x => { f.value = picked = x.n; calc(); });
+  let picked = f.value; f.addEventListener('focus', () => { picked = f.value; setTimeout(() => { if (document.activeElement === f) f.select(); }); });   // the next key replaces the old isotope
+  f.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.defaultPrevented) f.blur(); });
   $('#nowb').onclick = () => { $('#t1').value = local(new Date); calc(); };
   calc();
 }
 
 /* Isotopes */
-const COMMON = 'H-3 C-14 F-18 P-32 S-35 Cr-51 Co-57 Co-60 Ni-63 Ga-67 Ge-68 Se-75 Kr-85 Sr-90 Y-90 Mo-99 Tc-99m Pd-103 Cd-109 In-111 I-123 I-125 I-131 Cs-137 Pm-147 Gd-153 Yb-169 Lu-177 Ir-192 Tl-201 Tl-204 Ra-223 Ra-226 Ac-225 Am-241 Cf-252'.split(' ');
 async function isotopes() {
   const tk = route.tok; title('Isotope half-lives'); const N = await nuc();
   if (tk !== route.tok) return; main.innerHTML = `<input id="q" type="search" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="Co-60, 99mTc, cesium" aria-label="Search isotopes" value="${esc(store.get('iso', ''))}"><div id="r"></div><p class="mute">${N.nuclides.length} radionuclides. <a href="#/about">Data source</a></p>`;
@@ -112,21 +135,20 @@ async function cfrPart(n) {
     $('#r').innerHTML = h ? h + '</ul>' : '<p>No section title matches.</p>'; };
   $('#q').oninput = go; go();
 }
-async function cfrSec(n, id, q) {
+async function cfrSec(n, id, q, mode) {
   const tk = route.tok; const P = await json(`data/cfr/part-${n}.json`), I = await json('data/cfr/index.json'), i = P.sections.findIndex(s => s.id === id), s = P.sections[i]; if (!s) return cfrPart(n);
   const chg = ((await updates())?.cfr || []).find(c => c.part === n && c.id === id);
   if (tk !== route.tok) return; title(/^[\d.]+[a-z]?$/.test(id) ? '§ ' + id : id, 1); const nb = (x, a, z) => x ? `<a class="b" href="#/cfr/${n}/${encodeURIComponent(x.id)}">${a}${esc(x.id)}${z}</a>` : '<span></span>';
   if (tk !== route.tok) return; main.innerHTML = `${chg ? `<p class="result warn">${chg.removed ? 'Removed from' : 'Changed in'} the eCFR ${cday(chg.date)}. The text below is the older version. <a href="#/updates">See updates</a></p>` : ''}<article class="cfr"><h2>${esc(s.head)}</h2>${s.html}</article><div class="row pager">${nb(P.sections[i - 1], '‹ ', '')}${nb(P.sections[i + 1], '', ' ›')}</div><p class="mute">eCFR, current as of ${esc(I.date)}</p>`;
   document.querySelectorAll('.cfr img').forEach(m => { const w = document.createElement('div'); w.className = 'fig'; m.replaceWith(w); w.append(m); m.onclick = () => w.classList.toggle('big'); });
-  if (q?.startsWith('appb-')) document.getElementById(q)?.scrollIntoView(); else if (q) highlight($('.cfr'), q);
+  if (q?.startsWith('appb-')) document.getElementById(q)?.scrollIntoView(); else if (q) highlight($('.cfr'), q, MATCH[mode] ? mode : 'all');
 }
-function highlight(root, q) {
-  const w = document.createTreeWalker(root, 4), L = []; while (w.nextNode()) L.push(w.currentNode); const terms = q.toLowerCase().split(/\s+/).filter(Boolean); let first;
-  const phrase = root.textContent.toLowerCase().includes(q.toLowerCase()) ? [q.toLowerCase()] : terms;
-  const re = new RegExp('(' + phrase.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'ig');
-  for (const t of L) { const p = t.data.split(re); if (p.length < 2) continue; const f = document.createDocumentFragment();
-    p.forEach((x, i) => { if (i % 2) { const m = document.createElement('mark'); m.textContent = x; first ||= m; f.append(m); } else f.append(x); }); t.replaceWith(f); }
-  first?.scrollIntoView({ block: 'center' });
+function highlight(root, q, mode) {
+  const mark = re => { const w = document.createTreeWalker(root, 4), L = []; let first; while (w.nextNode()) L.push(w.currentNode);
+    for (const t of L) { const p = t.data.split(re); if (p.length < 2) continue; const f = document.createDocumentFragment();
+      p.forEach((x, i) => { if (i % 2) { const m = document.createElement('mark'); m.textContent = x; first ||= m; f.append(m); } else f.append(x); }); t.replaceWith(f); }
+    return first; };
+  for (const re of marks(q, mode)) { const m = mark(re); if (m) return m.scrollIntoView({ block: 'center' }); }
 }
 
 /* Documents */
@@ -206,32 +228,39 @@ async function updatesPage(msg = '') {
 setTimeout(async () => { const u = await updates().catch(() => null); if (store.get('auto', true) && !(u && Date.now() - u.at < WEEK)) runCheck().then(r => { if (!r.offline && /^#\/(docs|cfr|updates)$/.test(location.hash)) route(); }, () => {}); }, 4000);
 
 /* Search across everything */
+const HINT = { all:'Finds every word, in any order. "Add" also finds "adds" and "added".', exact:'Finds these words together, exactly as typed.', part:'Finds parts of words. "Licens" finds license, licensee and licensing.' };
 async function search(q0 = '') {
-  title('Search'); main.innerHTML = `<form id="f" class="row"><input id="q" type="search" placeholder="Leak test, 20.1301, survey meter" aria-label="Search regulations and guidance" value="${esc(q0)}"><button class="b u">Search</button></form>
-  <label for="in">Search in</label><select id="in">${opts([['all','Everything'],['cfr','10 CFR'],...Object.entries(TYPES)], store.get('in', 'all'))}</select><div id="r"></div>`;
-  $('#f').onsubmit = e => { e.preventDefault(); $('#q').blur(); store.set('in', $('#in').value); const h = '#/search/' + encodeURIComponent($('#q').value.trim()); if (location.hash === h) route(); else location.hash = h; };
+  const mode = MATCH[store.get('match', 'all')] ? store.get('match', 'all') : 'all'; title('Search'); main.innerHTML = `<form id="f" class="row"><input id="q" type="search" placeholder="Leak test, 20.1301, survey meter" aria-label="Search regulations and guidance" value="${esc(q0)}"><button class="b u">Search</button></form>
+  <label for="in">Search in</label><select id="in">${opts([['all','Everything'],['cfr','10 CFR'],...Object.entries(TYPES)], store.get('in', 'all'))}</select>
+  <div class="seg" id="how" role="group" aria-label="Match">${Object.entries(MATCH).map(([k, v]) => `<button type="button" class="b${k === mode ? ' on' : ''}" aria-pressed="${k === mode}" data-k="${k}">${v}</button>`).join('')}</div><p class="mute" id="hint">${HINT[mode]}</p><div id="r"></div>`;
+  const setMode = k => { store.set('match', k); const t = $('#q').value; if (q0) return t.trim() ? run(t) : route(); search().then(() => $('#q').value = t); };
+  $('#how').onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.k !== mode) setMode(b.dataset.k); };
+  const run = t => { store.set('in', $('#in').value); const h = '#/search/' + encodeURIComponent(t.trim()); if (location.hash === h) route(); else location.hash = h; };
+  const hide = complete($('#q'), async t => { const [S, N, C, I] = await Promise.all([json('data/suggest.json'), nuc(), json('data/cfr/index.json'), json('data/docs/index.json')]);
+    return searchFor({ S, N: N.nuclides, C, I }, t, $('#in').value, cased).map(x => ({ ...x, h: esc(x.t) })); }, x => { if (x.u) location.hash = x.u; else { $('#q').value = x.t; run(x.t); } });
+  $('#f').onsubmit = e => { e.preventDefault(); hide(); $('#q').blur(); run($('#q').value); };
   $('#in').onchange = () => { store.set('in', $('#in').value); if (q0) route(); };
-  if (!q0) return; const tok = route.tok, r = $('#r'), where = $('#in').value, q = q0.toLowerCase().replace(/^§\s*/, ''), terms = q.split(/\s+/); r.innerHTML = '<p class="mute">Searching…</p>';
+  if (!q0) return; const tok = route.tok, r = $('#r'), where = $('#in').value, q = q0.toLowerCase().replace(/^§\s*/, ''); r.innerHTML = '<p class="mute">Searching…</p>';
   const N = await nuc(), hit = D.findNuclides(N.nuclides, q)[0], id = hit && hit.n.toLowerCase(), full = hit && hit.e.toLowerCase() + id.replace(/^[a-z]+/, ''), sq = q.replace(/[\s-]/g, '');
-  const same = hit && [id, full, id.replace(/^([a-z]+)-(.+)$/, '$2$1')].some(x => x.replace(/-/g, '') === sq), alts = same ? [full, id] : [q];   // Ir-192 also finds Iridium-192
-  const at = (t, a) => { let i = -1; while ((i = t.indexOf(a, i + 1)) >= 0) if (!same || !/[a-z0-9]/.test((t[i - 1] || ' ') + (t[i + a.length] || ' '))) return i; return -1; };
-  const rank = t => { for (const a of alts) { const i = at(t, a); if (i >= 0) return [i, 2, a]; } if (same) return null; let f = -1; for (const w of terms) { const j = t.indexOf(w); if (j < 0) return null; if (f < 0) f = j; } return [f, 1]; };
+  const same = !!hit && [id, full, id.replace(/^([a-z]+)-(.+)$/, '$2$1')].some(x => x.replace(/-/g, '') === sq), alts = same && mode !== 'exact' && [full, id];   // Ir-192 also finds Iridium-192
+  const rank = matcher(q, mode, alts);
   const snip = (t, i) => (i > 60 ? '…' : '') + esc(t.slice(Math.max(0, i - 60), i + 140)) + '…'; let html = '', total = 0;
   const block = (h, hits) => { if (!hits.length) return; total += hits.length; hits.sort((a, b) => b.s - a.s); html += `<details${total < 40 ? ' open' : ''}><summary><strong>${h}</strong><span>${hits.length}</span></summary><ul class="list">${hits.slice(0, 50).map(x => `<li><a class="hit" href="${x.u}"><strong>${esc(x.h)}</strong><small>${x.t}</small></a></li>`).join('')}</ul>${hits.length > 50 ? `<p class="mute">Showing the best 50 of ${hits.length}. Add a word to narrow it.</p>` : ''}</details>`; r.innerHTML = html; };
   if (where === 'all' || where === 'cfr') for (const p of (await json('data/cfr/index.json')).parts) { const P = await json(`data/cfr/part-${p.n}.json`); if (tok !== route.tok) return; const hits = [];
-    for (const s of P.sections) { s.text ||= (s.head + ' ' + new DOMParser().parseFromString(s.html.replace(/<(\/p|\/td|\/h\d|br)/g, ' <$1'), 'text/html').body.textContent).replace(/\s+/g, ' '); s.low ||= s.text.toLowerCase(); const m = rank(s.low); if (m) hits.push({ s: m[1] + (m[0] < s.head.length ? 2 : 0), h: s.head, u: `#/cfr/${p.n}/${encodeURIComponent(s.id)}/${encodeURIComponent(m[2] || q)}`, t: snip(s.text, m[0]) }); }
+    for (const s of P.sections) { s.text ||= (s.head + ' ' + new DOMParser().parseFromString(s.html.replace(/<(\/p|\/td|\/h\d|br)/g, ' <$1'), 'text/html').body.textContent).replace(/\s+/g, ' '); s.low ||= s.text.toLowerCase(); const m = rank(s.low); if (m) hits.push({ s: m[1] + (m[0] < s.head.length ? 3 : 0), h: s.head, u: `#/cfr/${p.n}/${encodeURIComponent(s.id)}/${encodeURIComponent(m[2] || q)}/${mode}`, t: snip(s.text, m[0]) }); }
     block('10 CFR Part ' + p.n, hits); }
   if (where !== 'cfr') for (const v of (await json('data/docs/index.json')).docs) { if (where !== 'all' && where !== v.type) continue; const T = await json(`data/docs/${v.id}.json`); if (tok !== route.tok) return; T.low ||= T.pages.map(x => x.toLowerCase()); const hits = [];
     T.low.forEach((t, i) => { const m = rank(t); if (m) hits.push({ s: m[1], h: 'Page ' + (i + 1), u: `#/doc/${v.id}/${i + 1}`, t: snip(T.pages[i], m[0]) }); });
     block(`${esc(v.label)} ${esc(v.title)}`, hits); }
-  r.innerHTML = html || '<p>Nothing matches. Try fewer or different words.</p>';
+  r.innerHTML = html || `<p>Nothing matches. Try fewer or different words${mode === 'part' ? '.' : ', or:'}</p>${mode === 'part' ? '' : `<button class="b full" id="wider">${mode === 'exact' ? 'Search for all the words' : 'Search for partial matches'}</button>`}`;
+  if ($('#wider')) $('#wider').onclick = () => setMode(mode === 'exact' ? 'all' : 'part');
 }
 async function about() {
   const tk = route.tok; title('Sources', 1); const N = await nuc(), credits = await (await fetch('data/DECAY-DATA-CREDITS.txt')).text(); let c = {}, n = {}; try { c = await json('data/cfr/index.json'); n = await json('data/docs/index.json'); } catch {}
   if (tk !== route.tok) return; main.innerHTML = `<h2>Decay data</h2><div class="card text"><p>${esc(N.source)}. Calculations use these values. Versions 1.0 and 1.1 used ICRP Publication 107, so some half-lives and decay fractions differ. Check which half-life your procedures or source certificate use.</p>
   <p>This app is not affiliated with or endorsed by Brookhaven National Laboratory or the U.S. Department of Energy. Verify critical values against the primary sources.</p></div>
   <h2>10 CFR</h2><div class="card text"><p>Text from the Electronic Code of Federal Regulations (ecfr.gov), current as of ${esc(c.date)}. The Part 20 Appendix B tables are from the 2026 annual edition. Not updated automatically.</p></div><h2>NRC documents</h2><div class="card text"><p>NUREGs, inspection procedures, inspection manual chapters and regulatory guides as published on nrc.gov, collected ${esc(n.date)}. Not updated automatically.</p></div>
-  <p>Unofficial reference copies. Confirm against the current regulation and your license conditions before relying on them for compliance.</p><p class="mute">HP Field Reference 1.2</p><details><summary>Decay data credits</summary><pre>${esc(credits)}</pre></details>`;
+  <p>Unofficial reference copies. Confirm against the current regulation and your license conditions before relying on them for compliance.</p><p class="mute">HP Field Reference 1.3</p><details><summary>Decay data credits</summary><pre>${esc(credits)}</pre></details>`;
 }
 
 let cleanup = null; window.appReady = true;
@@ -241,9 +270,9 @@ const tall = {}; const fit = () => { const w = innerWidth; tall[w] = Math.max(ta
 fit(); addEventListener('resize', fit);
 async function route() {
   route.tok = Symbol(); const tok = route.tok; cleanup?.(); cleanup = null; main.onscroll = shade; main.scrollTop = 0; shade();
-  const [, a = 'decay', b, c, d] = location.hash.split('/').map(decodeURIComponent);
+  const [, a = 'decay', b, c, d, e] = location.hash.split('/').map(decodeURIComponent);
   const tab = { isotope:'isotopes', about:'docs', updates:'docs', doc:'docs' }[a] || a; main.className = a === 'doc' ? 'doc' : ''; document.querySelectorAll('nav a').forEach(x => { const on = x.hash === '#/' + tab; x.classList.toggle('on', on); if (on) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
-  try { await ({ decay: () => decay(b), isotopes, isotope: () => isotope(b), cfr: () => c ? cfrSec(b, c, d) : b ? cfrPart(b) : cfr(), docs, doc: () => docPage(b, +c), search: () => search(b), updates: () => updatesPage(), about }[a] || (() => decay()))(); }
+  try { await ({ decay: () => decay(b), isotopes, isotope: () => isotope(b), cfr: () => c ? cfrSec(b, c, d, e) : b ? cfrPart(b) : cfr(), docs, doc: () => docPage(b, +c), search: () => search(b), updates: () => updatesPage(), about }[a] || (() => decay()))(); }
   catch (e) { if (tok === route.tok) main.innerHTML = `<div class="result err">This could not be opened: ${esc(e.message)}</div>`; console.error(e); }
 }
 $('#back').onclick = () => history.back(); addEventListener('hashchange', route); route();

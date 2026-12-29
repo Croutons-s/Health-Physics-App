@@ -107,7 +107,7 @@ The app has five tabs, and follows your phone's light or dark setting.
 ### Decay
 
 1. Under **Find**, choose what you want to work out: the activity on a later date, the original activity on an earlier date, or the time to reach a target activity.
-2. Type the isotope. `Co-60`, `60Co` and `cobalt 60` all work.
+2. Type the isotope and pick it from the list, or type its full name. `Co-60`, `60Co` and `cobalt 60` all work.
 3. Enter the activity and pick a unit, from Ci to pCi, TBq to Bq, or dpm.
 4. Enter two dates or an elapsed time. For a target activity, enter the target instead. A reference date is optional there.
 
@@ -128,6 +128,14 @@ Choose a type at the top, or filter by number or title. In a document, you can j
 ### Search
 
 Search everything at once, or limit it to 10 CFR or one type of document. Try `leak test`, `20.1301` or `Ir-192`. Tap a result to open that section or page.
+
+Suggestions appear as you type. Some fill in a search term, and others open an isotope, a section or a document directly.
+
+Choose how to match:
+
+- **All words** finds every word, in any order. Word endings don't matter, so `adding a licensee` also finds "adds" and "licensees". Small words such as "a" and "the" are skipped.
+- **Exact phrase** finds the words together, exactly as typed.
+- **Partial** finds parts of words, so `licens` finds license, licensee and licensing.
 
 ## Keeping it current
 
