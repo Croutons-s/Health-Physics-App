@@ -1,6 +1,8 @@
 package com.hpapp.field;
 import android.app.Activity;
+import android.content.res.Configuration;
 import android.os.Bundle;
+import android.view.View;
 import android.webkit.*;
 import java.io.*;
 import java.util.*;
@@ -14,6 +16,7 @@ public class MainActivity extends Activity {
   @Override protected void onCreate(Bundle state) {
     super.onCreate(state);
     web = new WebView(this);
+    bars((getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES);
     WebSettings s = web.getSettings();
     s.setJavaScriptEnabled(true);
     s.setDomStorageEnabled(true);
@@ -33,6 +36,7 @@ public class MainActivity extends Activity {
         }
         return new WebResourceResponse("text/plain", "utf-8", 404, "Not found", new HashMap<String, String>(), new ByteArrayInputStream(new byte[0]));
       }
+      @Override public void onPageFinished(WebView v, String url) { matchBars(); }
       @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
         // Android can kill the page to free memory: reopen it, but give up if it dies again straight away.
         long now = android.os.SystemClock.elapsedRealtime();
@@ -49,6 +53,15 @@ public class MainActivity extends Activity {
     setContentView(web);
     if (state == null || web.restoreState(state) == null) web.loadUrl("https://" + HOST + "/index.html");
   }
+  /** Colours the system bars like the page behind them (--top and --bg2 in app.css), so the app reads as one surface. */
+  private void bars(boolean dark) {
+    int top = dark ? 0xFF0D1513 : 0xFFEEF4F1, bottom = dark ? 0xFF0A100F : 0xFFE3ECEA, light = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+    getWindow().setStatusBarColor(top); getWindow().setNavigationBarColor(bottom); web.setBackgroundColor(top);
+    getWindow().getDecorView().setSystemUiVisibility(dark ? 0 : light);
+  }
+  /** Asks the page which theme it shows, because an older WebView can stay light while the phone is dark. */
+  private void matchBars() { web.evaluateJavascript("matchMedia('(prefers-color-scheme:dark)').matches", r -> bars("true".equals(r))); }
+  @Override public void onConfigurationChanged(Configuration c) { super.onConfigurationChanged(c); web.postDelayed(this::matchBars, 300); }
   static String type(String p) {
     if (p.endsWith(".html")) return "text/html";
     if (p.endsWith(".css")) return "text/css";

@@ -7,7 +7,7 @@ const json = p => { if (!cache.has(p)) cache.set(p, fetch(p).then(r => { if (!r.
 const nuc = async () => { const j = await json('data/nuclides.json'); j.map ||= new Map(j.nuclides.map(n => [n.n, n])); return j; };
 const store = { get(k, d) { try { return JSON.parse(localStorage[k]) ?? d; } catch { return d; } }, set(k, v) { try { localStorage[k] = JSON.stringify(v); } catch {} } };
 const fmt = (x, n = 4) => x === 0 ? '0' : !isFinite(x) ? '—' : (Math.abs(x) >= 1e-3 && Math.abs(x) < 1e6) ? Number(x.toPrecision(n)).toLocaleString('en-US', { maximumSignificantDigits: n }) : x.toExponential(n - 1).replace('e+', 'e').replace(/e(-?\d+)/, ' × 10^$1').replace(/\^(-?\d+)/, (_, e) => [...e].map(c => c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join(''));
-const dur = s => { for (const [u, l] of [['y','years'],['d','days'],['h','hours'],['min','minutes']]) if (Math.abs(s) >= D.TIME_UNITS[u]) return fmt(s / D.TIME_UNITS[u]) + ' ' + l; return fmt(s) + ' seconds'; };
+const dur = s => { for (const [u, l] of [['y','years'],['d','days'],['h','hours'],['min','minutes']]) if (Math.abs(s) >= D.TIME_UNITS[u]) { const v = fmt(s / D.TIME_UNITS[u]); return v + ' ' + (v === '1' ? l.slice(0, -1) : l); } return fmt(s) + ' seconds'; };
 const UL = { s:'seconds', m:'minutes', min:'minutes', h:'hours', d:'days', y:'years', ky:'thousand years', My:'million years', By:'billion years', Gy:'billion years', Ty:'trillion years', Py:'quadrillion years', ns:'nanoseconds', ms:'milliseconds', 'μs':'microseconds', us:'microseconds' };
 const hlText = t => { const [v, u] = t.split(' '); return v + ' ' + (UL[u] || u); };
 const hl = n => hlText(n.hl);
@@ -20,14 +20,14 @@ const opts = (o, sel) => o.map(x => { const [v, l] = Array.isArray(x) ? x : [x, 
 async function decay(preset) {
   title('Decay calculator'); const N = await nuc(), s = { mode:'now', n:'Co-60', a:'', u:'mCi', u2:'mCi', t0:'', t1:'', target:'', el:'', eu:'d', how:'dates', ...store.get('decay', {}) };
   if (preset && N.map.has(preset)) s.n = preset;
-  main.innerHTML = `<label for="mode">Find</label><select id="mode">${opts([['now','Activity on a later date'],['orig','Original activity on an earlier date'],['when','Time to reach a target activity']], s.mode)}</select>
+  main.innerHTML = `<section class="card"><label for="mode">Find</label><select id="mode">${opts([['now','Activity on a later date'],['orig','Original activity on an earlier date'],['when','Time to reach a target activity']], s.mode)}</select>
   <label for="n">Isotope</label><input id="n" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(s.n)}"><div id="ni" class="mute"></div>
   <label for="a" id="al"></label><div class="row"><input id="a" inputmode="decimal" value="${esc(s.a)}"><select id="u" class="u" aria-label="Activity unit">${opts(Object.keys(D.ACT_UNITS), s.u)}</select></div>
-  <div id="tg"><label for="target">Target activity</label><div class="row"><input id="target" inputmode="decimal" value="${esc(s.target)}"><select id="u2" class="u" aria-label="Target unit">${opts(Object.keys(D.ACT_UNITS), s.u2)}</select></div></div>
-  <div id="hw"><label for="how">Decay time from</label><select id="how">${opts([['dates','Two dates'],['el','Elapsed time']], s.how)}</select></div>
+  <div id="tg"><label for="target">Target activity</label><div class="row"><input id="target" inputmode="decimal" value="${esc(s.target)}"><select id="u2" class="u" aria-label="Target unit">${opts(Object.keys(D.ACT_UNITS), s.u2)}</select></div></div></section>
+  <section class="card"><div id="hw"><label for="how">Decay time from</label><select id="how">${opts([['dates','Two dates'],['el','Elapsed time']], s.how)}</select></div>
   <div id="dt"><label for="t0" id="t0l">Reference date and time</label><input id="t0" type="datetime-local" value="${esc(s.t0)}">
   <div id="t1w"><label for="t1" id="t1l"></label><div class="row"><input id="t1" type="datetime-local" value="${esc(s.t1 || local(new Date))}"><button class="b u" id="nowb">Now</button></div></div></div>
-  <div id="ew"><label for="el">Elapsed time</label><div class="row"><input id="el" inputmode="decimal" value="${esc(s.el)}"><select id="eu" class="u" aria-label="Time unit">${opts(Object.keys(D.TIME_UNITS), s.eu)}</select></div></div>
+  <div id="ew"><label for="el">Elapsed time</label><div class="row"><input id="el" inputmode="decimal" value="${esc(s.el)}"><select id="eu" class="u" aria-label="Time unit">${opts(Object.keys(D.TIME_UNITS), s.eu)}</select></div></div></section>
   <div id="out" aria-live="polite"></div>`;
   const ids = ['mode','n','a','u','target','u2','how','t0','t1','el','eu'];
   const num = id => { const v = $('#' + id).value.replace(/,/g, '').trim(); return v === '' ? NaN : Number(v); };
@@ -64,7 +64,7 @@ async function decay(preset) {
     say(`${n.n} ${s.mode === 'orig' ? 'original activity' : 'activity'}<b>${fmt(r / D.ACT_UNITS[s.u])} ${s.u}</b>${fmt(r / D.ACT_UNITS[alt])} ${alt}<br>${dur(t)} elapsed, ${fmt(t / n.s)} × half-life`);
     if (s.mode === 'now' && n.d.some(x => N.map.has(x[0]))) {
       const ch = D.ingrowth(N.map, n.n, bq, t).slice(1).filter(x => x.a > 0);
-      out.insertAdjacentHTML('beforeend', `<details><summary>Decay products grown in</summary><p class="mute">Assumes a pure ${n.n} source at the reference time and that no decay product escapes.</p><div class="scroll"><table class="kv">${ch.map(x => `<tr><th>${x.n}</th><td>${fmt(x.a / D.ACT_UNITS[s.u])} ${s.u}</td></tr>`).join('')}</table></div></details>`);
+      out.insertAdjacentHTML('beforeend', `<details><summary><strong>Decay products grown in</strong></summary><p class="mute">Assumes a pure ${n.n} source at the reference time and that no decay product escapes.</p><div class="scroll"><table class="kv">${ch.map(x => `<tr><th>${x.n}</th><td>${fmt(x.a / D.ACT_UNITS[s.u])} ${s.u}</td></tr>`).join('')}</table></div></details>`);
     }
   };
   for (const i of ids) $('#' + i).addEventListener('input', calc);
@@ -86,22 +86,25 @@ async function isotope(id) {
   const sa = D.specificActivity(n), parents = N.nuclides.filter(p => p.d.some(x => x[0] === id));
   const B = await json('data/cfr/appb.json'), bp = B.z[n.z];
   const link = x => N.map.has(x) ? `<a href="#/isotope/${x}">${x}</a>` : x;
-  main.innerHTML = `<div class="result">Half-life<b>${hl(n)}</b>${dur(n.s)}</div><table class="kv">
+  main.innerHTML = `<div class="result">Half-life<b>${hl(n)}</b>${dur(n.s) === hl(n) ? '' : dur(n.s)}</div><a class="b on full" href="#/decay/${n.n}">Calculate decay for ${n.n}</a><table class="kv">
   <tr><th>Decay constant</th><td>${fmt(D.lambda(n))} per second</td></tr><tr><th>Ten half-lives</th><td>${dur(n.s * 10)}</td></tr>
   <tr><th>Specific activity</th><td>${fmt(sa / 3.7e10)} Ci/g<br>${fmt(sa / 1e9)} GBq/g</td></tr><tr><th>Atomic mass</th><td>${n.m.toFixed(4)} u</td></tr></table>
-  <h2>Decays to</h2><div class="scroll"><table class="kv"><tr><td>Product</td><td>Mode</td><td>Fraction</td></tr>${n.d.map(([p, b, m]) => `<tr><td>${m === 'SF' ? 'Fission products' : link(p)}</td><td>${MODES[m] || esc(m)}</td><td>${fmt(b * 100, 5)}%</td></tr>`).join('')}</table></div>
-  ${parents.length ? `<h2>Produced by decay of</h2><p>${parents.map(p => link(p.n)).join(', ')}</p>` : ''}
-  <p><a href="#/decay/${n.n}">Calculate decay for ${n.n}</a></p>${bp ? `<p>10 CFR 20 Appendix B limits, ${n.e.toLowerCase()}: ${bp.map((f, i) => `<a href="#/cfr/20/${encodeURIComponent(B.id)}/${f}">table page ${i + 1}</a>`).join(', ')}</p>` : ''}<p class="mute">Half-life, masses and decay modes: ${esc(N.source)}. All calculations use this half-life.</p>`;
+  <h2>Decays to</h2><div class="scroll"><table class="kv"><tr class="hd"><td>Product</td><td>Mode</td><td>Fraction</td></tr>${n.d.map(([p, b, m]) => `<tr><td>${m === 'SF' ? 'Fission products' : link(p)}</td><td>${MODES[m] || esc(m)}</td><td>${fmt(b * 100, 5)}%</td></tr>`).join('')}</table></div>
+  ${parents.length ? `<h2>Produced by decay of</h2><div class="links">${parents.map(p => link(p.n)).join('')}</div>` : ''}
+  ${bp ? `<h2>10 CFR 20 Appendix B limits, ${n.e.toLowerCase()}</h2><div class="links">${bp.map((f, i) => `<a href="#/cfr/20/${encodeURIComponent(B.id)}/${f}">Table page ${i + 1}</a>`).join('')}</div>` : ''}<p class="mute">Half-life, masses and decay modes: ${esc(N.source)}. All calculations use this half-life.</p>`;
 }
 
 /* 10 CFR */
+// Part titles arrive in capitals, which are slow to read in a list.
+const SMALL = new Set('a an and as at by for from in of on or the to under with'.split(' '));
+const cased = t => /[a-z]/.test(t) ? t : t.toLowerCase().replace(/[a-z]+/g, (w, i) => /^(nrc|us)$/.test(w) ? w.toUpperCase() : i && SMALL.has(w) && !/[:.] $/.test(t.slice(0, i)) ? w : w[0].toUpperCase() + w.slice(1));
 async function cfr() {
   title('10 CFR'); const I = await json('data/cfr/index.json'), u = await updates(), ch = new Set((u?.cfr || []).map(c => c.part)), ban = await uBanner();
-  main.innerHTML = `<p class="mute">eCFR text current as of ${esc(I.date)}</p>${ban}<ul class="list">${I.parts.map(p => `<li><a href="#/cfr/${p.n}"><span><strong>Part ${p.n}</strong> ${esc(p.title)}</span>${ch.has(p.n) ? '<span class="new">Changed</span>' : ''}</a></li>`).join('')}</ul>`;
+  main.innerHTML = `<p class="mute">eCFR text current as of ${esc(I.date)}</p>${ban}<ul class="list num">${I.parts.map(p => `<li><a href="#/cfr/${p.n}"><strong><span class="vh">Part </span>${p.n}</strong><span>${esc(cased(p.title))}</span>${ch.has(p.n) ? '<span class="new">Changed</span>' : ''}</a></li>`).join('')}</ul>`;
 }
 async function cfrPart(n) {
   const P = await json(`data/cfr/part-${n}.json`); title('Part ' + n, 1); let g = null;
-  main.innerHTML = `<h2>${esc(P.title)}</h2><input id="q" type="search" placeholder="Filter sections" aria-label="Filter sections"><div id="r"></div>`;
+  main.innerHTML = `<h2>${esc(cased(P.title))}</h2><input id="q" type="search" placeholder="Filter sections" aria-label="Filter sections"><div id="r"></div>`;
   const go = () => { const q = $('#q').value.toLowerCase(); let h = ''; g = null; for (const s of P.sections) { if (q && !s.head.toLowerCase().includes(q)) continue;
     if (s.sub !== g) { h += (g !== null ? '</ul>' : '') + (s.sub ? `<h3>${esc(s.sub)}</h3>` : '') + '<ul class="list">'; g = s.sub; } h += `<li><a href="#/cfr/${n}/${encodeURIComponent(s.id)}"><span>${esc(s.head)}</span></a></li>`; }
     $('#r').innerHTML = h ? h + '</ul>' : '<p>No section title matches.</p>'; };
@@ -110,8 +113,8 @@ async function cfrPart(n) {
 async function cfrSec(n, id, q) {
   const P = await json(`data/cfr/part-${n}.json`), I = await json('data/cfr/index.json'), i = P.sections.findIndex(s => s.id === id), s = P.sections[i]; if (!s) return cfrPart(n);
   const chg = ((await updates())?.cfr || []).find(c => c.part === n && c.id === id);
-  title(/^[\d.]+[a-z]?$/.test(id) ? '§ ' + id : id, 1); const nb = (x, l) => x ? `<a class="b" href="#/cfr/${n}/${encodeURIComponent(x.id)}">${l} ${esc(x.id)}</a>` : '<span></span>';
-  main.innerHTML = `${chg ? `<p class="result warn">${chg.removed ? 'Removed from' : 'Changed in'} the eCFR ${cday(chg.date)}. The text below is the older version. <a href="#/updates">See updates</a></p>` : ''}<article class="cfr"><h2>${esc(s.head)}</h2>${s.html}</article><p class="row">${nb(P.sections[i - 1], '‹')}<span style="text-align:right">${nb(P.sections[i + 1], '›')}</span></p><p class="mute">eCFR, current as of ${esc(I.date)}</p>`;
+  title(/^[\d.]+[a-z]?$/.test(id) ? '§ ' + id : id, 1); const nb = (x, a, z) => x ? `<a class="b" href="#/cfr/${n}/${encodeURIComponent(x.id)}">${a}${esc(x.id)}${z}</a>` : '<span></span>';
+  main.innerHTML = `${chg ? `<p class="result warn">${chg.removed ? 'Removed from' : 'Changed in'} the eCFR ${cday(chg.date)}. The text below is the older version. <a href="#/updates">See updates</a></p>` : ''}<article class="cfr"><h2>${esc(s.head)}</h2>${s.html}</article><div class="row pager">${nb(P.sections[i - 1], '‹ ', '')}${nb(P.sections[i + 1], '', ' ›')}</div><p class="mute">eCFR, current as of ${esc(I.date)}</p>`;
   document.querySelectorAll('.cfr img').forEach(m => { const w = document.createElement('div'); w.className = 'fig'; m.replaceWith(w); w.append(m); m.onclick = () => w.classList.toggle('big'); });
   if (q?.startsWith('appb-')) document.getElementById(q)?.scrollIntoView(); else if (q) highlight($('.cfr'), q);
 }
@@ -129,30 +132,31 @@ const TYPES = { NUREG:'NUREG', IP:'Inspection Procedures (IP)', IMC:'Inspection 
 const SERIES = { 'NUREG-1556':'NUREG-1556, Materials Licenses', 'NUREG-1757':'NUREG-1757, Decommissioning', 'NUREG-2155':'NUREG-2155, Part 37 Security' };
 async function docs() {
   title('Documents'); const I = await json('data/docs/index.json'), nw = new Set(((await updates())?.docs || []).map(d => d.id)), ban = await uBanner(); let type = store.get('dtype', 'all');
-  main.innerHTML = `<div class="chips" role="group" aria-label="Document type">${['all', ...Object.keys(TYPES)].map(k => `<button class="b" data-k="${k}">${k === 'all' ? 'All' : SHORT[k]}</button>`).join('')}</div><input id="q" type="search" placeholder="Filter by number or title" aria-label="Filter documents">${ban}<div id="r"></div><p class="mute">${I.docs.length} documents from nrc.gov, collected ${esc(I.date)}. <a href="#/about">Sources</a></p>`;
+  main.innerHTML = `<div class="seg" role="group" aria-label="Document type">${['all', ...Object.keys(TYPES)].map(k => `<button class="b" data-k="${k}">${k === 'all' ? 'All' : SHORT[k]}</button>`).join('')}</div><input id="q" type="search" placeholder="Filter by number or title" aria-label="Filter documents">${ban}<div id="r"></div><p class="mute">${I.docs.length} documents from nrc.gov, collected ${esc(I.date)}. <a href="#/about">Sources</a></p>`;
   const go = () => { const w = $('#q').value.toLowerCase().split(/\s+/).filter(Boolean); let h = '', g = null;
     for (const k of Object.keys(TYPES)) { if (type !== 'all' && type !== k) continue; const L = I.docs.filter(d => d.type === k && w.every(x => (d.label + ' ' + d.title).toLowerCase().includes(x))); if (!L.length) continue;
       h += `<h2>${TYPES[k]}</h2>`; g = null; let open = false;
-      for (const d of L) { const ser = k === 'NUREG' ? d.label.slice(0, 10) : ''; if (ser !== g) { h += (open ? '</ul>' : '') + (ser ? `<h3>${SERIES[ser] || ser}</h3>` : '') + '<ul class="list">'; g = ser; open = true; }
+      for (const d of L) { const ser = k === 'NUREG' ? d.label.slice(0, 10) : ''; if (ser !== g) { h += (open ? '</ul>' : '') + (ser ? `<h3>${SERIES[ser] || ser}</h3>` : '') + '<ul class="list two">'; g = ser; open = true; }
         h += `<li><a href="#/doc/${d.id}"><span><strong>${esc(k === 'NUREG' ? d.label.replace(/^NUREG-1\d+ /, '') : d.label)}</strong> ${esc(d.title)}</span>${nw.has(d.id) ? '<span class="new">Newer version</span>' : `<span>${esc(d.date || '')}</span>`}</a></li>`; }
       h += '</ul>'; }
-    $('#r').innerHTML = h || '<p>No document matches.</p>'; document.querySelectorAll('.chips button').forEach(b => { b.classList.toggle('on', b.dataset.k === type); b.setAttribute('aria-pressed', b.dataset.k === type); }); };
-  $('#q').oninput = go; $('.chips').onclick = e => { const b = e.target.closest('button'); if (b) { type = b.dataset.k; store.set('dtype', type); go(); } }; go();
+    $('#r').innerHTML = h || '<p>No document matches.</p>'; document.querySelectorAll('.seg button').forEach(b => { b.classList.toggle('on', b.dataset.k === type); b.setAttribute('aria-pressed', b.dataset.k === type); }); };
+  $('#q').oninput = go; $('.seg').onclick = e => { const b = e.target.closest('button'); if (b) { type = b.dataset.k; store.set('dtype', type); go(); } }; go();
 }
 let pdfjs;
 async function docPage(id, page) {
   const I = await json('data/docs/index.json'), v = I.docs.find(x => x.id === id); if (!v) return docs();
   title(`${v.label.replace('NUREG-1556 ', '')} ${v.title}`, 1); const tok = route.tok, nv = ((await updates())?.docs || []).some(d => d.id === id);
-  main.innerHTML = `<div class="pdfbar"><input id="pg" inputmode="numeric" aria-label="Page"><span class="mute">of ${v.sizes.length}</span><button class="b" id="toc">Contents</button><button class="b" id="zo" aria-label="Zoom out">−</button><button class="b" id="zi" aria-label="Zoom in">+</button>${nv ? '<a class="old" href="#/updates">The NRC lists a newer PDF for this document</a>' : ''}</div><div id="tocl" hidden></div><div id="pages"></div>`;
-  const box = $('#pages'), base = main.clientWidth - 28; let z = store.get('zoom', 1), cur = 1;
+  main.innerHTML = `<div class="pdfbar"><input id="pg" inputmode="numeric" aria-label="Page"><span class="mute">of ${v.sizes.length}</span><button class="b" id="toc">Contents</button><button class="b" id="zo" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><button class="b" id="zi" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button>${nv ? '<a class="old" href="#/updates">The NRC lists a newer PDF for this document</a>' : ''}</div><div id="tocl" hidden></div><div id="pages"></div>`;
+  const box = $('#pages'), css = getComputedStyle(main), padTop = parseFloat(css.paddingTop), base = main.clientWidth - 2 * parseFloat(css.paddingLeft), under = () => padTop + $('.pdfbar').offsetHeight + 8; let z = store.get('zoom', 1), cur = 1;
   if (v.toc.length) $('#tocl').innerHTML = `<ul class="list">${v.toc.map(([l, t, p]) => `<li><a data-p="${p}" href="#" style="padding-left:${14 + l * 14}px"><span>${esc(t)}</span><span>${p}</span></a></li>`).join('')}</ul>`; else $('#toc').hidden = true;
   box.innerHTML = v.sizes.map((_, i) => `<div class="page" data-p="${i + 1}"></div>`).join(''); const pages = [...box.children];
   const layout = () => { pages.forEach((d, i) => { const [w, h] = v.sizes[i]; d.style.width = base * z + 'px'; d.style.height = base * z * h / w + 'px'; d.replaceChildren(); d.r = 0; }); };
-  const goTo = p => { cur = Math.min(Math.max(1, p | 0), pages.length); main.scrollTop = pages[cur - 1].offsetTop - 64; $('#pg').value = cur; };
+  // under(): height covered by the header and the PDF bar
+  const goTo = p => { cur = Math.min(Math.max(1, p | 0), pages.length); main.scrollTop = pages[cur - 1].offsetTop - under(); $('#pg').value = cur; };
   if (!pdfjs) { const m = await import('./lib/pdf.min.mjs'); globalThis.pdfjsWorker = await import('./lib/pdf.worker.min.mjs'); pdfjs = m; }
   const buf = await (await fetch('data/docs/' + v.file)).arrayBuffer(); if (tok !== route.tok) return;
   const doc = await pdfjs.getDocument({ data: buf, cMapUrl: 'lib/cmaps/', cMapPacked: true, standardFontDataUrl: 'lib/standard_fonts/', isEvalSupported: false }).promise;
-  if (tok !== route.tok) return doc.destroy(); cleanup = () => { io.disconnect(); main.onscroll = null; doc.destroy(); };
+  if (tok !== route.tok) return doc.destroy(); cleanup = () => { io.disconnect(); main.onscroll = shade; doc.destroy(); };
   const draw = async d => { const my = d.r = Symbol(), pg = await doc.getPage(+d.dataset.p); if (d.r !== my) return;
     const w = base * z, dpr = Math.min(devicePixelRatio || 1, 4096 / w, 3), vp = pg.getViewport({ scale: w / pg.getViewport({ scale: 1 }).width * dpr }), c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
     await pg.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise; if (d.r === my) { d.replaceChildren(c); d.dataset.ok = 1; } };
@@ -163,7 +167,7 @@ async function docPage(id, page) {
   $('#pg').onchange = e => goTo(+e.target.value);
   $('#toc').onclick = () => { $('#tocl').hidden = !$('#tocl').hidden; main.scrollTop = 0; };
   $('#tocl').onclick = e => { const a = e.target.closest('[data-p]'); if (a) { e.preventDefault(); $('#tocl').hidden = true; goTo(+a.dataset.p); } };
-  main.onscroll = () => { const y = main.scrollTop + 100; let lo = 0, hi = pages.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (pages[m].offsetTop <= y) lo = m; else hi = m - 1; } if (cur !== lo + 1) { cur = lo + 1; if (document.activeElement !== $('#pg')) $('#pg').value = cur; store.set('pg-' + id, cur); } };
+  main.onscroll = () => { shade(); const y = main.scrollTop + under() + 40; let lo = 0, hi = pages.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (pages[m].offsetTop <= y) lo = m; else hi = m - 1; } if (cur !== lo + 1) { cur = lo + 1; if (document.activeElement !== $('#pg')) $('#pg').value = cur; store.set('pg-' + id, cur); } };
 }
 
 /* Update check */
@@ -186,11 +190,11 @@ const uBanner = async () => { const u = await updates(), n = uCount(u); return n
 async function updatesPage(msg = '') {
   title('Updates', 1); const u = await updates(), I = await json('data/docs/index.json'), C = await json('data/cfr/index.json'), n = uCount(u), parts = u ? [...new Set(u.cfr.map(c => c.part))] : [];
   main.innerHTML = `<p>This app holds NRC documents collected ${cday(I.date)} and 10 CFR text current as of ${cday(C.date)}.</p>
-  <button class="b on" id="go"${running ? ' disabled' : ''}>Check now</button> <span id="ustat" class="mute" aria-live="polite">${esc(progress || msg || (u ? 'Last checked ' + day(u.at) : 'Not checked yet'))}</span>
+  <button class="b on full" id="go"${running ? ' disabled' : ''}>Check now</button> <span id="ustat" class="mute" aria-live="polite">${esc(progress || msg || (u ? 'Last checked ' + day(u.at) : 'Not checked yet'))}</span>
   <label class="tick"><input type="checkbox" id="auto"${store.get('auto', true) ? ' checked' : ''}> Check weekly when I open the app and have service</label>
   ${u && !n && !u.failed.length ? '<div class="result"><b>Everything is current</b>No newer versions were listed.</div>' : ''}${u && !n && u.failed.length ? '<div class="result warn">No newer versions found, but not everything could be checked.</div>' : ''}
   ${u?.docs.length ? `<h2>Documents</h2><ul class="list">${u.docs.map(d => `<li><a class="hit" href="${esc(d.url)}"><strong>${esc(d.name)}</strong><small>${d.ml ? `New PDF on nrc.gov, ${esc(d.ml)}` : esc(d.note)}</small></a></li>`).join('')}</ul>` : ''}
-  ${parts.length ? `<h2>10 CFR</h2>${parts.map(p => { const L = u.cfr.filter(c => c.part === p); return `<details><summary><strong>Part ${p}</strong>, ${L.length} section${L.length > 1 ? 's' : ''} changed</summary><ul class="list">${L.map(c => `<li><a class="hit" href="https://www.ecfr.gov/current/title-10/${/^\d+\.\d/.test(c.id) ? 'section-' + esc(c.id) : 'part-' + p}"><strong>${esc(c.name)}</strong><small>${c.removed ? 'Removed' : 'Changed'} ${cday(c.date)}</small></a></li>`).join('')}</ul></details>`; }).join('')}` : ''}
+  ${parts.length ? `<h2>10 CFR</h2>${parts.map(p => { const L = u.cfr.filter(c => c.part === p); return `<details><summary><strong>Part ${p}</strong><span>${L.length} section${L.length > 1 ? 's' : ''} changed</span></summary><ul class="list">${L.map(c => `<li><a class="hit" href="https://www.ecfr.gov/current/title-10/${/^\d+\.\d/.test(c.id) ? 'section-' + esc(c.id) : 'part-' + p}"><strong>${esc(c.name)}</strong><small>${c.removed ? 'Removed' : 'Changed'} ${cday(c.date)}</small></a></li>`).join('')}</ul></details>`; }).join('')}` : ''}
   ${n ? '<p class="mute">Links open the current version in your browser. The copies in this app stay as they are until you install a newer version of the app.</p>' : ''}
   ${u?.failed.length ? `<details><summary>${u.failed.length} could not be checked</summary><p>${u.failed.map(esc).join('<br>')}</p></details>` : ''}`;
   $('#auto').onchange = e => store.set('auto', e.target.checked);
@@ -211,7 +215,7 @@ async function search(q0 = '') {
   const at = (t, a) => { let i = -1; while ((i = t.indexOf(a, i + 1)) >= 0) if (!same || !/[a-z0-9]/.test((t[i - 1] || ' ') + (t[i + a.length] || ' '))) return i; return -1; };
   const rank = t => { for (const a of alts) { const i = at(t, a); if (i >= 0) return [i, 2, a]; } if (same) return null; let f = -1; for (const w of terms) { const j = t.indexOf(w); if (j < 0) return null; if (f < 0) f = j; } return [f, 1]; };
   const snip = (t, i) => (i > 60 ? '…' : '') + esc(t.slice(Math.max(0, i - 60), i + 140)) + '…'; let html = '', total = 0;
-  const block = (h, hits) => { if (!hits.length) return; total += hits.length; hits.sort((a, b) => b.s - a.s); html += `<details${total < 40 ? ' open' : ''}><summary><strong>${h}</strong> (${hits.length})</summary><ul class="list">${hits.slice(0, 50).map(x => `<li><a class="hit" href="${x.u}"><strong>${esc(x.h)}</strong><small>${x.t}</small></a></li>`).join('')}</ul>${hits.length > 50 ? `<p class="mute">Showing the best 50 of ${hits.length}. Add a word to narrow it.</p>` : ''}</details>`; r.innerHTML = html; };
+  const block = (h, hits) => { if (!hits.length) return; total += hits.length; hits.sort((a, b) => b.s - a.s); html += `<details${total < 40 ? ' open' : ''}><summary><strong>${h}</strong><span>${hits.length}</span></summary><ul class="list">${hits.slice(0, 50).map(x => `<li><a class="hit" href="${x.u}"><strong>${esc(x.h)}</strong><small>${x.t}</small></a></li>`).join('')}</ul>${hits.length > 50 ? `<p class="mute">Showing the best 50 of ${hits.length}. Add a word to narrow it.</p>` : ''}</details>`; r.innerHTML = html; };
   if (where === 'all' || where === 'cfr') for (const p of (await json('data/cfr/index.json')).parts) { const P = await json(`data/cfr/part-${p.n}.json`); if (tok !== route.tok) return; const hits = [];
     for (const s of P.sections) { s.text ||= (s.head + ' ' + new DOMParser().parseFromString(s.html.replace(/<(\/p|\/td|\/h\d|br)/g, ' <$1'), 'text/html').body.textContent).replace(/\s+/g, ' '); s.low ||= s.text.toLowerCase(); const m = rank(s.low); if (m) hits.push({ s: m[1] + (m[0] < s.head.length ? 2 : 0), h: s.head, u: `#/cfr/${p.n}/${encodeURIComponent(s.id)}/${encodeURIComponent(m[2] || q)}`, t: snip(s.text, m[0]) }); }
     block('10 CFR Part ' + p.n, hits); }
@@ -222,17 +226,21 @@ async function search(q0 = '') {
 }
 async function about() {
   title('Sources', 1); const N = await nuc(); let c = {}, n = {}; try { c = await json('data/cfr/index.json'); n = await json('data/docs/index.json'); } catch {}
-  main.innerHTML = `<h2>Decay data</h2><p>${esc(N.source)}. Calculations use these values. Versions 1.0 and 1.1 used ICRP Publication 107, so some half-lives and decay fractions differ. Check which half-life your procedures or source certificate use.</p>
-  <p>This app is not affiliated with or endorsed by Brookhaven National Laboratory or the U.S. Department of Energy. Verify critical values against the primary sources.</p>
-  <h2>10 CFR</h2><p>Text from the Electronic Code of Federal Regulations (ecfr.gov), current as of ${esc(c.date)}. The Part 20 Appendix B tables are from the 2026 annual edition. Not updated automatically.</p><h2>NRC documents</h2><p>NUREGs, inspection procedures, inspection manual chapters and regulatory guides as published on nrc.gov, collected ${esc(n.date)}. Not updated automatically.</p>
-  <p>Unofficial reference copies. Confirm against the current regulation and your license conditions before relying on them for compliance.</p><p class="mute">HP Field Reference 1.2</p><details><summary>Decay data credits</summary><pre style="white-space:pre-wrap">${esc(await (await fetch('data/DECAY-DATA-CREDITS.txt')).text())}</pre></details>`;
+  main.innerHTML = `<h2>Decay data</h2><div class="card text"><p>${esc(N.source)}. Calculations use these values. Versions 1.0 and 1.1 used ICRP Publication 107, so some half-lives and decay fractions differ. Check which half-life your procedures or source certificate use.</p>
+  <p>This app is not affiliated with or endorsed by Brookhaven National Laboratory or the U.S. Department of Energy. Verify critical values against the primary sources.</p></div>
+  <h2>10 CFR</h2><div class="card text"><p>Text from the Electronic Code of Federal Regulations (ecfr.gov), current as of ${esc(c.date)}. The Part 20 Appendix B tables are from the 2026 annual edition. Not updated automatically.</p></div><h2>NRC documents</h2><div class="card text"><p>NUREGs, inspection procedures, inspection manual chapters and regulatory guides as published on nrc.gov, collected ${esc(n.date)}. Not updated automatically.</p></div>
+  <p>Unofficial reference copies. Confirm against the current regulation and your license conditions before relying on them for compliance.</p><p class="mute">HP Field Reference 1.2</p><details><summary>Decay data credits</summary><pre>${esc(await (await fetch('data/DECAY-DATA-CREDITS.txt')).text())}</pre></details>`;
 }
 
 let cleanup = null; window.appReady = true;
+const shade = () => document.body.classList.toggle('under', main.scrollTop > 4);   // the header is clear until something scrolls under it
+// Hide the tab bar while the on-screen keyboard is open, so it does not cover the field being typed in.
+const tall = {}; const fit = () => { const w = innerWidth; tall[w] = Math.max(tall[w] || 0, innerHeight); document.body.classList.toggle('kb', innerHeight < tall[w] - 150); };
+fit(); addEventListener('resize', fit);
 async function route() {
-  route.tok = Symbol(); const tok = route.tok; cleanup?.(); cleanup = null; main.onscroll = null; main.scrollTop = 0;
+  route.tok = Symbol(); const tok = route.tok; cleanup?.(); cleanup = null; main.onscroll = shade; main.scrollTop = 0; shade();
   const [, a = 'decay', b, c, d] = location.hash.split('/').map(decodeURIComponent);
-  const tab = { isotope:'isotopes', about:'docs', updates:'docs', doc:'docs' }[a] || a; document.querySelectorAll('nav a').forEach(x => x.classList.toggle('on', x.hash === '#/' + tab));
+  const tab = { isotope:'isotopes', about:'docs', updates:'docs', doc:'docs' }[a] || a; main.className = a === 'doc' ? 'doc' : ''; document.querySelectorAll('nav a').forEach(x => { const on = x.hash === '#/' + tab; x.classList.toggle('on', on); if (on) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
   try { await ({ decay: () => decay(b), isotopes, isotope: () => isotope(b), cfr: () => c ? cfrSec(b, c, d) : b ? cfrPart(b) : cfr(), docs, doc: () => docPage(b, +c), search: () => search(b), updates: () => updatesPage(), about }[a] || (() => decay()))(); }
   catch (e) { if (tok === route.tok) main.innerHTML = `<div class="result err">This could not be opened: ${esc(e.message)}</div>`; console.error(e); }
 }
