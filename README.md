@@ -15,6 +15,27 @@
 
 HP Field Reference puts the regulations, licensing guidance and decay data used in byproduct materials work on your phone. Everything is stored in the app, so it works on job sites with no cell service.
 
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/decay-dark.webp">
+  <img src="docs/screenshots/decay-light.webp" alt="Decay calculator showing 100 mCi of Mo-99 decayed for 24 hours" width="23%">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/isotope-dark.webp">
+  <img src="docs/screenshots/isotope-light.webp" alt="Cs-137 page with half-life, specific activity and decay products" width="23%">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/cfr-dark.webp">
+  <img src="docs/screenshots/cfr-light.webp" alt="List of 10 CFR parts" width="23%">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/documents-dark.webp">
+  <img src="docs/screenshots/documents-light.webp" alt="List of NRC documents with type filters" width="23%">
+</picture>
+
+</div>
+
 ## What's inside
 
 | | |
@@ -81,7 +102,7 @@ The package name is `com.hpapp.field`.
 
 ## How to use it
 
-The app has five tabs.
+The app has five tabs, and follows your phone's light or dark setting.
 
 ### Decay
 
