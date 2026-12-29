@@ -43,7 +43,9 @@ HP Field Reference puts the regulations, licensing guidance and decay data used 
 | **Decay calculator** | Current activity, original activity, or time to reach a target activity, with decay product ingrowth |
 | **Isotope lookup** | Half-life, specific activity, decay modes and decay products for 1,269 radionuclides |
 | **10 CFR** | 21 parts, including Parts 19, 20, 30 to 37, 39, 40, 70, 71 and 150 |
-| **NRC documents** | 53 PDFs: every NUREG-1556 volume, NUREG-1757, NUREG-2155, inspection procedures, manual chapters and Regulatory Guide 8.39 |
+| **Event reporting** | NRC Operations Center and Regional Office numbers, medical event criteria, and 32 other reporting and notice triggers with their deadlines |
+| **NRC documents** | 150 PDFs: the NRC Enforcement Policy and Enforcement Manual, the Allegation Manual, every NUREG-1556 volume, NUREG-1757, NUREG-2155, inspection procedures, manual chapters, management directives, Regulatory Guide 8.39, and the regulatory issue summaries that apply to byproduct material |
+| **Toolboxes** | Enforcement and allegation documents gathered in one place, with links to the sections used most and to the 10 CFR sections behind them |
 | **Search** | One search across all the regulations and documents |
 
 <details>
@@ -51,19 +53,27 @@ HP Field Reference puts the regulations, licensing guidance and decay data used 
 
 **10 CFR parts:** 2, 19, 20, 21, 30, 31, 32, 33, 34, 35, 36, 37, 39, 40, 61, 70, 71, 110, 150, 170 and 171
 
-**NUREG:** NUREG-1556 Volumes 1 to 22 (Volume 22 is a draft for comment), NUREG-1757 Volumes 1 to 3, and NUREG-2155
+**NUREG:** NUREG-1556 Volumes 1 to 22 (Volume 22 is a draft for comment), NUREG-1757 Volumes 1 to 3, NUREG-2155, NUREG/BR-0240 and NUREG/BR-0313
 
-**Inspection Procedures:** 87102, 87103, 87104, 87121 to 87130, 87132, 87133, 87134, 87137, 87139 and 87141 to 87144
+**Inspection Procedures:** 40002, 87102, 87103, 87104, 87121 to 87130, 87132, 87133, 87134, 87137, 87139, 87141 to 87144, and 93100
 
 **Inspection Manual Chapters:** 0610, 0610 Appendix B and 2800
 
 **Regulatory Guides:** 8.39
 
+**Management Directives:** 8.1, 8.2, 8.3, 8.8 and 8.10
+
+**Policies, manuals and notices:** Enforcement Policy (February 24, 2026), Enforcement Manual (Rev. 13) with Appendices C and E, Allegation Manual (2025) and NRC Form 3
+
+**Regulatory Issue Summaries:** 2002-10, 19, 20, 23; 2003-11, 17; 2004-11, 17, 18; 2005-06, 10, 13, 15, 16, 18, 21, 23, 24, 31; 2006-11, 18, 19, 25, 26, 27, 27 Supp. 1; 2007-03, 04, 05, 07, 13, 14, 15, 22, 23, 27, 28; 2008-02, 07, 09, 11, 12, 13, 17, 18, 23, 24, 31; 2009-07, 15; 2010-02, 04, 09; 2011-01, 09, 10; 2012-01, 04; 2013-01, 04, 10, 12, 14; 2014-01, 04, 08, 10; 2015-02, 03, 08, 18, 19; 2016-06, 11; 2017-02, 06; 2018-01, 03, 04; 2022-03; 2026-03. These are the ones addressed to byproduct material licensees that the NRC has not withdrawn. General administrative notices are left out.
+
+**Enforcement Guidance Memoranda:** 13-003. The others in effect are about reactors and facility security.
+
 </details>
 
 ## Install
 
-You need a phone or tablet with Android 8.0 or newer. The download is about 137 MB, so use Wi-Fi if you can. There is no iPhone version.
+You need a phone or tablet with Android 8.0 or newer. The download is about 170 MB, so use Wi-Fi if you can. There is no iPhone version.
 
 ### With Obtainium (recommended)
 
@@ -125,9 +135,17 @@ Pick a part, then a section. Type in the filter box to narrow the list by sectio
 
 Choose a type at the top, or filter by number or title. In a document, you can jump to a page, open its contents list and zoom. The app remembers the page you were on.
 
+The **Enforcement Toolbox** and **Allegation Toolbox** at the top gather the documents for that work, whatever their type. Each document also stays in its usual category. The Allegation Toolbox also has the NRC Safety Hotline number.
+
+### Menu and event reporting
+
+The menu button at the top right has the NRC Operations Center number, event reporting, medical event criteria, NRC phone numbers and the two toolboxes. Tapping a number opens your phone's dialer with it filled in.
+
+Events are listed by type or by deadline. Each page gives the criteria, who to notify and by when, and links to the 10 CFR sections it is condensed from. These are NRC rules: Agreement State licensees report to their State program.
+
 ### Search
 
-Search everything at once, or limit it to 10 CFR or one type of document. Try `leak test`, `20.1301` or `Ir-192`. Tap a result to open that section or page.
+Search everything at once, or limit it to 10 CFR, one type of document or a toolbox. Try `leak test`, `20.1301` or `Ir-192`. Tap a result to open that section or page.
 
 Suggestions appear as you type. Some fill in a search term, and others open an isotope, a section or a document directly.
 
