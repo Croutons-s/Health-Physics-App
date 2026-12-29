@@ -6,7 +6,7 @@
 --ink:#13201b;--mute:#4c5a54;--line:rgba(19,50,40,.13);--rim:rgba(19,50,40,.20);
 --acc:#0b5d4b;--accink:#fff;--tint:rgba(11,110,88,.13);--tintedge:rgba(11,93,75,.20);--result:rgba(212,240,230,.74);
 --warn:#8a4b00;--warnbg:rgba(255,236,200,.82);--warnedge:rgba(160,95,0,.28);--err:#a32a1c;--errbg:rgba(214,64,44,.12);--erredge:rgba(163,42,28,.28);
---mark:#ffe27a;--shadow:0 1px 2px rgba(16,45,36,.05),0 6px 20px rgba(16,45,36,.06);--float:0 2px 6px rgba(16,45,36,.08),0 10px 30px rgba(16,45,36,.16);
+--mark:#ffe27a;--float-bg:#f8fbfa;--shadow:0 1px 2px rgba(16,45,36,.05),0 6px 20px rgba(16,45,36,.06);--float:0 2px 6px rgba(16,45,36,.08),0 10px 30px rgba(16,45,36,.16);
 --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234c5a54' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E");
 --head:58px;--foot:92px;--gut:14px;color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--top:#0d1513;--bg2:#0a100f;--glow1:rgba(50,170,140,.22);--glow2:rgba(60,110,170,.20);
@@ -14,7 +14,7 @@
 --ink:#e9f1ed;--mute:#a9b8b1;--line:rgba(255,255,255,.10);--rim:rgba(255,255,255,.16);
 --acc:#76d6bc;--accink:#06231b;--tint:rgba(90,205,172,.15);--tintedge:rgba(118,214,188,.24);--result:rgba(90,205,172,.15);
 --warn:#ffc46b;--warnbg:rgba(255,176,46,.14);--warnedge:rgba(255,190,90,.28);--err:#ff9d8f;--errbg:rgba(255,100,80,.14);--erredge:rgba(255,130,110,.30);
---mark:#7a6100;--shadow:none;--float:0 10px 30px rgba(0,0,0,.45);
+--mark:#7a6100;--float-bg:#17211e;--shadow:none;--float:0 10px 30px rgba(0,0,0,.45);
 --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a9b8b1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E")}}
 @media(prefers-reduced-transparency:reduce){:root{--panel:#fff;--solid:#fff;--field:#fff;--bar:#f6faf8}}
 @media(prefers-reduced-transparency:reduce) and (prefers-color-scheme:dark){:root{--panel:#19221f;--solid:#19221f;--field:#222c28;--bar:#121c19}}
@@ -50,6 +50,12 @@ input:focus,select:focus{outline:2px solid transparent;border-color:var(--acc);b
 .b:active{background-color:var(--tint)}.b.on{background:var(--acc);color:var(--accink);border-color:transparent}.b:disabled{opacity:.55}.b.full{display:flex;width:100%;margin:14px 0}
 .row{display:flex}.row>*{flex:1;min-width:0}.row>*+*{margin-left:8px}.row>.u{flex:0 0 98px}.pager{margin:14px 0}.pager .b{font-size:15px;line-height:1.25;text-align:center}
 .tick{display:flex;align-items:center;color:var(--ink);font-size:16px;font-weight:400;min-height:48px}.tick input{width:22px;height:22px;min-height:0;flex:none;margin:0 12px 0 0;accent-color:var(--acc)}
+
+/* Autocomplete. Nearly solid, because it sits on top of other text */
+.ac{position:relative}.sug{position:absolute;z-index:2;top:calc(100% + 6px);left:0;right:0;margin:0;padding:6px;list-style:none;max-height:min(330px,48vh);overflow-y:auto;overscroll-behavior:contain;border-radius:18px;border:1px solid var(--rim);background:var(--float-bg);box-shadow:var(--float)}
+.sug li{display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:9px 10px;border-radius:12px;line-height:1.3;cursor:pointer}.sug li:active,.sug [aria-selected=true]{background:var(--tint)}
+.sug span:first-child{min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.sug span:last-child{flex:none;margin-left:12px;color:var(--mute);font-size:14px}
+form .ac .sug{right:-106px}#how{margin:10px 0 0}#hint{margin:6px 4px 12px}
 
 /* Panels */
 .card,.list,.kv,.cfr,.result,details{background:var(--panel);border:1px solid var(--edge);border-radius:20px;box-shadow:var(--shadow)}
