@@ -1,0 +1,194 @@
+import * as D from './decay.js';
+const $ = (s, r = document) => r.querySelector(s), main = $('#main');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+const cache = new Map();
+const json = p => { if (!cache.has(p)) cache.set(p, fetch(p).then(r => { if (!r.ok) throw Error('Missing file ' + p); return r.json(); }).catch(e => { cache.delete(p); throw e; })); return cache.get(p); };
+const nuc = async () => { const j = await json('data/nuclides.json'); j.map ||= new Map(j.nuclides.map(n => [n.n, n])); return j; };
+const store = { get(k, d) { try { return JSON.parse(localStorage[k]) ?? d; } catch { return d; } }, set(k, v) { try { localStorage[k] = JSON.stringify(v); } catch {} } };
+const fmt = (x, n = 4) => x === 0 ? '0' : !isFinite(x) ? '—' : (Math.abs(x) >= 1e-3 && Math.abs(x) < 1e6) ? Number(x.toPrecision(n)).toLocaleString('en-US', { maximumSignificantDigits: n }) : x.toExponential(n - 1).replace('e+', 'e').replace(/e(-?\d+)/, ' × 10^$1').replace(/\^(-?\d+)/, (_, e) => [...e].map(c => c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join(''));
+const dur = s => { for (const [u, l] of [['y','years'],['d','days'],['h','hours'],['min','minutes']]) if (Math.abs(s) >= D.TIME_UNITS[u]) return fmt(s / D.TIME_UNITS[u]) + ' ' + l; return fmt(s) + ' seconds'; };
+const UL = { s:'seconds', m:'minutes', min:'minutes', h:'hours', d:'days', y:'years', ky:'thousand years', My:'million years', By:'billion years', Gy:'billion years', Ty:'trillion years', Py:'quadrillion years', ns:'nanoseconds', ms:'milliseconds', 'μs':'microseconds', us:'microseconds' };
+const hlText = t => { const [v, u] = t.split(' '); return v + ' ' + (UL[u] || u); };
+const hl = n => hlText(n.hl);
+const MODES = { 'β-':'beta minus', 'β+ & EC':'positron or electron capture', EC:'electron capture', 'α':'alpha', IT:'isomeric transition', SF:'spontaneous fission' };
+const local = d => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
+const title = (t, back) => { $('#title').textContent = t; $('#back').hidden = !back; };
+const opts = (o, sel) => o.map(x => { const [v, l] = Array.isArray(x) ? x : [x, x]; return `<option value="${esc(v)}"${v === sel ? ' selected' : ''}>${esc(l)}</option>`; }).join('');
+
+/* Decay calculator */
+async function decay(preset) {
+  title('Decay calculator'); const N = await nuc(), s = { mode:'now', n:'Co-60', a:'', u:'mCi', u2:'mCi', t0:'', t1:'', target:'', el:'', eu:'d', how:'dates', ...store.get('decay', {}) };
+  if (preset && N.map.has(preset)) s.n = preset;
+  main.innerHTML = `<label for="mode">Find</label><select id="mode">${opts([['now','Activity on a later date'],['orig','Original activity on an earlier date'],['when','Time to reach a target activity']], s.mode)}</select>
+  <label for="n">Isotope</label><input id="n" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(s.n)}"><div id="ni" class="mute"></div>
+  <label for="a" id="al"></label><div class="row"><input id="a" inputmode="decimal" value="${esc(s.a)}"><select id="u" class="u" aria-label="Activity unit">${opts(Object.keys(D.ACT_UNITS), s.u)}</select></div>
+  <div id="tg"><label for="target">Target activity</label><div class="row"><input id="target" inputmode="decimal" value="${esc(s.target)}"><select id="u2" class="u" aria-label="Target unit">${opts(Object.keys(D.ACT_UNITS), s.u2)}</select></div></div>
+  <div id="hw"><label for="how">Decay time from</label><select id="how">${opts([['dates','Two dates'],['el','Elapsed time']], s.how)}</select></div>
+  <div id="dt"><label for="t0" id="t0l">Reference date and time</label><input id="t0" type="datetime-local" value="${esc(s.t0)}">
+  <div id="t1w"><label for="t1" id="t1l"></label><div class="row"><input id="t1" type="datetime-local" value="${esc(s.t1 || local(new Date))}"><button class="b u" id="nowb">Now</button></div></div></div>
+  <div id="ew"><label for="el">Elapsed time</label><div class="row"><input id="el" inputmode="decimal" value="${esc(s.el)}"><select id="eu" class="u" aria-label="Time unit">${opts(Object.keys(D.TIME_UNITS), s.eu)}</select></div></div>
+  <div id="out" aria-live="polite"></div>`;
+  const ids = ['mode','n','a','u','target','u2','how','t0','t1','el','eu'];
+  const num = id => { const v = $('#' + id).value.replace(/,/g, '').trim(); return v === '' ? NaN : Number(v); };
+  const calc = () => {
+    for (const i of ids) s[i] = $('#' + i).value;
+    store.set('decay', { ...s, t1: '' });
+    const when = s.mode === 'when';
+    $('#tg').hidden = !when; $('#hw').hidden = when; $('#dt').hidden = !when && s.how !== 'dates'; $('#t1w').hidden = when; $('#ew').hidden = when || s.how !== 'el';
+    $('#al').textContent = s.mode === 'orig' ? 'Activity on the later date' : 'Starting activity';
+    $('#t1l').textContent = s.mode === 'orig' ? 'Date and time of that activity' : 'Calculate for';
+    $('#t0l').textContent = s.mode === 'orig' ? 'Earlier date and time' : when ? 'Reference date and time (optional)' : 'Reference date and time';
+    const out = $('#out'), say = (m, e) => out.innerHTML = m ? `<div class="result${e ? ' err' : ''}">${m}</div>` : '';
+    const n = D.findNuclides(N.nuclides, s.n)[0];
+    $('#ni').innerHTML = n ? `Using <a href="#/isotope/${n.n}">${n.n} (${n.e})</a>, half-life ${hl(n)}` : '';
+    if (!n) return say(s.n.trim() ? 'No radionuclide matches that name.' : '', 1);
+    const a = num('a'); if (s.a.trim() === '') return say('');
+    if (!(a > 0) || !isFinite(a)) return say('Enter an activity greater than zero.', 1);
+    const bq = a * D.ACT_UNITS[s.u];
+    if (when) {
+      if (s.target.trim() === '') return say('');
+      const b = num('target') * D.ACT_UNITS[s.u2]; if (!(b > 0)) return say('Enter a target greater than zero.', 1);
+      if (b > bq) return say('The target is higher than the starting activity.', 1);
+      const t = D.timeTo(bq, b, n.s), t0 = s.t0 ? new Date(s.t0).getTime() : NaN, dd = new Date(t0 + t * 1000);
+      return say(`Time to reach ${fmt(num('target'))} ${s.u2}<b>${dur(t)}</b>${fmt(t / n.s)} × half-life${isNaN(t0) ? '' : isNaN(dd) || dd.getFullYear() > 9999 ? '' : `<br>Reached ${dd.toLocaleString([], { dateStyle:'long', timeStyle:'short' })}`}`);
+    }
+    let t;
+    if (s.how === 'el') { if (s.el.trim() === '') return say(''); t = num('el') * D.TIME_UNITS[s.eu]; }
+    else { if (!s.t0 || !s.t1) return say('Enter both dates.'); t = (new Date(s.t1) - new Date(s.t0)) / 1000; }
+    if (!(t >= 0)) return say(s.how === 'el' ? 'Enter an elapsed time of zero or more.' : 'The later date is before the earlier date. Check the dates, or switch what you want to find.', 1);
+    const r = s.mode === 'orig' ? bq * Math.pow(2, t / n.s) : D.decayed(bq, n.s, t);
+    if (!isFinite(r)) return say('Too many half-lives have passed to work back to an original activity.', 1);
+    const si = s.u.includes('Bq');
+    const alt = si ? (r >= 3.7e10 ? 'Ci' : r >= 3.7e7 ? 'mCi' : 'µCi') : (r >= 1e12 ? 'TBq' : r >= 1e9 ? 'GBq' : r >= 1e6 ? 'MBq' : r >= 1e3 ? 'kBq' : 'Bq');
+    say(`${n.n} ${s.mode === 'orig' ? 'original activity' : 'activity'}<b>${fmt(r / D.ACT_UNITS[s.u])} ${s.u}</b>${fmt(r / D.ACT_UNITS[alt])} ${alt}<br>${dur(t)} elapsed, ${fmt(t / n.s)} × half-life`);
+    if (s.mode === 'now' && n.d.some(x => N.map.has(x[0]))) {
+      const ch = D.ingrowth(N.map, n.n, bq, t).slice(1).filter(x => x.a > 0);
+      out.insertAdjacentHTML('beforeend', `<details><summary>Decay products grown in</summary><p class="mute">Assumes a pure ${n.n} source at the reference time and that no decay product escapes.</p><div class="scroll"><table class="kv">${ch.map(x => `<tr><th>${x.n}</th><td>${fmt(x.a / D.ACT_UNITS[s.u])} ${s.u}</td></tr>`).join('')}</table></div></details>`);
+    }
+  };
+  for (const i of ids) $('#' + i).addEventListener('input', calc);
+  $('#nowb').onclick = () => { $('#t1').value = local(new Date); calc(); };
+  calc();
+}
+
+/* Isotopes */
+const COMMON = 'H-3 C-14 F-18 P-32 S-35 Cr-51 Co-57 Co-60 Ni-63 Ga-67 Ge-68 Se-75 Kr-85 Sr-90 Y-90 Mo-99 Tc-99m Pd-103 Cd-109 In-111 I-123 I-125 I-131 Cs-137 Pm-147 Gd-153 Yb-169 Lu-177 Ir-192 Tl-201 Tl-204 Ra-223 Ra-226 Ac-225 Am-241 Cf-252'.split(' ');
+async function isotopes() {
+  title('Isotope half-lives'); const N = await nuc();
+  main.innerHTML = `<input id="q" type="search" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="Co-60, 99mTc, cesium" aria-label="Search isotopes" value="${esc(store.get('iso', ''))}"><div id="r"></div><p class="mute">${N.nuclides.length} radionuclides. <a href="#/about">Data source</a></p>`;
+  const go = () => { const q = $('#q').value; store.set('iso', q); const L = q.trim() ? D.findNuclides(N.nuclides, q) : COMMON.map(n => N.map.get(n));
+    $('#r').innerHTML = L.length ? `<ul class="list">${L.slice(0, 80).map(n => `<li><a href="#/isotope/${n.n}"><span><strong>${n.n}</strong> ${n.e}</span><span>${hl(n)}</span></a></li>`).join('')}</ul>` : '<p>No radionuclide matches. Stable isotopes are not listed.</p>'; };
+  $('#q').oninput = go; go();
+}
+async function isotope(id) {
+  const N = await nuc(), n = N.map.get(id); if (!n) return isotopes(); title(`${n.n} ${n.e}`, 1);
+  const sa = D.specificActivity(n), parents = N.nuclides.filter(p => p.d.some(x => x[0] === id));
+  const B = await json('data/cfr/appb.json'), bp = B.z[n.z];
+  const link = x => N.map.has(x) ? `<a href="#/isotope/${x}">${x}</a>` : x;
+  main.innerHTML = `<div class="result">Half-life<b>${hl(n)}</b>${dur(n.s)}</div><table class="kv">
+  ${n.en ? `<tr><th>ENSDF value, for comparison</th><td>${hlText(n.en[0])}<br>${Math.abs(n.s / n.en[1] - 1) < 5e-5 ? 'Same' : `App value is ${fmt(Math.abs(n.s / n.en[1] - 1) * 100, 2)}% ${n.s > n.en[1] ? 'longer' : 'shorter'}`}</td></tr>` : ''}
+  <tr><th>Decay constant</th><td>${fmt(D.lambda(n))} per second</td></tr><tr><th>Ten half-lives</th><td>${dur(n.s * 10)}</td></tr>
+  <tr><th>Specific activity</th><td>${fmt(sa / 3.7e10)} Ci/g<br>${fmt(sa / 1e9)} GBq/g</td></tr><tr><th>Atomic mass</th><td>${n.m.toFixed(4)} u</td></tr></table>
+  <h2>Decays to</h2><div class="scroll"><table class="kv"><tr><td>Product</td><td>Mode</td><td>Fraction</td></tr>${n.d.map(([p, b, m]) => `<tr><td>${m === 'SF' ? 'Fission products' : link(p)}</td><td>${MODES[m] || esc(m)}</td><td>${fmt(b * 100, 5)}%</td></tr>`).join('')}</table></div>
+  ${parents.length ? `<h2>Produced by decay of</h2><p>${parents.map(p => link(p.n)).join(', ')}</p>` : ''}
+  <p><a href="#/decay/${n.n}">Calculate decay for ${n.n}</a></p>${bp ? `<p>10 CFR 20 Appendix B limits, ${n.e.toLowerCase()}: ${bp.map((f, i) => `<a href="#/cfr/20/${encodeURIComponent(B.id)}/${f}">table page ${i + 1}</a>`).join(', ')}</p>` : ''}<p class="mute">Half-life, masses and decay modes: ${esc(N.source)}. All calculations use this half-life.${n.en ? ` Comparison: ${esc(N.ensdf)}.` : ''}</p>`;
+}
+
+/* 10 CFR */
+async function cfr() {
+  title('10 CFR'); const I = await json('data/cfr/index.json');
+  main.innerHTML = `<p class="mute">eCFR text current as of ${esc(I.date)}</p><ul class="list">${I.parts.map(p => `<li><a href="#/cfr/${p.n}"><span><strong>Part ${p.n}</strong> ${esc(p.title)}</span></a></li>`).join('')}</ul>`;
+}
+async function cfrPart(n) {
+  const P = await json(`data/cfr/part-${n}.json`); title('Part ' + n, 1); let g = null;
+  main.innerHTML = `<h2>${esc(P.title)}</h2><input id="q" type="search" placeholder="Filter sections" aria-label="Filter sections"><div id="r"></div>`;
+  const go = () => { const q = $('#q').value.toLowerCase(); let h = ''; g = null; for (const s of P.sections) { if (q && !s.head.toLowerCase().includes(q)) continue;
+    if (s.sub !== g) { h += (g !== null ? '</ul>' : '') + (s.sub ? `<h3>${esc(s.sub)}</h3>` : '') + '<ul class="list">'; g = s.sub; } h += `<li><a href="#/cfr/${n}/${encodeURIComponent(s.id)}"><span>${esc(s.head)}</span></a></li>`; }
+    $('#r').innerHTML = h ? h + '</ul>' : '<p>No section title matches.</p>'; };
+  $('#q').oninput = go; go();
+}
+async function cfrSec(n, id, q) {
+  const P = await json(`data/cfr/part-${n}.json`), I = await json('data/cfr/index.json'), i = P.sections.findIndex(s => s.id === id), s = P.sections[i]; if (!s) return cfrPart(n);
+  title(/^[\d.]+[a-z]?$/.test(id) ? '§ ' + id : id, 1); const nb = (x, l) => x ? `<a class="b" href="#/cfr/${n}/${encodeURIComponent(x.id)}">${l} ${esc(x.id)}</a>` : '<span></span>';
+  main.innerHTML = `<article class="cfr"><h2>${esc(s.head)}</h2>${s.html}</article><p class="row">${nb(P.sections[i - 1], '‹')}<span style="text-align:right">${nb(P.sections[i + 1], '›')}</span></p><p class="mute">eCFR, current as of ${esc(I.date)}</p>`;
+  document.querySelectorAll('.cfr img').forEach(m => { const w = document.createElement('div'); w.className = 'fig'; m.replaceWith(w); w.append(m); m.onclick = () => w.classList.toggle('big'); });
+  if (q?.startsWith('appb-')) document.getElementById(q)?.scrollIntoView(); else if (q) highlight($('.cfr'), q);
+}
+function highlight(root, q) {
+  const w = document.createTreeWalker(root, 4), L = []; while (w.nextNode()) L.push(w.currentNode); const terms = q.toLowerCase().split(/\s+/).filter(Boolean); let first;
+  const phrase = root.textContent.toLowerCase().includes(q.toLowerCase()) ? [q.toLowerCase()] : terms;
+  const re = new RegExp('(' + phrase.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'ig');
+  for (const t of L) { const p = t.data.split(re); if (p.length < 2) continue; const f = document.createDocumentFragment();
+    p.forEach((x, i) => { if (i % 2) { const m = document.createElement('mark'); m.textContent = x; first ||= m; f.append(m); } else f.append(x); }); t.replaceWith(f); }
+  first?.scrollIntoView({ block: 'center' });
+}
+
+/* NUREG */
+async function nureg() {
+  title('NUREG-1556'); const I = await json('data/nureg/index.json');
+  main.innerHTML = `<p class="mute">Consolidated Guidance About Materials Licenses. ${new Set(I.vols.map(v => v.vol)).size} volumes, plus a supplement to Volume 2. Collected ${esc(I.date)}.</p><ul class="list">${I.vols.map(v => `<li><a href="#/nureg/${v.id}"><span><strong>Vol. ${v.vol}${v.rev ? `, Rev. ${v.rev}` : ''}</strong> ${esc(v.title)}</span><span>${esc(v.date || '')}</span></a></li>`).join('')}</ul>`;
+}
+let pdfjs;
+async function nuregVol(id, page, q) {
+  const I = await json('data/nureg/index.json'), v = I.vols.find(x => x.id === id); if (!v) return nureg();
+  title(`Vol. ${v.vol}${v.rev ? ` Rev. ${v.rev}` : ''} ${v.title}`, 1); const tok = route.tok;
+  main.innerHTML = `<div class="pdfbar"><input id="pg" inputmode="numeric" aria-label="Page"><span class="mute">of ${v.sizes.length}</span><button class="b" id="toc">Contents</button><button class="b" id="zo" aria-label="Zoom out">−</button><button class="b" id="zi" aria-label="Zoom in">+</button></div><div id="tocl" hidden></div><div id="pages"></div>`;
+  const box = $('#pages'), base = main.clientWidth - 28; let z = store.get('zoom', 1), cur = 1;
+  if (v.toc.length) $('#tocl').innerHTML = `<ul class="list">${v.toc.map(([l, t, p]) => `<li><a data-p="${p}" href="#" style="padding-left:${14 + l * 14}px"><span>${esc(t)}</span><span>${p}</span></a></li>`).join('')}</ul>`; else $('#toc').hidden = true;
+  box.innerHTML = v.sizes.map((_, i) => `<div class="page" data-p="${i + 1}"></div>`).join(''); const pages = [...box.children];
+  const layout = () => { pages.forEach((d, i) => { const [w, h] = v.sizes[i]; d.style.width = base * z + 'px'; d.style.height = base * z * h / w + 'px'; d.replaceChildren(); d.r = 0; }); };
+  const goTo = p => { cur = Math.min(Math.max(1, p | 0), pages.length); main.scrollTop = pages[cur - 1].offsetTop - 64; $('#pg').value = cur; };
+  if (!pdfjs) { const m = await import('./lib/pdf.min.mjs'); globalThis.pdfjsWorker = await import('./lib/pdf.worker.min.mjs'); pdfjs = m; }
+  const buf = await (await fetch('data/nureg/' + v.file)).arrayBuffer(); if (tok !== route.tok) return;
+  const doc = await pdfjs.getDocument({ data: buf, cMapUrl: 'lib/cmaps/', cMapPacked: true, standardFontDataUrl: 'lib/standard_fonts/', isEvalSupported: false }).promise;
+  if (tok !== route.tok) return doc.destroy(); cleanup = () => { io.disconnect(); main.onscroll = null; doc.destroy(); };
+  const draw = async d => { const my = d.r = Symbol(), pg = await doc.getPage(+d.dataset.p); if (d.r !== my) return;
+    const w = base * z, dpr = Math.min(devicePixelRatio || 1, 4096 / w, 3), vp = pg.getViewport({ scale: w / pg.getViewport({ scale: 1 }).width * dpr }), c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
+    await pg.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise; if (d.r === my) { d.replaceChildren(c); d.dataset.ok = 1; } };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { if (!e.target.r) draw(e.target).catch(x => { if (tok === route.tok) e.target.textContent = 'This page could not be drawn: ' + x.message; }); } else { e.target.r = 0; e.target.replaceChildren(); } }), { root: main, rootMargin: '900px 0px' });
+  layout(); goTo(page || store.get('pg-' + id, 1)); pages.forEach(p => io.observe(p));
+  const rezoom = f => { z = Math.min(4, Math.max(1, z * f)); store.set('zoom', z); const c = cur; io.disconnect(); layout(); goTo(c); pages.forEach(p => io.observe(p)); };
+  $('#zi').onclick = () => rezoom(1.4); $('#zo').onclick = () => rezoom(1 / 1.4);
+  $('#pg').onchange = e => goTo(+e.target.value);
+  $('#toc').onclick = () => { $('#tocl').hidden = !$('#tocl').hidden; main.scrollTop = 0; };
+  $('#tocl').onclick = e => { const a = e.target.closest('[data-p]'); if (a) { e.preventDefault(); $('#tocl').hidden = true; goTo(+a.dataset.p); } };
+  main.onscroll = () => { const y = main.scrollTop + 100; let lo = 0, hi = pages.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (pages[m].offsetTop <= y) lo = m; else hi = m - 1; } if (cur !== lo + 1) { cur = lo + 1; if (document.activeElement !== $('#pg')) $('#pg').value = cur; store.set('pg-' + id, cur); } };
+}
+
+/* Search across everything */
+async function search(q0 = '') {
+  title('Search'); main.innerHTML = `<form id="f" class="row"><input id="q" type="search" placeholder="Leak test, 20.1301, survey meter" aria-label="Search regulations and guidance" value="${esc(q0)}"><button class="b u">Search</button></form>
+  <label for="in">Search in</label><select id="in">${opts([['all','10 CFR and NUREG-1556'],['cfr','10 CFR only'],['nureg','NUREG-1556 only']], store.get('in', 'all'))}</select><div id="r"></div>`;
+  $('#f').onsubmit = e => { e.preventDefault(); $('#q').blur(); store.set('in', $('#in').value); const h = '#/search/' + encodeURIComponent($('#q').value.trim()); if (location.hash === h) route(); else location.hash = h; };
+  $('#in').onchange = () => { store.set('in', $('#in').value); if (q0) route(); };
+  if (!q0) return; const tok = route.tok, r = $('#r'), where = $('#in').value, q = q0.toLowerCase().replace(/^§\s*/, ''), terms = q.split(/\s+/); r.innerHTML = '<p class="mute">Searching…</p>';
+  const N = await nuc(), hit = D.findNuclides(N.nuclides, q)[0], id = hit && hit.n.toLowerCase(), full = hit && hit.e.toLowerCase() + id.replace(/^[a-z]+/, ''), sq = q.replace(/[\s-]/g, '');
+  const same = hit && [id, full, id.replace(/^([a-z]+)-(.+)$/, '$2$1')].some(x => x.replace(/-/g, '') === sq), alts = same ? [full, id] : [q];   // Ir-192 also finds Iridium-192
+  const at = (t, a) => { let i = -1; while ((i = t.indexOf(a, i + 1)) >= 0) if (!same || !/[a-z0-9]/.test((t[i - 1] || ' ') + (t[i + a.length] || ' '))) return i; return -1; };
+  const rank = t => { for (const a of alts) { const i = at(t, a); if (i >= 0) return [i, 2, a]; } if (same) return null; let f = -1; for (const w of terms) { const j = t.indexOf(w); if (j < 0) return null; if (f < 0) f = j; } return [f, 1]; };
+  const snip = (t, i) => (i > 60 ? '…' : '') + esc(t.slice(Math.max(0, i - 60), i + 140)) + '…'; let html = '', total = 0;
+  const block = (h, hits) => { if (!hits.length) return; total += hits.length; hits.sort((a, b) => b.s - a.s); html += `<details${total < 40 ? ' open' : ''}><summary><strong>${h}</strong> (${hits.length})</summary><ul class="list">${hits.slice(0, 50).map(x => `<li><a class="hit" href="${x.u}"><strong>${esc(x.h)}</strong><small>${x.t}</small></a></li>`).join('')}</ul>${hits.length > 50 ? `<p class="mute">Showing the best 50 of ${hits.length}. Add a word to narrow it.</p>` : ''}</details>`; r.innerHTML = html; };
+  if (where !== 'nureg') for (const p of (await json('data/cfr/index.json')).parts) { const P = await json(`data/cfr/part-${p.n}.json`); if (tok !== route.tok) return; const hits = [];
+    for (const s of P.sections) { s.text ||= (s.head + ' ' + new DOMParser().parseFromString(s.html.replace(/<(\/p|\/td|\/h\d|br)/g, ' <$1'), 'text/html').body.textContent).replace(/\s+/g, ' '); s.low ||= s.text.toLowerCase(); const m = rank(s.low); if (m) hits.push({ s: m[1] + (m[0] < s.head.length ? 2 : 0), h: s.head, u: `#/cfr/${p.n}/${encodeURIComponent(s.id)}/${encodeURIComponent(m[2] || q)}`, t: snip(s.text, m[0]) }); }
+    block('10 CFR Part ' + p.n, hits); }
+  if (where !== 'cfr') for (const v of (await json('data/nureg/index.json')).vols) { const T = await json(`data/nureg/${v.id}.json`); if (tok !== route.tok) return; T.low ||= T.pages.map(x => x.toLowerCase()); const hits = [];
+    T.low.forEach((t, i) => { const m = rank(t); if (m) hits.push({ s: m[1], h: 'Page ' + (i + 1), u: `#/nureg/${v.id}/${i + 1}`, t: snip(T.pages[i], m[0]) }); });
+    block(`NUREG-1556 Vol. ${v.vol} ${esc(v.title)}`, hits); }
+  r.innerHTML = html || '<p>Nothing matches. Try fewer or different words.</p>';
+}
+async function about() {
+  title('Sources', 1); const N = await nuc(); let c = {}, n = {}; try { c = await json('data/cfr/index.json'); n = await json('data/nureg/index.json'); } catch {}
+  main.innerHTML = `<h2>Decay data</h2><p>${esc(N.source)}. Calculations use these values. The isotope page also shows the ENSDF half-life where there is one, from ${esc(N.ensdf)}. The two can differ, so check which half-life your procedures or source certificate use.</p>
+  <h2>10 CFR</h2><p>Text from the Electronic Code of Federal Regulations (ecfr.gov), current as of ${esc(c.date)}. The Part 20 Appendix B tables are from the 2026 annual edition. Not updated automatically.</p><h2>NUREG-1556</h2><p>Published NRC documents from nrc.gov, collected ${esc(n.date)}.</p>
+  <p>Unofficial reference copies. Confirm against the current regulation and your license conditions before relying on them for compliance.</p><details><summary>Decay data licence</summary><pre style="white-space:pre-wrap">${esc(await (await fetch('data/LICENSE-ICRP-107.txt')).text())}</pre></details>`;
+}
+
+let cleanup = null; window.appReady = true;
+async function route() {
+  route.tok = Symbol(); const tok = route.tok; cleanup?.(); cleanup = null; main.onscroll = null; main.scrollTop = 0;
+  const [, a = 'decay', b, c, d] = location.hash.split('/').map(decodeURIComponent);
+  const tab = { isotope:'isotopes', about:'isotopes' }[a] || a; document.querySelectorAll('nav a').forEach(x => x.classList.toggle('on', x.hash === '#/' + tab));
+  try { await ({ decay: () => decay(b), isotopes, isotope: () => isotope(b), cfr: () => c ? cfrSec(b, c, d) : b ? cfrPart(b) : cfr(), nureg: () => b ? nuregVol(b, +c) : nureg(), search: () => search(b), about }[a] || (() => decay()))(); }
+  catch (e) { if (tok === route.tok) main.innerHTML = `<div class="result err">This could not be opened: ${esc(e.message)}</div>`; console.error(e); }
+}
+$('#back').onclick = () => history.back(); addEventListener('hashchange', route); route();

@@ -1,0 +1,57 @@
+package com.hpapp.field;
+import android.app.Activity;
+import android.os.Bundle;
+import android.webkit.*;
+import java.io.*;
+import java.util.*;
+
+/** Shows the bundled web app. Every request is answered from the APK; the app has no internet permission. */
+public class MainActivity extends Activity {
+  static final String HOST = "app.local";
+  private WebView web;
+  private static long lastLoss = -60000;
+
+  @Override protected void onCreate(Bundle state) {
+    super.onCreate(state);
+    web = new WebView(this);
+    WebSettings s = web.getSettings();
+    s.setJavaScriptEnabled(true);
+    s.setDomStorageEnabled(true);
+    s.setAllowFileAccess(false);
+    s.setAllowContentAccess(false);
+    web.setWebViewClient(new WebViewClient() {
+      @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+        String path = r.getUrl().getPath();
+        if (HOST.equals(r.getUrl().getHost()) && path != null) {
+          if (path.equals("/")) path = "/index.html";
+          try { return new WebResourceResponse(type(path), path.matches(".*\\.(html|css|js|mjs|json|txt)") ? "utf-8" : null, 200, "OK", new HashMap<String, String>(), getAssets().open(path.substring(1))); }
+          catch (IOException e) { /* answered as 404 below */ }
+        }
+        return new WebResourceResponse("text/plain", "utf-8", 404, "Not found", new HashMap<String, String>(), new ByteArrayInputStream(new byte[0]));
+      }
+      @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
+        // Android can kill the page to free memory: reopen it, but give up if it dies again straight away.
+        long now = android.os.SystemClock.elapsedRealtime();
+        if (now - lastLoss > 15000) { lastLoss = now; recreate(); } else finish();
+        return true;
+      }
+      @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return !HOST.equals(r.getUrl().getHost()); }
+    });
+    setContentView(web);
+    if (state == null || web.restoreState(state) == null) web.loadUrl("https://" + HOST + "/index.html");
+  }
+  static String type(String p) {
+    if (p.endsWith(".html")) return "text/html";
+    if (p.endsWith(".css")) return "text/css";
+    if (p.endsWith("js")) return "text/javascript";
+    if (p.endsWith(".json")) return "application/json";
+    if (p.endsWith(".pdf")) return "application/pdf";
+    if (p.endsWith(".png")) return "image/png";
+    if (p.endsWith(".gif")) return "image/gif";
+    if (p.endsWith(".jpg")) return "image/jpeg";
+    return "application/octet-stream";
+  }
+  @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); web.saveState(b); }
+  @Override public void onBackPressed() { if (web.canGoBack()) web.goBack(); else super.onBackPressed(); }
+  @Override protected void onDestroy() { if (web.getParent() != null) ((android.view.ViewGroup) web.getParent()).removeView(web); web.destroy(); super.onDestroy(); }
+}
