@@ -9,6 +9,7 @@ const S = [T('Inspection procedures', B + 'inspection-manual/inspection-procedur
 const V = 'consolidated-guidance-about-materials-licenses-nureg-1556', W = 'consolidated-decommissioning-guidance-nureg-1757';
 for (let i = 1; i <= 22; i++) S.push({ kind: 'page', id: 'v' + i, name: nm('v' + i), url: `${P}${V}/v${i}` });
 for (let i = 1; i <= 3; i++) S.push({ kind: 'page', id: 'nureg-1757-v' + i, name: nm('nureg-1757-v' + i), url: `${P}${W}/v${i}` });
+S.push({ kind: 'first', id: 'enforcement-policy', name: nm('enforcement-policy'), url: 'https://www.nrc.gov/about-nrc/regulatory/enforcement/enforce-pol' });   // lists the current policy first, then its history
 S.push({ kind: 'page', id: 'nureg-2155', name: nm('nureg-2155'), url: P + 'nureg-2155/r2' }, { kind: 'index', name: 'NUREG-2155', what: 'Revision # is listed', pattern: '/nureg-2155/(r\\d+)"', url: P + 'nureg-2155' },
   { kind: 'index', name: 'NUREG-1556', what: 'Volume # is listed', pattern: '/' + V + '/(v\\d+)"', url: P + V }, { kind: 'index', name: 'NUREG-1757', what: 'Volume # is listed', pattern: '/' + W + '/(v\\d+)"', url: P + W });
 const q = S.slice(); await Promise.all([1, 2, 3].map(async () => { for (let s; (s = q.shift());) s.known = parse(s, await get(s.url)); }));

@@ -11,6 +11,8 @@ How to build HP Field Reference, refresh its bundled data and run its tests. For
 - Other NRC documents: list them in `tools/documents.tsv`, then run `docs.py` and `ocr.py`.
 - After any data refresh, run `node watch.mjs ../www/data` to reset the update-check baseline. It fails if a bundled PDF is not the one the NRC lists.
 - After any refresh of the regulations or documents, also run `node suggest.mjs ../www/data` to rebuild the autocomplete list.
+- Event reporting: the criteria, deadlines and phone numbers are written by hand in `www/events.js`. After any 10 CFR refresh, run `node test_events.mjs ../www/data live`. It fails if a cited section, threshold or deadline no longer reads the way it did. Read the regulation before changing the test.
+- To add or replace one type of document, run `docs.py PDF_DIR DOCS_DIR DATE TYPE`. The other documents stay as they are.
 - Search: `www/match.js` holds the matching rules, used by both the results and the highlighting. `www/suggest.js` decides what autocomplete offers.
 - Decay data: `python3 -I tools/decaydata.py ENSDF_DIR ENDF_DECAY_DIR mass_1.mas20.txt tools/nuclides.tsv www/data/nuclides.json DATE`. The inputs are the latest zip from nndc.bnl.gov/ensdfarchivals, the ENDF-6 decay sublibrary from nndc.bnl.gov/endf-releases (B-VIII.1), and AME2020 `mass_1.mas20.txt` from www-nds.iaea.org/amdc. Read the printed log: it lists every place where ENSDF overrides ENDF/B.
 - `tools/nuclides.tsv` fixes each nuclide's name, display unit, ENSDF level and ENDF file. Isomer names follow versions 1.0 and 1.1 (Hf-178m is the 31-year state), which is not always ENSDF's numbering.

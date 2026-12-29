@@ -2,6 +2,7 @@ import * as D from './decay.js';
 import { check } from './check.js';
 import { MATCH, matcher, marks } from './match.js';
 import { COMMON, isotopesFor, searchFor } from './suggest.js';
+import { HOC, NRESP, REGIONS, GROUPS, TIERS, HAVE, EVENTS, eventText } from './events.js';
 const $ = (s, r = document) => r.querySelector(s), main = $('#main');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
 const cache = new Map();
@@ -152,7 +153,7 @@ function highlight(root, q, mode) {
 }
 
 /* Documents */
-const TYPES = { NUREG:'NUREG', IP:'Inspection Procedures (IP)', IMC:'Inspection Manual Chapters (IMC)', RG:'Regulatory Guides' }, SHORT = { NUREG:'NUREG', IP:'IP', IMC:'IMC', RG:'Reg Guide' };
+const TYPES = { NUREG:'NUREG', IP:'Inspection Procedures (IP)', IMC:'Inspection Manual Chapters (IMC)', RG:'Regulatory Guides', POL:'Enforcement Policy' }, SHORT = { NUREG:'NUREG', IP:'IP', IMC:'IMC', RG:'Reg Guide', POL:'Policy' };
 const SERIES = { 'NUREG-1556':'NUREG-1556, Materials Licenses', 'NUREG-1757':'NUREG-1757, Decommissioning', 'NUREG-2155':'NUREG-2155, Part 37 Security' };
 async function docs() {
   const tk = route.tok; title('Documents'); const I = await json('data/docs/index.json'), nw = new Set(((await updates())?.docs || []).map(d => d.id)), ban = await uBanner(); let type = store.get('dtype', 'all');
@@ -193,6 +194,51 @@ async function docPage(id, page) {
   $('#tocl').onclick = e => { const a = e.target.closest('[data-p]'); if (a) { e.preventDefault(); $('#tocl').hidden = true; goTo(+a.dataset.p); } };
   main.onscroll = () => { shade(); const y = main.scrollTop + under() + 40; let lo = 0, hi = pages.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (pages[m].offsetTop <= y) lo = m; else hi = m - 1; } if (cur !== lo + 1) { cur = lo + 1; if (document.activeElement !== $('#pg')) $('#pg').value = cur; store.set('pg-' + id, cur); } };
 }
+
+/* Event reporting */
+const PHONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 3.500h3l1.500 4-2 1.500a11 11 0 0 0 6 6l1.500-2 4 1.500v3a2 2 0 0 1-2.200 2A16.500 16.500 0 0 1 4.500 5.700a2 2 0 0 1 2-2.200z"/></svg>';
+const call = (n, l, on = 1) => `<a class="b full call${on ? ' on' : ''}" href="tel:+1${n.replace(/\D/g, '')}">${PHONE}<span>${l} <strong>${n}</strong></span></a>`;
+const tel = n => `<a href="tel:+1${n.replace(/\D/g, '')}">${n}</a>`;
+const secUrl = ([p, id]) => `#/cfr/${p}/${encodeURIComponent(id)}`, secName = ([, id]) => /^\d/.test(id) ? '§ ' + id : id;
+const STATES = '<div class="result warn"><strong>Agreement State licensee?</strong><br>These are NRC rules. Report to your State program, which has its own number and may have different criteria. When you work in NRC jurisdiction under reciprocity, NRC rules apply (<a href="#/cfr/150/150.20">§ 150.20</a>).</div>';
+const hocCard = () => `<section class="card hoc"><h2>NRC Operations Center</h2><p>Open 24 hours. Calls are recorded, and collect calls are accepted.</p>${call(HOC.tel, 'Call')}</section>`;
+const eventList = by => { let h = '', g = -1; for (const e of EVENTS.map((e, i) => [e, i]).sort(([a, i], [b, j]) => a[by] - b[by] || i - j).map(x => x[0])) { if (e[by] !== g) { h += (g < 0 ? '' : '</ul>') + `<h2>${(by === 'g' ? GROUPS : TIERS)[g = e[by]]}</h2><ul class="list ev">`; } h += `<li><a href="#/event/${e.id}"><strong>${esc(e.t)}</strong><span>${esc(e.w)}</span></a></li>`; } return h + '</ul>'; };
+function events() {
+  title('Event reporting', 1); let by = store.get('evby', 'g') === 'd' ? 'd' : 'g';
+  main.innerHTML = `${hocCard()}<details><summary><strong>What to have ready</strong></summary><ul class="have">${HAVE.map(x => `<li>${x}</li>`).join('')}</ul></details>${STATES}
+  <div class="seg" id="by" role="group" aria-label="Sort"><button class="b" data-k="g">By type of event</button><button class="b" data-k="d">By deadline</button></div><div id="r"></div>
+  <h2>Late or missed reports</h2><ul class="list"><li><a href="#/doc/enforcement-policy/67"><span>Enforcement Policy, section 6.9: failure to make a required report</span></a></li><li><a href="#/doc/enforcement-policy/30"><span>Enforcement Policy, section 2.3.13: loss of NRC-regulated material</span></a></li></ul>
+  <p class="mute">For byproduct material licensees. Source and special nuclear material have similar rules in Parts 40, 70, 73 and 74. An event can meet more than one criterion, and your license may add others.</p>`;
+  const go = () => { $('#r').innerHTML = eventList(by); document.querySelectorAll('#by button').forEach(b => { b.classList.toggle('on', b.dataset.k === by); b.setAttribute('aria-pressed', b.dataset.k === by); }); };
+  $('#by').onclick = e => { const b = e.target.closest('button'); if (b) { store.set('evby', by = b.dataset.k); go(); } }; go();
+}
+async function eventPage(id) {
+  const tk = route.tok, e = EVENTS.find(x => x.id === id); if (!e) return events(); const I = await json('data/cfr/index.json'), u = await updates(), chg = (u?.cfr || []).filter(c => e.s.some(([p, s]) => p === c.part && s === c.id));
+  if (tk !== route.tok) return; title('Event reporting', 1); let h = '';
+  e.c.forEach(x => { if (Array.isArray(x)) h += `<p>${esc(x[0])}</p><ul>${x[1].map(y => `<li>${esc(y)}</li>`).join('')}</ul>`; else if (x.startsWith('# ')) h += `<h3>${esc(x.slice(2))}</h3>`; else h += `<p>${esc(x)}</p>`; });
+  const btn = { hoc: () => call(HOC.tel, 'Call NRC Operations Center'), nresp: () => call(NRESP.tel, 'Call National Response Center'), region: () => '<a class="b on full call" href="#/contacts">' + PHONE + '<span>NRC Regional Office numbers</span></a>' }[e.who];
+  main.innerHTML = `${chg.length ? `<p class="result warn">${chg.map(c => esc(c.name)).join(', ')} changed in the eCFR after this page was written. <a href="#/updates">See updates</a></p>` : ''}
+  <h2>${esc(e.t)}</h2><table class="kv due">${e.r.map(([a, b]) => `<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</table>${btn ? btn() : ''}
+  <h2>Criteria</h2><article class="card crit">${h}</article>${e.n ? `<h2>Notes</h2><article class="card crit"><ul>${e.n.map(x => `<li>${esc(x)}</li>`).join('')}</ul></article>` : ''}
+  ${e.s.length ? `<h2>Read the regulation</h2><div class="links">${e.s.map(s => `<a href="${secUrl(s)}">${esc(secName(s))}</a>`).join('')}</div>` : ''}
+  <p class="mute">Condensed from ${e.s.length ? `10 CFR, current as of ${esc(I.date)}` : '49 CFR'}. The regulation controls. Agreement State licensees report to their State.</p>`;
+}
+function contacts() {
+  title('NRC phone numbers', 1);
+  main.innerHTML = `${hocCard()}<table class="kv"><tr><th>Second number</th><td>${tel(HOC.tel2)}</td></tr><tr><th>Fax</th><td>${HOC.fax}</td></tr><tr><th>Email</th><td><a href="mailto:${HOC.mail}">${HOC.mail}</a></td></tr></table><p class="mute">Reports that a rule requires by telephone must be made by telephone.</p>
+  <h2>Regional Offices</h2>${REGIONS.map(r => `<section class="card region"><h3>${r.n}, ${r.city}</h3><p>${r.tel.map(tel).join(' or ')}</p><p class="mute">${r.states}</p>${r.note ? `<p class="mute">${r.note}</p>` : ''}</section>`).join('')}
+  <h2>National Response Center</h2><section class="card region"><p>${tel(NRESP.tel)} or ${tel(NRESP.tel2)}</p><p class="mute">For DOT <a href="#/event/transport">transport incidents</a>. This is not the Nuclear Regulatory Commission.</p></section>${STATES}
+  <p class="mute">NRC numbers are from <a href="#/cfr/20/${encodeURIComponent('Appendix D to Part 20')}">Appendix D to Part 20</a>. National Response Center numbers are from 49 CFR 171.15.</p>`;
+}
+
+/* Menu */
+const menu = $('#menu'), mbtn = $('#more');
+const closeMenu = window.closeMenu = () => { if (menu.hidden) return false; menu.hidden = true; mbtn.setAttribute('aria-expanded', 'false'); return true; };   // MainActivity also calls this for the phone's Back button
+menu.innerHTML = `${call(HOC.tel, 'NRC Operations Center<br>')}<ul>${[['#/events','Event reporting'],['#/event/medical','Medical event criteria'],['#/contacts','NRC phone numbers'],['#/doc/enforcement-policy','Enforcement Policy'],['#/updates','Check for updates'],['#/about','Sources']].map(([u, t]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul>`;
+mbtn.onclick = () => { if (closeMenu()) return; menu.hidden = false; mbtn.setAttribute('aria-expanded', 'true'); };
+menu.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
+document.addEventListener('pointerdown', e => { if (!menu.hidden && !menu.contains(e.target) && !mbtn.contains(e.target)) closeMenu(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && closeMenu()) mbtn.focus(); });
 
 /* Update check */
 const WEEK = 7 * 864e5, day = t => new Date(t).toLocaleDateString([], { dateStyle: 'medium' }), cday = d => day(d + 'T12:00');
@@ -237,7 +283,7 @@ async function search(q0 = '') {
   $('#how').onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.k !== mode) setMode(b.dataset.k); };
   const run = t => { store.set('in', $('#in').value); const h = '#/search/' + encodeURIComponent(t.trim()); if (location.hash === h) route(); else location.hash = h; };
   const hide = complete($('#q'), async t => { const [S, N, C, I] = await Promise.all([json('data/suggest.json'), nuc(), json('data/cfr/index.json'), json('data/docs/index.json')]);
-    return searchFor({ S, N: N.nuclides, C, I }, t, $('#in').value, cased).map(x => ({ ...x, h: esc(x.t) })); }, x => { if (x.u) location.hash = x.u; else { $('#q').value = x.t; run(x.t); } });
+    return searchFor({ S, N: N.nuclides, C, I, E: EVENTS }, t, $('#in').value, cased).map(x => ({ ...x, h: esc(x.t) })); }, x => { if (x.u) location.hash = x.u; else { $('#q').value = x.t; run(x.t); } });
   $('#f').onsubmit = e => { e.preventDefault(); hide(); $('#q').blur(); run($('#q').value); };
   $('#in').onchange = () => { store.set('in', $('#in').value); if (q0) route(); };
   if (!q0) return; const tok = route.tok, r = $('#r'), where = $('#in').value, q = q0.toLowerCase().replace(/^§\s*/, ''); r.innerHTML = '<p class="mute">Searching…</p>';
@@ -246,6 +292,7 @@ async function search(q0 = '') {
   const rank = matcher(q, mode, alts);
   const snip = (t, i) => (i > 60 ? '…' : '') + esc(t.slice(Math.max(0, i - 60), i + 140)) + '…'; let html = '', total = 0;
   const block = (h, hits) => { if (!hits.length) return; total += hits.length; hits.sort((a, b) => b.s - a.s); html += `<details${total < 40 ? ' open' : ''}><summary><strong>${h}</strong><span>${hits.length}</span></summary><ul class="list">${hits.slice(0, 50).map(x => `<li><a class="hit" href="${x.u}"><strong>${esc(x.h)}</strong><small>${x.t}</small></a></li>`).join('')}</ul>${hits.length > 50 ? `<p class="mute">Showing the best 50 of ${hits.length}. Add a word to narrow it.</p>` : ''}</details>`; r.innerHTML = html; };
+  if (where === 'all') { const hits = []; for (const e of EVENTS) { const t = eventText(e), m = rank(t.toLowerCase()); if (m) hits.push({ s: m[1] + (m[0] < e.t.length ? 3 : 0), h: e.t, u: '#/event/' + e.id, t: `${esc(e.w)}. ${snip(t, m[0])}` }); } block('Event reporting', hits); }
   if (where === 'all' || where === 'cfr') for (const p of (await json('data/cfr/index.json')).parts) { const P = await json(`data/cfr/part-${p.n}.json`); if (tok !== route.tok) return; const hits = [];
     for (const s of P.sections) { s.text ||= (s.head + ' ' + new DOMParser().parseFromString(s.html.replace(/<(\/p|\/td|\/h\d|br)/g, ' <$1'), 'text/html').body.textContent).replace(/\s+/g, ' '); s.low ||= s.text.toLowerCase(); const m = rank(s.low); if (m) hits.push({ s: m[1] + (m[0] < s.head.length ? 3 : 0), h: s.head, u: `#/cfr/${p.n}/${encodeURIComponent(s.id)}/${encodeURIComponent(m[2] || q)}/${mode}`, t: snip(s.text, m[0]) }); }
     block('10 CFR Part ' + p.n, hits); }
@@ -259,7 +306,8 @@ async function about() {
   const tk = route.tok; title('Sources', 1); const N = await nuc(), credits = await (await fetch('data/DECAY-DATA-CREDITS.txt')).text(); let c = {}, n = {}; try { c = await json('data/cfr/index.json'); n = await json('data/docs/index.json'); } catch {}
   if (tk !== route.tok) return; main.innerHTML = `<h2>Decay data</h2><div class="card text"><p>${esc(N.source)}. Calculations use these values. Versions 1.0 and 1.1 used ICRP Publication 107, so some half-lives and decay fractions differ. Check which half-life your procedures or source certificate use.</p>
   <p>This app is not affiliated with or endorsed by Brookhaven National Laboratory or the U.S. Department of Energy. Verify critical values against the primary sources.</p></div>
-  <h2>10 CFR</h2><div class="card text"><p>Text from the Electronic Code of Federal Regulations (ecfr.gov), current as of ${esc(c.date)}. The Part 20 Appendix B tables are from the 2026 annual edition. Not updated automatically.</p></div><h2>NRC documents</h2><div class="card text"><p>NUREGs, inspection procedures, inspection manual chapters and regulatory guides as published on nrc.gov, collected ${esc(n.date)}. Not updated automatically.</p></div>
+  <h2>10 CFR</h2><div class="card text"><p>Text from the Electronic Code of Federal Regulations (ecfr.gov), current as of ${esc(c.date)}. The Part 20 Appendix B tables are from the 2026 annual edition. Not updated automatically.</p></div><h2>NRC documents</h2><div class="card text"><p>NUREGs, inspection procedures, inspection manual chapters, regulatory guides and the Enforcement Policy as published on nrc.gov, collected ${esc(n.date)}. Not updated automatically.</p></div>
+  <h2>Event reporting</h2><div class="card text"><p>Condensed from 10 CFR, with each section linked, and from 49 CFR 171.15 and 173.443 as of December 23, 2026. Contact numbers are from Appendix D to Part 20.</p></div>
   <p>Unofficial reference copies. Confirm against the current regulation and your license conditions before relying on them for compliance.</p><p class="mute">HP Field Reference 1.3</p><details><summary>Decay data credits</summary><pre>${esc(credits)}</pre></details>`;
 }
 
@@ -269,10 +317,10 @@ const shade = () => document.body.classList.toggle('under', main.scrollTop > 4);
 const tall = {}; const fit = () => { const w = innerWidth; tall[w] = Math.max(tall[w] || 0, innerHeight); document.body.classList.toggle('kb', innerHeight < tall[w] - 150); };
 fit(); addEventListener('resize', fit);
 async function route() {
-  route.tok = Symbol(); const tok = route.tok; cleanup?.(); cleanup = null; main.onscroll = shade; main.scrollTop = 0; shade();
+  route.tok = Symbol(); const tok = route.tok; closeMenu(); cleanup?.(); cleanup = null; main.onscroll = shade; main.scrollTop = 0; shade();
   const [, a = 'decay', b, c, d, e] = location.hash.split('/').map(decodeURIComponent);
-  const tab = { isotope:'isotopes', about:'docs', updates:'docs', doc:'docs' }[a] || a; main.className = a === 'doc' ? 'doc' : ''; document.querySelectorAll('nav a').forEach(x => { const on = x.hash === '#/' + tab; x.classList.toggle('on', on); if (on) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
-  try { await ({ decay: () => decay(b), isotopes, isotope: () => isotope(b), cfr: () => c ? cfrSec(b, c, d, e) : b ? cfrPart(b) : cfr(), docs, doc: () => docPage(b, +c), search: () => search(b), updates: () => updatesPage(), about }[a] || (() => decay()))(); }
+  const tab = { isotope:'isotopes', about:'docs', updates:'docs', doc:'docs', event:'events' }[a] || a; main.className = a === 'doc' ? 'doc' : ''; document.querySelectorAll('nav a').forEach(x => { const on = x.hash === '#/' + tab; x.classList.toggle('on', on); if (on) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
+  try { await ({ decay: () => decay(b), isotopes, isotope: () => isotope(b), cfr: () => c ? cfrSec(b, c, d, e) : b ? cfrPart(b) : cfr(), docs, doc: () => docPage(b, +c), search: () => search(b), events, event: () => eventPage(b), contacts, updates: () => updatesPage(), about }[a] || (() => decay()))(); }
   catch (e) { if (tok === route.tok) main.innerHTML = `<div class="result err">This could not be opened: ${esc(e.message)}</div>`; console.error(e); }
 }
 $('#back').onclick = () => history.back(); addEventListener('hashchange', route); route();

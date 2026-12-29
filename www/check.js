@@ -7,6 +7,7 @@ export const pdfUrl = ml => `https://www.nrc.gov/docs/${ml.slice(0, 6)}/${ml}.pd
 // Reads one page into { key: [accession numbers or labels] }
 export function parse(src, html) {
   if (src.kind === 'page') return { [src.id]: [...new Set(mls(html))] };
+  if (src.kind === 'first') return { [src.id]: mls(html).slice(0, 1) };
   if (src.kind === 'index') return { index: [...new Set([...html.matchAll(new RegExp(src.pattern, 'g'))].map(m => m[1]))] };
   const out = {};
   for (const [r] of html.matchAll(/<tr[\s>][\s\S]*?<\/tr>/g)) {

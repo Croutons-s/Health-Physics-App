@@ -1,7 +1,7 @@
 // Builds the autocomplete list from the bundled text: terms of one to three words used on many pages, and every 10 CFR section title.
 // usage: node suggest.mjs WWW_DATA_DIR   Run after any refresh of the regulations or documents.
 import fs from 'fs';
-const [,, D] = process.argv, J = p => JSON.parse(fs.readFileSync(`${D}/${p}`, 'utf8')), SCOPE = { cfr:1, NUREG:2, IP:4, IMC:8, RG:16 };
+const [,, D] = process.argv, J = p => JSON.parse(fs.readFileSync(`${D}/${p}`, 'utf8')), SCOPE = { cfr:1, NUREG:2, IP:4, IMC:8, RG:16, POL:32 };
 const STOP = new Set('a about above according after all also although among an and another any appropriate are as at based be because been before being below between both but by can could did do does due during each either etc following for from had has have having he her his how however i if in into is it its made make may me might more must my no nor not of on one only or other otherwise our per please see shall she should since so some such than that the their them then there therefore these they this those three through to two under unless until up upon use used using via was we were what when where whether which while who why will with within without would yes you your'.split(' '));
 const seen = new Map(), src = new Map(), sections = [];
 function add(text, scope, doc) {

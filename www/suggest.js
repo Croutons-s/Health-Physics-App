@@ -2,7 +2,7 @@
 import { findNuclides, exactNuclide } from './decay.js';
 import { forms } from './match.js';
 export const COMMON = 'H-3 C-14 F-18 P-32 S-35 Cr-51 Co-57 Co-60 Ni-63 Ga-67 Ge-68 Se-75 Kr-85 Sr-90 Y-90 Mo-99 Tc-99m Pd-103 Cd-109 In-111 I-123 I-125 I-131 Cs-137 Pm-147 Gd-153 Yb-169 Lu-177 Ir-192 Tl-201 Tl-204 Ra-223 Ra-226 Ac-225 Am-241 Cf-252'.split(' ');
-const often = new Set(COMMON), SCOPE = { cfr:1, NUREG:2, IP:4, IMC:8, RG:16 };
+const often = new Set(COMMON), SCOPE = { cfr:1, NUREG:2, IP:4, IMC:8, RG:16, POL:32 };
 
 // Isotopes for what has been typed: an exact name first, then the ones used most in byproduct materials work.
 export function isotopesFor(list, q) {
@@ -13,10 +13,10 @@ const parts = s => s.toLowerCase().split(/[^a-z0-9.]+/).filter(Boolean);
 // Every typed word must start a word of the title.
 const starts = (w, t) => { const L = parts(t); return w.every(x => L.some(y => y.startsWith(x))); };
 
-// S: suggest.json, N: nuclides, C: cfr/index.json, I: docs/index.json. Items: { t: text, k: kind, u: page to open } or { t, k } to search for.
-export function searchFor({ S, N, C, I }, text, scope = 'all', cased = x => x) {
+// S: suggest.json, E: events, N: nuclides, C: cfr/index.json, I: docs/index.json. Items: { t: text, k: kind, u: page to open } or { t, k } to search for.
+export function searchFor({ S, N, C, I, E = [] }, text, scope = 'all', cased = x => x) {
   const q = text.toLowerCase().replace(/\s+/g, ' ').replace(/^[\s§"']+/, ''), w = parts(q); if (q.trim().length < 2 || !w.length) return [];
-  const num = /^\d/.test(q) || /^part \d/.test(q), all = scope === 'all', cfr = all || scope === 'cfr', bits = all ? 31 : SCOPE[scope];
+  const num = /^\d/.test(q) || /^part \d/.test(q), all = scope === 'all', cfr = all || scope === 'cfr', bits = all ? 63 : SCOPE[scope];
   const terms = []; const take = (a, max, lead = '') => { for (const [t, m] of S.terms) { if (terms.length >= max) return; if (!(m & bits) || !t.startsWith(a)) continue;
     const i = t.lastIndexOf(' ') + 1; if (forms(t.slice(i)).some(f => terms.includes(lead + t.slice(0, i) + f))) continue; terms.push(lead + t); } };   // not both "leak test" and "leak tests"
   take(q, 5); const last = q.match(/^(.* )([a-z]{3,})$/); if (!terms.length && last) take(last[2], 3, last[1]);   // finish the last word of a longer query
@@ -26,6 +26,7 @@ export function searchFor({ S, N, C, I }, text, scope = 'all', cased = x => x) {
     for (const [n, id, head] of S.sections) { const r = id.startsWith(q) || p && n === p[1] ? 2 : /\[reserved\]/i.test(head) || !starts(w, head) ? 0 : head.toLowerCase().replace(/^§\s*\S+\s*/, '').startsWith(q) ? 3 : 4; if (r) secs.push([r, { t: head, k: 'Part ' + n, u: `#/cfr/${n}/${encodeURIComponent(id)}` }]); } }
   const S1 = secs.sort((a, b) => a[0] - b[0]).slice(0, num ? 8 : 4).map(x => x[1]);
   const D1 = scope === 'cfr' ? [] : I.docs.filter(d => (all || d.type === scope) && starts(w, d.label + ' ' + d.title)).slice(0, all ? 3 : 8).map(d => ({ t: `${d.label} ${d.title}`, k: 'Document', u: '#/doc/' + d.id }));
+  const E1 = all && !num ? E.filter(e => starts(w, e.t)).slice(0, 2).map(e => ({ t: e.t, k: 'Event', u: '#/event/' + e.id })) : [];
   const T1 = terms.map(t => ({ t, k: 'Search' })), N1 = iso.map(n => ({ t: `${n.n} ${n.e}`, k: 'Isotope', u: '#/isotope/' + n.n }));
-  return iso.length && /\d/.test(q) && exactNuclide(N, q) || /^[a-z]+[ -]?\d/.test(q) && !num ? [...N1, ...D1, ...S1, ...T1] : num ? [...S1, ...D1, ...N1, ...T1] : [...T1, ...N1, ...S1, ...D1];
+  return iso.length && /\d/.test(q) && exactNuclide(N, q) || /^[a-z]+[ -]?\d/.test(q) && !num ? [...N1, ...D1, ...S1, ...T1] : num ? [...S1, ...D1, ...N1, ...T1] : w.length > 1 ? [...E1, ...T1, ...N1, ...S1, ...D1] : [...T1, ...E1, ...N1, ...S1, ...D1];
 }

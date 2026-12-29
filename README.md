@@ -43,7 +43,8 @@ HP Field Reference puts the regulations, licensing guidance and decay data used 
 | **Decay calculator** | Current activity, original activity, or time to reach a target activity, with decay product ingrowth |
 | **Isotope lookup** | Half-life, specific activity, decay modes and decay products for 1,269 radionuclides |
 | **10 CFR** | 21 parts, including Parts 19, 20, 30 to 37, 39, 40, 70, 71 and 150 |
-| **NRC documents** | 53 PDFs: every NUREG-1556 volume, NUREG-1757, NUREG-2155, inspection procedures, manual chapters and Regulatory Guide 8.39 |
+| **Event reporting** | NRC Operations Center and Regional Office numbers, medical event criteria, and 32 other reporting and notice triggers with their deadlines |
+| **NRC documents** | 54 PDFs: the NRC Enforcement Policy, every NUREG-1556 volume, NUREG-1757, NUREG-2155, inspection procedures, manual chapters and Regulatory Guide 8.39 |
 | **Search** | One search across all the regulations and documents |
 
 <details>
@@ -58,6 +59,8 @@ HP Field Reference puts the regulations, licensing guidance and decay data used 
 **Inspection Manual Chapters:** 0610, 0610 Appendix B and 2800
 
 **Regulatory Guides:** 8.39
+
+**Enforcement Policy:** February 24, 2026
 
 </details>
 
@@ -124,6 +127,12 @@ Pick a part, then a section. Type in the filter box to narrow the list by sectio
 ### Documents
 
 Choose a type at the top, or filter by number or title. In a document, you can jump to a page, open its contents list and zoom. The app remembers the page you were on.
+
+### Menu and event reporting
+
+The menu button at the top right has the NRC Operations Center number, event reporting, medical event criteria, NRC phone numbers and the Enforcement Policy. Tapping a number opens your phone's dialer with it filled in.
+
+Events are listed by type or by deadline. Each page gives the criteria, who to notify and by when, and links to the 10 CFR sections it is condensed from. These are NRC rules: Agreement State licensees report to their State program.
 
 ### Search
 
