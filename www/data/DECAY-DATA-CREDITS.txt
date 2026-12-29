@@ -1,0 +1,16 @@
+Half-lives, decay-mode fractions and some decay-product splits:
+From ENSDF database as of December 7, 2026. Version available at
+http://www.nndc.bnl.gov/ensarchivals/
+Evaluated Nuclear Structure Data File (ENSDF), National Nuclear Data Center,
+Brookhaven National Laboratory. DOI 10.18139/nndc.ensdf/1845010
+
+Decay products and their fractions:
+ENDF/B-VIII.1 decay sublibrary, Cross Section Evaluation Working Group,
+National Nuclear Data Center. G.P.A. Nobre et al. DOI 10.11578/endf/2571014
+
+Atomic masses:
+W.J. Huang et al., The AME 2020 atomic mass evaluation (I), Chinese Physics C
+45, 030002 (2021); M. Wang et al., The AME 2020 atomic mass evaluation (II),
+Chinese Physics C 45, 030003 (2021). File from the IAEA Atomic Mass Data Center.
+
+The data were reformatted for this app. The sources do not endorse it.

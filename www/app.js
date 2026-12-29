@@ -87,12 +87,11 @@ async function isotope(id) {
   const B = await json('data/cfr/appb.json'), bp = B.z[n.z];
   const link = x => N.map.has(x) ? `<a href="#/isotope/${x}">${x}</a>` : x;
   main.innerHTML = `<div class="result">Half-life<b>${hl(n)}</b>${dur(n.s)}</div><table class="kv">
-  ${n.en ? `<tr><th>ENSDF value, for comparison</th><td>${hlText(n.en[0])}<br>${Math.abs(n.s / n.en[1] - 1) < 5e-5 ? 'Same' : `App value is ${fmt(Math.abs(n.s / n.en[1] - 1) * 100, 2)}% ${n.s > n.en[1] ? 'longer' : 'shorter'}`}</td></tr>` : ''}
   <tr><th>Decay constant</th><td>${fmt(D.lambda(n))} per second</td></tr><tr><th>Ten half-lives</th><td>${dur(n.s * 10)}</td></tr>
   <tr><th>Specific activity</th><td>${fmt(sa / 3.7e10)} Ci/g<br>${fmt(sa / 1e9)} GBq/g</td></tr><tr><th>Atomic mass</th><td>${n.m.toFixed(4)} u</td></tr></table>
   <h2>Decays to</h2><div class="scroll"><table class="kv"><tr><td>Product</td><td>Mode</td><td>Fraction</td></tr>${n.d.map(([p, b, m]) => `<tr><td>${m === 'SF' ? 'Fission products' : link(p)}</td><td>${MODES[m] || esc(m)}</td><td>${fmt(b * 100, 5)}%</td></tr>`).join('')}</table></div>
   ${parents.length ? `<h2>Produced by decay of</h2><p>${parents.map(p => link(p.n)).join(', ')}</p>` : ''}
-  <p><a href="#/decay/${n.n}">Calculate decay for ${n.n}</a></p>${bp ? `<p>10 CFR 20 Appendix B limits, ${n.e.toLowerCase()}: ${bp.map((f, i) => `<a href="#/cfr/20/${encodeURIComponent(B.id)}/${f}">table page ${i + 1}</a>`).join(', ')}</p>` : ''}<p class="mute">Half-life, masses and decay modes: ${esc(N.source)}. All calculations use this half-life.${n.en ? ` Comparison: ${esc(N.ensdf)}.` : ''}</p>`;
+  <p><a href="#/decay/${n.n}">Calculate decay for ${n.n}</a></p>${bp ? `<p>10 CFR 20 Appendix B limits, ${n.e.toLowerCase()}: ${bp.map((f, i) => `<a href="#/cfr/20/${encodeURIComponent(B.id)}/${f}">table page ${i + 1}</a>`).join(', ')}</p>` : ''}<p class="mute">Half-life, masses and decay modes: ${esc(N.source)}. All calculations use this half-life.</p>`;
 }
 
 /* 10 CFR */
@@ -223,9 +222,9 @@ async function search(q0 = '') {
 }
 async function about() {
   title('Sources', 1); const N = await nuc(); let c = {}, n = {}; try { c = await json('data/cfr/index.json'); n = await json('data/docs/index.json'); } catch {}
-  main.innerHTML = `<h2>Decay data</h2><p>${esc(N.source)}. Calculations use these values. The isotope page also shows the ENSDF half-life where there is one, from ${esc(N.ensdf)}. The two can differ, so check which half-life your procedures or source certificate use.</p>
+  main.innerHTML = `<h2>Decay data</h2><p>${esc(N.source)}. Calculations use these values. Versions 1.0 and 1.1 used ICRP Publication 107, so some half-lives and decay fractions differ. Check which half-life your procedures or source certificate use.</p>
   <h2>10 CFR</h2><p>Text from the Electronic Code of Federal Regulations (ecfr.gov), current as of ${esc(c.date)}. The Part 20 Appendix B tables are from the 2026 annual edition. Not updated automatically.</p><h2>NRC documents</h2><p>NUREGs, inspection procedures, inspection manual chapters and regulatory guides as published on nrc.gov, collected ${esc(n.date)}. Not updated automatically.</p>
-  <p>Unofficial reference copies. Confirm against the current regulation and your license conditions before relying on them for compliance.</p><p class="mute">HP Field Reference 1.1</p><details><summary>Decay data licence</summary><pre style="white-space:pre-wrap">${esc(await (await fetch('data/LICENSE-ICRP-107.txt')).text())}</pre></details>`;
+  <p>Unofficial reference copies. Confirm against the current regulation and your license conditions before relying on them for compliance.</p><p class="mute">HP Field Reference 1.2</p><details><summary>Decay data credits</summary><pre style="white-space:pre-wrap">${esc(await (await fetch('data/DECAY-DATA-CREDITS.txt')).text())}</pre></details>`;
 }
 
 let cleanup = null; window.appReady = true;

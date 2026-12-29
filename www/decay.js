@@ -1,5 +1,5 @@
 // Pure calculation code. No DOM access, so it can be tested in Node.
-export const YEAR_S = 365.2422 * 86400;            // same year ICRP-107 processing uses
+export const YEAR_S = 365.2422 * 86400;            // tropical year, as ENSDF and ENDF processing use
 export const TIME_UNITS = { s:1, min:60, h:3600, d:86400, y:YEAR_S };
 export const ACT_UNITS = { // becquerels per unit
   'Ci':3.7e10,'mCi':3.7e7,'µCi':3.7e4,'nCi':37,'pCi':0.037,
