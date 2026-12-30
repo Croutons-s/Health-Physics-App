@@ -9,6 +9,8 @@ How to build HP Field Reference, refresh its bundled data and run its tests. For
 - Refresh 10 CFR: download each part from the eCFR versioner API, then `cfr.py`, `appb.py`, `appb_apply.py`, in that order. `appb_apply.py` has page ranges read by eye for the 2026 annual edition; recheck them for a new edition.
 - Refresh NUREG-1556: run `nureg.py` into `www/data/docs`, then `docs.py`, then `ocr.py`.
 - Other NRC documents: list them in `tools/documents.tsv`, then run `docs.py` and `ocr.py`.
+- PDF size: `nureg.py` and `docs.py` run `tools/shrink.py` on each PDF they add. It repacks the file, keeps photos at 200 dpi, and brings scans, forms and tables over 330 dpi down to 300 dpi. `build.sh` stops if a PDF has been added without it; then run `shrink.py ../www/data/docs`, which skips the ones already done. The rules and the Python packages it needs are at the top of the script. After changing the rules, compare pages against the NRC originals, because the bundled copies can't be restored to full resolution.
+- After any 10 CFR refresh, run `node test_plain.mjs ../www/data`, which checks the text used for searching.
 - After any data refresh, run `node watch.mjs ../www/data` to reset the update-check baseline. It fails if a bundled PDF is not the one the NRC lists.
 - After any refresh of the regulations or documents, also run `node suggest.mjs ../www/data` to rebuild the autocomplete list.
 - Event reporting: the criteria, deadlines and phone numbers are written by hand in `www/events.js`. After any 10 CFR refresh, run `node test_events.mjs ../www/data live`. It fails if a cited section, threshold or deadline no longer reads the way it did. Read the regulation before changing the test.

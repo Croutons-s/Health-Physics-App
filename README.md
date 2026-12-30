@@ -73,7 +73,7 @@ HP Field Reference puts the regulations, licensing guidance and decay data used 
 
 ## Install
 
-You need a phone or tablet with Android 8.0 or newer. The download is about 170 MB, so use Wi-Fi if you can. There is no iPhone version.
+You need a phone or tablet with Android 8.0 or newer. The download is about 120 MB, so use Wi-Fi if you can. There is no iPhone version.
 
 ### With Obtainium (recommended)
 

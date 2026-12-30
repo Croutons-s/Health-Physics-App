@@ -2,11 +2,13 @@
 import sys,json,re,html,pathlib,shutil,subprocess
 from concurrent.futures import ProcessPoolExecutor
 from pypdf import PdfReader
+sys.path.insert(0,str(pathlib.Path(__file__).parent))
+from shrink import shrink
 H,P,O,date=map(pathlib.Path,sys.argv[1:5]); O.mkdir(parents=True,exist_ok=True)
 clean=lambda s:re.sub(r'\s+',' ',html.unescape(re.sub('<[^>]+>',' ',s))).strip()
 def one(j):
     i,ml,label,date,rev,title=j; supp='Supplement' in label; vid=f'v{i}'+('s1' if supp else ''); src=P/f'{ml}.pdf'
-    rd=PdfReader(src); shutil.copy(src,O/f'{vid}.pdf'); sizes=[]
+    rd=PdfReader(src); shutil.copy(src,O/f'{vid}.pdf'); shrink(O/f'{vid}.pdf'); sizes=[]
     for p in rd.pages:
         b=p.cropbox; w,h=float(b.width),float(b.height); sizes.append([round(h),round(w)] if (p.rotation or 0)%180 else [round(w),round(h)])
     toc=[]

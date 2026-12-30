@@ -1,6 +1,6 @@
 import * as D from './decay.js';
 import { check } from './check.js';
-import { MATCH, matcher, marks } from './match.js';
+import { MATCH, matcher, marks, sectionText } from './match.js';
 import { COMMON, isotopesFor, searchFor } from './suggest.js';
 import { BOXES, HOTLINE, boxDocs } from './toolbox.js';
 import { HOC, NRESP, REGIONS, GROUPS, TIERS, HAVE, EVENTS, eventText } from './events.js';
@@ -186,17 +186,24 @@ async function docPage(id, page) {
   const box = $('#pages'), css = getComputedStyle(main), padTop = parseFloat(css.paddingTop), base = main.clientWidth - 2 * parseFloat(css.paddingLeft), under = () => padTop + $('.pdfbar').offsetHeight + 8; let z = store.get('zoom', 1), cur = 1;
   if (v.toc.length) $('#tocl').innerHTML = `<ul class="list">${v.toc.map(([l, t, p]) => `<li><a data-p="${p}" href="#" style="padding-left:${14 + l * 14}px"><span>${esc(t)}</span><span>${p}</span></a></li>`).join('')}</ul>`; else $('#toc').hidden = true;
   box.innerHTML = v.sizes.map((_, i) => `<div class="page" data-p="${i + 1}"></div>`).join(''); const pages = [...box.children];
-  const layout = () => { pages.forEach((d, i) => { const [w, h] = v.sizes[i]; d.style.width = base * z + 'px'; d.style.height = base * z * h / w + 'px'; d.replaceChildren(); d.r = 0; }); };
+  const layout = () => { pages.forEach((d, i) => { const [w, h] = v.sizes[i]; d.style.width = base * z + 'px'; d.style.height = base * z * h / w + 'px'; drop(d); }); };
   // under(): height covered by the header and the PDF bar
   const goTo = p => { cur = Math.min(Math.max(1, p | 0), pages.length); main.scrollTop = pages[cur - 1].offsetTop - under(); $('#pg').value = cur; };
   if (!pdfjs) { const m = await import('./lib/pdf.min.mjs'); globalThis.pdfjsWorker = await import('./lib/pdf.worker.min.mjs'); pdfjs = m; }
   const buf = await (await fetch('data/docs/' + v.file)).arrayBuffer(); if (tok !== route.tok) return;
   const doc = await pdfjs.getDocument({ data: buf, cMapUrl: 'lib/cmaps/', cMapPacked: true, standardFontDataUrl: 'lib/standard_fonts/', isEvalSupported: false }).promise;
-  if (tok !== route.tok) return doc.destroy(); cleanup = () => { io.disconnect(); main.onscroll = shade; doc.destroy(); };
-  const draw = async d => { const my = d.r = Symbol(), pg = await doc.getPage(+d.dataset.p); if (d.r !== my) return;
+  if (tok !== route.tok) return doc.destroy(); cleanup = () => { io.disconnect(); want.clear(); main.onscroll = shade; doc.destroy(); };
+  // One page is drawn at a time, nearest to the middle of the screen first. A page that has scrolled away is dropped, so a fast scroll does not leave a queue of pages nobody sees.
+  const want = new Set(); let busy = false;
+  const drop = d => { want.delete(d); d.r = 0; d.task?.cancel(); d.pg?.cleanup(); d.task = d.pg = null; d.replaceChildren(); };   // cleanup() frees the page's decoded pictures
+  const pump = async () => { if (busy) return; busy = true;
+    while (want.size) { const mid = main.scrollTop + main.clientHeight / 2, far = d => Math.abs(d.offsetTop + d.offsetHeight / 2 - mid); let d = null; for (const x of want) if (!d || far(x) < far(d)) d = x;
+      want.delete(d); const my = d.r; try { await draw(d, my); } catch (x) { if (tok === route.tok && d.r === my) d.textContent = 'This page could not be drawn: ' + x.message; } }
+    busy = false; };
+  const draw = async (d, my) => { const pg = await doc.getPage(+d.dataset.p); if (d.r !== my) return;
     const w = base * z, dpr = Math.min(devicePixelRatio || 1, 4096 / w, 3), vp = pg.getViewport({ scale: w / pg.getViewport({ scale: 1 }).width * dpr }), c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
-    await pg.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise; if (d.r === my) { d.replaceChildren(c); d.dataset.ok = 1; } };
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { if (!e.target.r) draw(e.target).catch(x => { if (tok === route.tok) e.target.textContent = 'This page could not be drawn: ' + x.message; }); } else { e.target.r = 0; e.target.replaceChildren(); } }), { root: main, rootMargin: '900px 0px' });
+    d.pg = pg; d.task = pg.render({ canvasContext: c.getContext('2d'), viewport: vp }); await d.task.promise; if (d.r === my) { d.task = null; d.replaceChildren(c); d.dataset.ok = 1; } };
+  const io = new IntersectionObserver(es => { es.forEach(e => { const d = e.target; if (!e.isIntersecting) drop(d); else if (!d.r) { d.r = Symbol(); want.add(d); } }); pump(); }, { root: main, rootMargin: '900px 0px' });
   layout(); goTo(page || store.get('pg-' + id, 1)); pages.forEach(p => io.observe(p));
   const rezoom = f => { z = Math.min(4, Math.max(1, z * f)); store.set('zoom', z); const c = cur; io.disconnect(); layout(); goTo(c); pages.forEach(p => io.observe(p)); };
   $('#zi').onclick = () => rezoom(1.4); $('#zo').onclick = () => rezoom(1 / 1.4);
@@ -291,6 +298,10 @@ setTimeout(async () => { const u = await updates().catch(() => null); if (store.
 
 /* Search across everything */
 const HINT = { all:'Finds every word, in any order. "Add" also finds "adds" and "added".', exact:'Finds these words together, exactly as typed.', part:'Finds parts of words. "Licens" finds license, licensee and licensing.' };
+// Reads files a few ahead of the one in use, in order.
+async function* ahead(L, path) { for (let i = 0; i < L.length; i++) { for (const x of L.slice(i, i + 6)) json(path(x)).catch(() => {}); yield [L[i], await json(path(L[i]))]; } }
+// The words of a 10 CFR section. Much quicker than parsing it as a page; tools/test_plain.mjs checks that the result is the same.
+const plain = s => (s.head + ' ' + sectionText(s.html)).replace(/\s+/g, ' ');
 async function search(q0 = '') {
   const mode = MATCH[store.get('match', 'all')] ? store.get('match', 'all') : 'all'; title('Search'); main.innerHTML = `<form id="f" class="row"><input id="q" type="search" placeholder="Leak test, 20.1301, survey meter" aria-label="Search regulations and guidance" value="${esc(q0)}"><button class="b u">Search</button></form>
   <label for="in">Search in</label><select id="in">${opts([['all','Everything'],['cfr','10 CFR'],...Object.entries(TYPES),...BOXES.map(b => [b.id, b.name])], store.get('in', 'all'))}</select>
@@ -306,16 +317,20 @@ async function search(q0 = '') {
   const N = await nuc(), hit = D.findNuclides(N.nuclides, q)[0], id = hit && hit.n.toLowerCase(), full = hit && hit.e.toLowerCase() + id.replace(/^[a-z]+/, ''), sq = q.replace(/[\s-]/g, '');
   const same = !!hit && [id, full, id.replace(/^([a-z]+)-(.+)$/, '$2$1')].some(x => x.replace(/-/g, '') === sq), alts = same && mode !== 'exact' && [full, id];   // Ir-192 also finds Iridium-192
   const rank = matcher(q, mode, alts);
-  const snip = (t, i) => (i > 60 ? '…' : '') + esc(t.slice(Math.max(0, i - 60), i + 140)) + '…'; let html = '', total = 0;
-  const block = (h, hits) => { if (!hits.length) return; total += hits.length; hits.sort((a, b) => b.s - a.s); html += `<details${total < 40 ? ' open' : ''}><summary><strong>${h}</strong><span>${hits.length}</span></summary><ul class="list">${hits.slice(0, 50).map(x => `<li><a class="hit" href="${x.u}"><strong>${esc(x.h)}</strong><small>${x.t}</small></a></li>`).join('')}</ul>${hits.length > 50 ? `<p class="mute">Showing the best 50 of ${hits.length}. Add a word to narrow it.</p>` : ''}</details>`; r.innerHTML = html; };
+  const snip = (t, i) => (i > 60 ? '…' : '') + esc(t.slice(Math.max(0, i - 60), i + 140)) + '…'; let total = 0, rested = performance.now();
+  const rest = async () => { if (performance.now() - rested > 50) { await new Promise(f => setTimeout(f)); rested = performance.now(); } return tok === route.tok; };   // lets the screen update and taps through during a long search
+  // A closed group is filled in when it is opened.
+  const block = (h, hits) => { if (!hits.length) return; if (!total) r.textContent = ''; const open = total < 40, d = document.createElement('details'); total += hits.length; hits.sort((a, b) => b.s - a.s);
+    const fill = () => { d.ontoggle = null; d.insertAdjacentHTML('beforeend', `<ul class="list">${hits.slice(0, 50).map(x => `<li><a class="hit" href="${x.u}"><strong>${esc(x.h)}</strong><small>${x.t}</small></a></li>`).join('')}</ul>${hits.length > 50 ? `<p class="mute">Showing the best 50 of ${hits.length}. Add a word to narrow it.</p>` : ''}`); };
+    d.innerHTML = `<summary><strong>${h}</strong><span>${hits.length}</span></summary>`; if (open) { d.open = true; fill(); } else d.ontoggle = fill; r.append(d); };
   if (where === 'all') { const hits = []; for (const e of EVENTS) { const t = eventText(e), m = rank(t.toLowerCase()); if (m) hits.push({ s: m[1] + (m[0] < e.t.length ? 3 : 0), h: e.t, u: '#/event/' + e.id, t: `${esc(e.w)}. ${snip(t, m[0])}` }); } block('Event reporting', hits); }
-  if (where === 'all' || where === 'cfr') for (const p of (await json('data/cfr/index.json')).parts) { const P = await json(`data/cfr/part-${p.n}.json`); if (tok !== route.tok) return; const hits = [];
-    for (const s of P.sections) { s.text ||= (s.head + ' ' + new DOMParser().parseFromString(s.html.replace(/<(\/p|\/td|\/h\d|br)/g, ' <$1'), 'text/html').body.textContent).replace(/\s+/g, ' '); s.low ||= s.text.toLowerCase(); const m = rank(s.low); if (m) hits.push({ s: m[1] + (m[0] < s.head.length ? 3 : 0), h: s.head, u: `#/cfr/${p.n}/${encodeURIComponent(s.id)}/${encodeURIComponent(m[2] || q)}/${mode}`, t: snip(s.text, m[0]) }); }
+  if (where === 'all' || where === 'cfr') for await (const [p, P] of ahead((await json('data/cfr/index.json')).parts, p => `data/cfr/part-${p.n}.json`)) { if (!await rest()) return; const hits = [];
+    for (const s of P.sections) { s.text ||= plain(s); s.low ||= s.text.toLowerCase(); const m = rank(s.low); if (m) hits.push({ s: m[1] + (m[0] < s.head.length ? 3 : 0), h: s.head, u: `#/cfr/${p.n}/${encodeURIComponent(s.id)}/${encodeURIComponent(m[2] || q)}/${mode}`, t: snip(s.text, m[0]) }); }
     block('10 CFR Part ' + p.n, hits); }
-  if (where !== 'cfr') for (const v of (await json('data/docs/index.json')).docs) { if (where !== 'all' && where !== v.type && !box.has(v.id)) continue; const T = await json(`data/docs/${v.id}.json`); if (tok !== route.tok) return; T.low ||= T.pages.map(x => x.toLowerCase()); const hits = [];
+  if (where !== 'cfr') for await (const [v, T] of ahead((await json('data/docs/index.json')).docs.filter(v => where === 'all' || where === v.type || box.has(v.id)), v => `data/docs/${v.id}.json`)) { if (!await rest()) return; T.low ||= T.pages.map(x => x.toLowerCase()); const hits = [];
     T.low.forEach((t, i) => { const m = rank(t); if (m) hits.push({ s: m[1], h: 'Page ' + (i + 1), u: `#/doc/${v.id}/${i + 1}`, t: snip(T.pages[i], m[0]) }); });
     block(`${esc(v.label)} ${esc(v.title)}${v.st ? `<small class="st">${esc(v.st)}</small>` : ''}`, hits); }
-  r.innerHTML = html || `<p>Nothing matches. Try fewer or different words${mode === 'part' ? '.' : ', or:'}</p>${mode === 'part' ? '' : `<button class="b full" id="wider">${mode === 'exact' ? 'Search for all the words' : 'Search for partial matches'}</button>`}`;
+  if (!total) r.innerHTML = `<p>Nothing matches. Try fewer or different words${mode === 'part' ? '.' : ', or:'}</p>${mode === 'part' ? '' : `<button class="b full" id="wider">${mode === 'exact' ? 'Search for all the words' : 'Search for partial matches'}</button>`}`;
   if ($('#wider')) $('#wider').onclick = () => setMode(mode === 'exact' ? 'all' : 'part');
 }
 async function about() {
