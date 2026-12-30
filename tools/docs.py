@@ -4,6 +4,7 @@ import sys,json,re,pathlib,shutil,datetime,subprocess
 from concurrent.futures import ProcessPoolExecutor
 sys.path.insert(0,str(pathlib.Path(__file__).parent))
 from docread import read
+from shrink import shrink
 # The Enforcement Policy's own bookmarks hold stray body text, so its contents list is written out: level, title, PDF page.
 POLICY=[(0,'1.0 Introduction',6),(0,'2.0 NRC Enforcement Process',9),(1,'2.1 Identification of Violations',10),(1,'2.2 Assessment of Violations',10),(1,'2.3 Disposition of Violations',15),(2,'2.3.1 Minor Violation',15),(2,'2.3.2 Noncited Violation',15),(2,'2.3.3 Notice of Violation',17),(2,'2.3.4 Civil Penalty',17),(2,'2.3.5 Orders',25),(2,'2.3.11 Inaccurate and Incomplete Information',28),(2,'2.3.12 Reporting of Defects and Noncompliance',29),(2,'2.3.13 Failure to Control and Loss of NRC-Regulated Material',30),(1,'2.4 Participation in the Enforcement Process',31),(0,'3.0 Use of Enforcement Discretion',33),(0,'4.0 Enforcement Actions Involving Individuals',39),(0,'5.0 Public Availability of Information about Enforcement Actions',43),(0,'6.0 Violation Examples',43),(1,'6.1 Reactor Operations',44),(1,'6.2 Fuel Cycle Operations',46),(1,'6.3 Materials Operations',49),(1,'6.4 Licensed Operators',54),(1,'6.5 Facility Construction',57),(1,'6.6 Emergency Preparedness',59),(1,'6.7 Health Physics',61),(1,'6.8 Transportation',65),(1,'6.9 Inaccurate and Incomplete Information or Failure to Make a Required Report',67),(1,'6.10 Discrimination',71),(1,'6.11 Reactor, Fuel Facility and Special Nuclear Material Security',73),(1,'6.12 Materials Security',75),(1,'6.13 Information Security',78),(1,'6.14 Fitness for Duty',81),(1,'6.15 Export and Import Activities',83),(1,'6.16 Independent Spent Fuel Storage Installations',85),(0,'7.0 Glossary',87),(0,'8.0 Table of Base Civil Penalties',93),(0,'9.0 Interim Enforcement Policies',95),(1,'9.3 Enforcement Discretion for Physical Protection (10 CFR Part 37)',99)]
 # The Allegation Manual has no bookmarks. Its printed contents list is read instead; printed page 1 is PDF page 14.
@@ -32,7 +33,7 @@ def ident(r): return re.sub(r'^nrc-','',re.sub(r'[ /]+','-',r[1].lower())) if r[
 def one(r):
     k,n,t,d,u,x,st,grp=(r+['',''])[:8]; ml=pathlib.Path(u).stem; id=ident(r)
     p=d.split('/'); when=datetime.date(2000+int(p[2]),int(p[0]),int(p[1])).strftime('%b %-d, %Y') if len(p)==3 else '' if not d else datetime.date(int(p[1]),int(p[0]),1).strftime('%B %Y')
-    sizes,toc,pages=read(P/f'{ml}.pdf'); shutil.copyfile(P/f'{ml}.pdf',O/f'{id}.pdf')
+    sizes,toc,pages=read(P/f'{ml}.pdf'); shutil.copyfile(P/f'{ml}.pdf',O/f'{id}.pdf'); shrink(O/f'{id}.pdf')
     if k in('MD','OTH','RIS','EGM') or n in('40002','93100') or '/' in n: toc=[] if n in('Enforcement Manual Appendix E','NUREG/BR-0313') else tidy(toc)
     if id=='allegation-manual': toc=printed_toc(P/f'{ml}.pdf',pages)
     if id=='nureg-cr-6345':   # a scan without bookmarks: list the dose tables, which dose_organs.tsv gives by PDF page

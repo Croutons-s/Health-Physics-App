@@ -50,3 +50,7 @@ export function matcher(q, mode, alts) {
     return [pos, 1 + 1 / (1 + best / 60)];
   };
 }
+
+// The text of a stored 10 CFR section, with a space where a paragraph, cell or line ends.
+const ENT = { amp:'&', lt:'<', gt:'>', quot:'"', nbsp:'\u00a0' };
+export const sectionText = html => html.replace(/<(?:\/p|\/td|\/h\d|br)[^>]*>/g, ' ').replace(/<[^>]*>/g, '').replace(/&(?:#(\d+)|#x([\da-f]+)|(\w+));/gi, (m, d, x, n) => d ? String.fromCodePoint(+d) : x ? String.fromCodePoint(parseInt(x, 16)) : ENT[n] ?? m);
