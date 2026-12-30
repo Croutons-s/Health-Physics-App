@@ -11,6 +11,17 @@ Changes made: only the effective doses with ICRP 103 weighting are used, names
 were reworded and grouped, and rows that failed a plausibility check were left
 out. The authors do not endorse this app.
 
+Doses by age (F-18 FDG, oral Tc-99m pertechnetate, oral I-131 iodide):
+M. Andersson, K. Eckerman, S. Mattsson, IDAC-Dose 2.2, an internal dosimetry
+software for diagnostic nuclear medicine based on the latest ICRP adult and
+paediatric reference computational phantoms, EJNMMI Physics 12:56 (2025),
+DOI 10.1186/s40658-025-00774-z.
+Licensed under Creative Commons Attribution 4.0 International,
+https://creativecommons.org/licenses/by/4.0/
+Changes made: the 100-day infant, the interpolated persons, the ICRP 60
+effective doses, the children's uterus doses and the adult FDG doses are left
+out, and one organ was reworded. The authors do not endorse this app.
+
 Organ doses and effective dose equivalent:
 M.G. Stabin, J.B. Stubbs, R.E. Toohey, Radiation Dose Estimates for
 Radiopharmaceuticals, NUREG/CR-6345, U.S. Nuclear Regulatory Commission (1996).

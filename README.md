@@ -42,7 +42,7 @@ HP Field Reference puts the regulations, licensing guidance and decay data used 
 |---|---|
 | **Decay calculator** | Current activity, original activity, or time to reach a target activity, with decay product ingrowth |
 | **Isotope lookup** | Half-life, specific activity, decay modes and decay products for 1,269 radionuclides |
-| **Nuclear medicine dose** | Effective dose for 184 radiopharmaceuticals and organ doses for many of them, for a reference adult |
+| **Nuclear medicine dose** | Effective dose for 184 radiopharmaceuticals and organ doses for many of them, for a reference adult, with doses by age for three |
 | **10 CFR** | 21 parts, including Parts 19, 20, 30 to 37, 39, 40, 70, 71 and 150 |
 | **Event reporting** | NRC Operations Center and Regional Office numbers, medical event criteria, and 32 other reporting and notice triggers with their deadlines |
 | **NRC documents** | 151 PDFs: the NRC Enforcement Policy and Enforcement Manual, the Allegation Manual, every NUREG-1556 volume, NUREG-1757, NUREG-2155, inspection procedures, manual chapters, management directives, Regulatory Guide 8.39, and the regulatory issue summaries that apply to byproduct material |
@@ -128,7 +128,7 @@ The answer appears as you type. Activities are shown in the unit you chose, with
 
 Open it from the menu button at the top right. Pick a radiopharmaceutical, then enter the administered activity. `tc99m mdp`, `cardiolite` and `fdg` all work. Some agents also ask for a condition, such as thyroid uptake or kidney function.
 
-You get the effective dose, the organ with the highest dose, and a table of organ doses where one is available, with a link to the page of the NRC report it comes from. All values are estimates for a reference adult. They are not the dose to a particular patient, and are not for treatment planning. There are no values for children, or for newer agents such as Lu-177 and Ga-68 DOTATATE or PSMA.
+You get the effective dose, the organ with the highest dose, and a table of organ doses where one is available, with a link to the page of the NRC report it comes from. F-18 FDG, oral Tc-99m pertechnetate and oral I-131 iodide also have values from newborn to adult, from a paper linked on the page. All values are estimates for reference models. They are not the dose to a particular patient, and are not for treatment planning. For newer agents such as Lu-177 and Ga-68 DOTATATE or PSMA, and for some agents with children's doses, the page links to the FDA label, which needs a connection.
 
 ### Isotopes
 
@@ -183,6 +183,7 @@ This check is the only time the app uses the network. It has no accounts, ads or
 | Decay products | ENDF/B-VIII.1 decay sublibrary, with some fractions from ENSDF | |
 | Atomic masses | AME2020 | |
 | Nuclear medicine effective doses | [Andersson et al. 2014](https://doi.org/10.1186/2197-7364-1-9), values from the [2015 erratum](https://doi.org/10.1186/s40658-015-0121-4), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Rows that failed a plausibility check are left out. | September 30, 2015 |
+| Nuclear medicine doses by age | [Andersson et al. 2025](https://doi.org/10.1186/s40658-025-00774-z), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Values that failed a check are left out. | June 13, 2025 |
 | Nuclear medicine organ doses | [NUREG/CR-6345](https://www.nrc.gov/docs/ML1513/ML15131A143.pdf) | April 1996 |
 
 Full citations are in [DECAY-DATA-CREDITS.txt](www/data/DECAY-DATA-CREDITS.txt) and [DOSE-DATA-CREDITS.txt](www/data/DOSE-DATA-CREDITS.txt). Versions 1.0 and 1.1 used ICRP Publication 107, so some half-lives and decay fractions differ from theirs.

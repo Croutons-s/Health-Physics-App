@@ -3,7 +3,7 @@ import { check } from './check.js';
 import { MATCH, matcher, marks } from './match.js';
 import { COMMON, isotopesFor, searchFor } from './suggest.js';
 import { BOXES, HOTLINE, boxDocs } from './toolbox.js';
-import { doseFor, doseSearch, DOSE_COMMON } from './dose.js';
+import { doseFor, doseAges, doseSearch, DOSE_COMMON } from './dose.js';
 import { HOC, NRESP, REGIONS, GROUPS, TIERS, HAVE, EVENTS, eventText } from './events.js';
 const $ = (s, r = document) => r.querySelector(s), main = $('#main');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
@@ -101,29 +101,40 @@ async function decay(preset) {
   calc();
 }
 
-/* Nuclear medicine dose: effective dose and organ doses for a reference adult. See doseFor in dose.js. */
+/* Nuclear medicine dose: effective dose and organ doses for a reference adult, and by age where a free source has them. See doseFor in dose.js. */
 async function dose(preset) {
-  const tk = route.tok; title('Nuclear medicine dose', 1); const L = await json('data/dose.json'), name = g => `${g.n} ${g.a}`, s = { g:'F-18 FDG', c:'', a:'', u:'mCi', ...store.get('dose', {}) };
+  const tk = route.tok; title('Nuclear medicine dose', 1); const L = await json('data/dose.json'), name = g => `${g.n} ${g.a}`, s = { g:'F-18 FDG', c:'', y:'Adult', a:'', u:'mCi', ...store.get('dose', {}) };
   if (preset && L.some(g => name(g) === preset)) { if (s.g !== preset) s.c = ''; s.g = preset; }
   if (tk !== route.tok) return; main.innerHTML = `<section class="card"><label for="dg">Radiopharmaceutical</label><input id="dg" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(s.g)}">
   <div id="cw"><label for="dc">Condition</label><select id="dc"></select></div>
+  <div id="yw"><label for="dy">Age</label><select id="dy"></select></div>
   <label for="a">Administered activity</label><div class="row"><input id="a" inputmode="decimal" value="${esc(s.a)}"><select id="u" class="u" aria-label="Activity unit">${opts(Object.keys(D.ACT_UNITS).filter(u => u !== 'dpm' && u !== 'pCi' && u !== 'TBq'), s.u)}</select></div>
-  <p class="mute">Reference adult. There are no values for children.</p></section><div id="out" aria-live="polite"></div>
-  <p class="mute">Estimates for a standard adult model, not the dose to a particular patient. Do not use them for treatment planning. <a href="#/about">Sources and limits</a></p>`;
+  <p class="mute" id="dn"></p></section><div id="out" aria-live="polite"></div>
+  <p class="mute">Estimates for standard models of the body, not the dose to a particular patient. Do not use them for treatment planning. <a href="#/about">Sources and limits</a></p>`;
   const plain = t => t.toLowerCase().replace(/[^a-z0-9]+/g, ''), find = t => L.find(g => plain(name(g)) === plain(t)); let picked = s.g, cur = null;
-  const conds = () => { const g = find($('#dg').value); if (g === cur) return; cur = g; $('#cw').hidden = !g || g.c.length < 2; if (g) $('#dc').innerHTML = opts(g.c.map(c => [c.c, c.c ? c.c[0].toUpperCase() + c.c.slice(1) : 'Any']), g.c.some(c => c.c === s.c) ? s.c : g.c[0].c); };
-  const calc = () => {
-    conds(); const g = cur; s.g = $('#dg').value; s.a = $('#a').value; s.u = $('#u').value; if (g) s.c = $('#dc').value; if (g) store.set('dose', s);
-    const out = $('#out'), say = (m, e) => out.innerHTML = m ? `<div class="result${e ? ' err' : ''}">${m}</div>` : '';
-    if (!g) return say(s.g.trim() ? doseSearch(L, s.g).length ? 'Choose a radiopharmaceutical from the list.' : 'No radiopharmaceutical matches that name.' : ''); if (!s.a.trim()) return say('');
-    const a = Number(s.a.replace(/,/g, '')), tenth = x => fmt(Number(x.toPrecision(2)) / 10, 2); if (!(a > 0) || !isFinite(a)) return say('Enter an activity greater than zero.', 1);
-    const r = doseFor(g, s.c, a * D.ACT_UNITS[s.u] / 1e6), top = r.tables[0]?.rows[0];
-    out.innerHTML = `<div class="result">${r.e ? `Effective dose<b>${fmt(r.e[0], 2)} mSv</b>${tenth(r.e[0])} rem<br>Adult male ${fmt(r.e[1], 2)} mSv, adult female ${fmt(r.e[2], 2)} mSv` : `Effective dose<br><strong>${r.x ? 'Not shown. The published value did not pass this app\'s check.' : 'No current value in the sources used here.'}</strong>`}${top ? `<br>Highest organ dose: ${top[0].toLowerCase()}, ${fmt(top[1], 2)} mGy${r.tables.length > 1 && r.tables[0].n ? ` (${esc(r.tables[0].n)})` : ''}` : ''}</div>`
-      + r.tables.map((t, i) => `<details${i ? '' : ' open'}><summary><strong>Organ doses${t.n ? ', ' + esc(t.n) : ''}</strong></summary><div class="scroll"><table class="kv organs"><tr class="hd"><td>Organ</td><td>mGy</td><td>rad</td></tr>${t.rows.map(([o, d]) => `<tr><th>${o}</th><td>${fmt(d, 2)}</td><td>${tenth(d)}</td></tr>`).join('')}</table></div>
-      ${t.ede ? `<p class="mute">Effective dose equivalent: ${fmt(t.ede, 2)} mSv. This is the older quantity printed with the table, not the effective dose above.</p>` : ''}${t.u ? `<p class="mute">Early pregnancy: the report says the uterus dose may be used to estimate the dose to an embryo or fetus up to about 6 weeks. That is ${fmt(t.u, 2)} mGy here.</p>` : ''}<div class="links jump"><a href="#/doc/nureg-cr-6345/${t.p}">Source table and assumptions</a></div></details>`).join('')
-      + (r.tables.length ? '' : '<p class="mute">The sources have no organ doses for this choice.</p>');
+  const conds = () => { const g = find($('#dg').value); if (g === cur) return; cur = g; $('#cw').hidden = !g || g.c.length < 2; if (g?.c.length) $('#dc').innerHTML = opts(g.c.map(c => [c.c, c.c ? c.c[0].toUpperCase() + c.c.slice(1) : 'Any']), g.c.some(c => c.c === s.c) ? s.c : g.c[0].c); };
+  const ages = g => {
+    s.c = g.c.length ? $('#dc').value : ''; const Y = doseAges(g, s.c), y = $('#dy').value || s.y, k = g.c.find(c => c.k); s.y = Y.includes(y) ? y : 'Adult';
+    $('#dy').innerHTML = opts(Y, s.y); $('#yw').hidden = Y.length < 2; store.set('dose', s);
+    $('#dn').textContent = !g.c.length || Y.length > 1 ? '' : `Reference adult. ${k ? `Values for children are only under the condition “${k.c}”.` : 'There are no values for children here.'}`;
   };
-  const f = $('#dg'); for (const i of ['dg','dc','a','u']) $('#' + i).addEventListener('input', calc);
+  const label = g => g.l ? `<p class="mute">The FDA label for ${esc(g.l.n)} has ${esc(g.l.h)}.</p><div class="links jump"><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=${g.l.i}">FDA label (needs a connection)</a></div>` : '';
+  const byAge = (b, kid) => `<details open><summary><strong>Organ doses</strong></summary><div class="scroll"><table class="kv organs"><tr class="hd"><td>Organ, mGy</td><td>Male</td><td>Female</td></tr>${b.map(([o, ...v]) => `<tr><th>${o}</th>${v.map(d => `<td>${d === null ? '–' : fmt(d, 2)}</td>`).join('')}</tr>`).join('')}</table></div>
+    <p class="mute">10 mGy is 1 rad.${kid ? ' The uterus is left out because its published value did not pass this app\'s check.' : ''}${s.y === 'Newborn' ? ' The paper prints the same values for a newborn and a 100-day-old infant, so treat these with extra caution.' : ''}</p><div class="links jump"><a href="https://doi.org/10.1186/s40658-025-00774-z">Source paper (needs a connection)</a></div></details>`;
+  const calc = () => {
+    conds(); const g = cur; s.g = $('#dg').value; s.a = $('#a').value; s.u = $('#u').value; if (g) ages(g); else { $('#yw').hidden = true; $('#dn').textContent = ''; }
+    const out = $('#out'), say = (m, e) => out.innerHTML = m ? `<div class="result${e ? ' err' : ''}">${m}</div>` : '';
+    if (!g) return say(s.g.trim() ? doseSearch(L, s.g).length ? 'Choose a radiopharmaceutical from the list.' : 'No radiopharmaceutical matches that name.' : ''); 
+    if (!g.c.length) return out.innerHTML = `<div class="result"><strong>No dose values are stored for this agent.</strong><br>Its FDA label has them.</div>${label(g)}`;
+    if (!s.a.trim()) return out.innerHTML = label(g);
+    const a = Number(s.a.replace(/,/g, '')), tenth = x => fmt(Number(x.toPrecision(2)) / 10, 2); if (!(a > 0) || !isFinite(a)) return say('Enter an activity greater than zero.', 1);
+    const r = doseFor(g, s.c, a * D.ACT_UNITS[s.u] / 1e6, s.y), b = r.byAge, kid = s.y !== 'Adult', top = b ? [b[0][0], Math.max(b[0][1], b[0][2])] : r.tables[0]?.rows[0];
+    out.innerHTML = `<div class="result">${r.e ? `Effective dose${kid ? `, ${s.y === 'Newborn' ? 'newborn' : s.y + ' old'}` : ''}<b>${fmt(r.e[0], 2)} mSv</b>${tenth(r.e[0])} rem<br>${kid ? 'Male' : 'Adult male'} ${fmt(r.e[1], 2)} mSv, ${kid ? '' : 'adult '}female ${fmt(r.e[2], 2)} mSv` : `Effective dose<br><strong>${r.x ? 'Not shown. The published value did not pass this app\'s check.' : 'No current value in the sources used here.'}</strong>`}${top ? `<br>Highest organ dose: ${top[0].toLowerCase()}, ${fmt(top[1], 2)} mGy${r.tables.length > 1 && r.tables[0].n ? ` (${esc(r.tables[0].n)})` : ''}` : ''}</div>`
+      + (b ? byAge(b, kid) : '') + r.tables.map((t, i) => `<details${i ? '' : ' open'}><summary><strong>Organ doses${t.n ? ', ' + esc(t.n) : ''}</strong></summary><div class="scroll"><table class="kv organs"><tr class="hd"><td>Organ</td><td>mGy</td><td>rad</td></tr>${t.rows.map(([o, d]) => `<tr><th>${o}</th><td>${fmt(d, 2)}</td><td>${tenth(d)}</td></tr>`).join('')}</table></div>
+      ${t.ede ? `<p class="mute">Effective dose equivalent: ${fmt(t.ede, 2)} mSv. This is the older quantity printed with the table, not the effective dose above.</p>` : ''}${t.u ? `<p class="mute">Early pregnancy: the report says the uterus dose may be used to estimate the dose to an embryo or fetus up to about 6 weeks. That is ${fmt(t.u, 2)} mGy here.</p>` : ''}<div class="links jump"><a href="#/doc/nureg-cr-6345/${t.p}">Source table and assumptions</a></div></details>`).join('')
+      + (b || r.tables.length ? '' : '<p class="mute">The sources have no organ doses for this choice.</p>') + label(g);
+  };
+  const f = $('#dg'); for (const i of ['dg','dc','dy','a','u']) $('#' + i).addEventListener('input', calc);
   complete(f, q => (!q.trim() || q === picked && find(q) ? DOSE_COMMON.map(find) : doseSearch(L, q)).slice(0, 40).map(g => ({ h: `<strong>${g.n}</strong> ${esc(g.a)}`, k: '', n: name(g) })), x => { f.value = picked = x.n; s.c = ''; calc(); });
   f.addEventListener('focus', () => { picked = f.value; setTimeout(() => { if (document.activeElement === f) f.select(); }); });
   f.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.defaultPrevented) f.blur(); });
@@ -338,7 +349,7 @@ async function search(q0 = '') {
   const rank = matcher(q, mode, alts);
   const snip = (t, i) => (i > 60 ? '…' : '') + esc(t.slice(Math.max(0, i - 60), i + 140)) + '…'; let html = '', total = 0;
   const block = (h, hits) => { if (!hits.length) return; total += hits.length; hits.sort((a, b) => b.s - a.s); html += `<details${total < 40 ? ' open' : ''}><summary><strong>${h}</strong><span>${hits.length}</span></summary><ul class="list">${hits.slice(0, 50).map(x => `<li><a class="hit" href="${x.u}"><strong>${esc(x.h)}</strong><small>${x.t}</small></a></li>`).join('')}</ul>${hits.length > 50 ? `<p class="mute">Showing the best 50 of ${hits.length}. Add a word to narrow it.</p>` : ''}</details>`; r.innerHTML = html; };
-  if (where === 'all') block('Nuclear medicine dose', doseSearch(await json('data/dose.json'), q0).slice(0, 50).map((g, i) => ({ s: -i, h: `${g.n} ${g.a}`, u: '#/dose/' + encodeURIComponent(`${g.n} ${g.a}`), t: g.t ? 'Effective dose and organ doses' : 'Effective dose' })));
+  if (where === 'all') block('Nuclear medicine dose', doseSearch(await json('data/dose.json'), q0).slice(0, 50).map((g, i) => ({ s: -i, h: `${g.n} ${g.a}`, u: '#/dose/' + encodeURIComponent(`${g.n} ${g.a}`), t: !g.c.length ? 'Link to the FDA label' : g.t || g.c.some(c => c.k) ? 'Effective dose and organ doses' : 'Effective dose' })));
   if (tok !== route.tok) return;
   if (where === 'all') { const hits = []; for (const e of EVENTS) { const t = eventText(e), m = rank(t.toLowerCase()); if (m) hits.push({ s: m[1] + (m[0] < e.t.length ? 3 : 0), h: e.t, u: '#/event/' + e.id, t: `${esc(e.w)}. ${snip(t, m[0])}` }); } block('Event reporting', hits); }
   if (where === 'all' || where === 'cfr') for (const p of (await json('data/cfr/index.json')).parts) { const P = await json(`data/cfr/part-${p.n}.json`); if (tok !== route.tok) return; const hits = [];
@@ -355,7 +366,8 @@ async function about() {
   if (tk !== route.tok) return; main.innerHTML = `<h2>Decay data</h2><div class="card text"><p>${esc(N.source)}. Calculations use these values. Versions 1.0 and 1.1 used ICRP Publication 107, so some half-lives and decay fractions differ. Check which half-life your procedures or source certificate use.</p>
   <p>This app is not affiliated with or endorsed by Brookhaven National Laboratory or the U.S. Department of Energy. Verify critical values against the primary sources.</p></div>
   <h2>Nuclear medicine dose</h2><div class="card text"><p>Effective doses: Andersson and others, EJNMMI Physics 2014, corrected 2015. They use adult male and female computer phantoms and ICRP Publication 103 weighting factors.</p><p>Organ doses: NUREG/CR-6345, 1996. They use an older adult male phantom, so the two sets do not match exactly. Many tables assume the bladder is emptied every 4.8 hours.</p>
-  <p>All values are for a reference adult. Effective dose is for comparing procedures and for radiation protection, not for one person's risk, and it does not apply to treatment doses. Newer agents such as Lu-177 and Ga-68 DOTATATE or PSMA are not in either source.</p><p>Published values that failed a check are left out, for example where they differ from the earlier published value by more than a factor of 2.</p></div>
+  <p>Doses by age for F-18 FDG, oral Tc-99m pertechnetate and oral I-131 iodide: Andersson and others, EJNMMI Physics 2025, calculated with IDAC-Dose 2.2 and ICRP reference models from newborn to adult. Its values for a 100-day-old infant are left out because they are identical to the newborn values.</p>
+  <p>All other values are for a reference adult. Effective dose is for comparing procedures and for radiation protection, not for one person's risk, and it does not apply to treatment doses. Newer agents such as Lu-177 and Ga-68 DOTATATE or PSMA are not in these sources, so the app links to their FDA labels instead.</p><p>Published values that failed a check are left out, for example where they differ from the earlier published value by more than a factor of 2.</p></div>
   <h2>10 CFR</h2><div class="card text"><p>Text from the Electronic Code of Federal Regulations (ecfr.gov), current as of ${esc(c.date)}. The Part 20 Appendix B tables are from the 2026 annual edition. Not updated automatically.</p></div><h2>NRC documents</h2><div class="card text"><p>NUREGs, inspection procedures, inspection manual chapters, management directives, regulatory guides, regulatory issue summaries, and the enforcement and allegation policies and manuals as published on nrc.gov, collected ${esc(n.date)}. Not updated automatically.</p></div>
   <h2>Event reporting</h2><div class="card text"><p>Condensed from 10 CFR, with each section linked, and from 49 CFR 171.15 and 173.443 as of December 23, 2026. Contact numbers are from Appendix D to Part 20. The Safety Hotline is from nrc.gov, checked December 29, 2026.</p></div>
   <p>Unofficial reference copies. Confirm against the current regulation and your license conditions before relying on them for compliance.</p><p class="mute">HP Field Reference 1.3</p><details><summary>Decay data credits</summary><pre>${esc(credits)}</pre></details><details><summary>Dose data credits</summary><pre>${esc(dcred)}</pre></details>`;
