@@ -42,7 +42,7 @@ HP Field Reference puts the regulations, licensing guidance and decay data used 
 |---|---|
 | **Decay calculator** | Current activity, original activity, or time to reach a target activity, with decay product ingrowth |
 | **Isotope lookup** | Half-life, emissions, specific activity and decay products for 1,269 radionuclides, with the 10 CFR limits for each: ALI, DAC, effluent and sewer (Part 20 Appendix B), labeling quantity, exempt quantity and concentration, and Part 37 security thresholds |
-| **Nuclear medicine dose** | Effective dose for 184 radiopharmaceuticals and organ doses for many of them, for a reference adult, with doses by age for three |
+| **Nuclear medicine dose** | Dose values for 184 radiopharmaceuticals (176 with effective dose and 62 with organ doses), for a reference adult, with doses by age for three |
 | **Transportation** | A shipment check that works out the package type, label, transport index, reportable quantity and a draft shipping paper entry, with quick references for packages, labels, markings, papers, placards, air shipments and receiving, and the 49 CFR sections that apply to radioactive material |
 | **10 CFR** | 21 parts, including Parts 19, 20, 30 to 37, 39, 40, 70, 71 and 150 |
 | **Event reporting** | NRC Operations Center and Regional Office numbers, medical event criteria, and 32 other reporting and notice triggers with their deadlines |
