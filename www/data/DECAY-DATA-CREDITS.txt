@@ -1,6 +1,6 @@
 Half-lives, decay-mode fractions and some decay-product splits:
 From ENSDF database as of December 7, 2026. Version available at
-http://www.nndc.bnl.gov/ensarchivals/
+http://www.nndc.bnl.gov/ensdfarchivals/
 Evaluated Nuclear Structure Data File (ENSDF), National Nuclear Data Center,
 Brookhaven National Laboratory. DOI 10.18139/nndc.ensdf/1845010
 
