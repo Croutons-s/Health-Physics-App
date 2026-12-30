@@ -9,10 +9,17 @@ from collections import defaultdict
 D=sys.argv[1]; HERE=os.path.dirname(os.path.abspath(__file__))
 N=json.load(open(D+'/nuclides.json'))['nuclides']; APP={n['n']:n for n in N}; SYM={n['e']:n['n'].split('-')[0] for n in N}; SYM.update(Sulphur='S',Mendelevium='Md')
 # CFR names that mean a differently named state in this app, told apart by half-life
-ALIAS={'Nb-98':'Nb-98m','Ta-178':'Ta-178m','Np-236 (22.5h)':'Np-236m','Np-236 (1.15 × 105 y)':'Np-236','Nb-89m (66 min)':'Nb-89m','Nb-89 (122 min)':'Nb-89','In-110 (69.1min.)':'In-110m','In-110 (4.9h)':'In-110',
+# Rh-102 and Ta-180: the CFR uses the older names, the reverse of ENSDF. The specific activity printed for Rh-102 in 10 CFR 71 Table A-1 (45 TBq/g) is that of the 3.7-year state,
+# and the limits for "Ta-180" are far too low for the 8-hour state.
+ALIAS={'Rh-102':'Rh-102m','Rh-102m':'Rh-102','Ta-180':'Ta-180m','Ta-180m':'Ta-180','Nb-98':'Nb-98m','Ta-178':'Ta-178m','Np-236 (22.5h)':'Np-236m','Np-236 (1.15 × 105 y)':'Np-236','Nb-89m (66 min)':'Nb-89m','Nb-89 (122 min)':'Nb-89','In-110 (69.1min.)':'In-110m','In-110 (4.9h)':'In-110',
 'Sb-120 (16min.)':'Sb-120','Sb-120 (5.76d)':'Sb-120m','Sb-128 (10.4min.)':'Sb-128m','Sb-128 (9.01h)':'Sb-128','Eu-150 (12.62h)':'Eu-150m','Eu-150 (34.2y)':'Eu-150','Tb-156m (5.0h)':'Tb-156n','Tb-156m (24.4h)':'Tb-156m',
 'Re-182 (12.7h)':'Re-182m','Re-182 (64.0h)':'Re-182','Ir-192 (73.8d)':'Ir-192','Ir-192m (1.4min.)':'Ir-192m','Eu-152 9.2 h':'Eu-152m','Eu-152 13 yr':'Eu-152'}
-NOTE={'N-13':'The CFR prints these two values one column to the left, under inhalation ALI and DAC. The NRC\'s own web table has them as DAC and air effluent, as shown here.',
+NOTE={'Rh-102':'The CFR uses older names. This 207-day state is called Rh-102m there, and the CFR\'s "Rhodium-102" is the 3.7-year state, now Rh-102m.',
+'Rh-102m':'The CFR uses older names. This 3.7-year state is called Rh-102 there, and the CFR\'s "Rhodium-102m" is the 207-day state, now Rh-102.',
+'Ta-180':'The CFR uses older names. The app takes this 8-hour state to be the CFR\'s "Tantalum-180m". The limits for the CFR\'s "Tantalum-180" are far too low for an 8-hour isotope, and are shown under Ta-180m.',
+'Ta-180m':'The CFR uses older names. The app takes this very long-lived natural state to be the CFR\'s "Tantalum-180", because those limits are far too low for the 8-hour state, now Ta-180.',
+'Ta-178m':'The CFR calls this 2.4-hour state Ta-178.','Nb-98m':'The CFR calls this 51-minute state Nb-98.',
+'N-13':'The CFR prints these two values one column to the left, under inhalation ALI and DAC. The NRC\'s own web table has them as DAC and air effluent, as shown here.',
 'Bi-214':'The CFR prints 9E-2 for the class W inhalation ALI. It looks like a misprint for 9E+2, which is what the DAC and the Appendix C quantity both work out to.',
 'Au-200m':'The class Y inhalation ALI and DAC printed in the CFR do not match each other. Check with your regulator before relying on either.',
 'F-18':'The CFR prints the sewer value as "7E3". It is shown here as 7E-3, as in the NRC\'s own web table.',
