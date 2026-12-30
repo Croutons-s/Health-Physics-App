@@ -36,6 +36,11 @@ def one(r):
     sizes,toc,pages=read(P/f'{ml}.pdf'); shutil.copyfile(P/f'{ml}.pdf',O/f'{id}.pdf'); shrink(O/f'{id}.pdf')
     if k in('MD','OTH','RIS','EGM') or n in('40002','93100') or '/' in n: toc=[] if n in('Enforcement Manual Appendix E','NUREG/BR-0313') else tidy(toc)
     if id=='allegation-manual': toc=printed_toc(P/f'{ml}.pdf',pages)
+    if id=='nureg-cr-6345':   # a scan without bookmarks: list the dose tables, which dose_organs.tsv gives by PDF page
+        seen={}
+        for l in open(pathlib.Path(__file__).parent/'dose_organs.tsv',encoding='utf-8'):
+            if l[0]!='#': c=l.split('\t'); seen.setdefault(int(c[0]),', '.join(x for x in(f'{c[1]} {c[2]}',c[4] or ('' if c[0]=='51' or c[3]=='*' else c[3])) if x))
+        toc=[[0,h,pg] for pg,h in seen.items()]
     if id=='enforcement-policy':
         toc=[list(x) for x in POLICY]
         for _,h,pg in toc: assert re.sub(r'^[\d.]+ ','',h).split(' and Special')[0].split(' (10')[0].split(', Fuel')[0].lower() in pages[pg-1].lower(),(h,pg)
