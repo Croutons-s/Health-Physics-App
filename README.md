@@ -41,6 +41,8 @@ HP Field Reference puts the regulations, licensing guidance and decay data used 
 | | |
 |---|---|
 | **Decay calculator** | Current activity, original activity, or time to reach a target activity, with decay product ingrowth |
+| **Field calculators** | Exposure rate and distance (inverse square law and Γ₂₀), shielding thickness (HVL/TVL and NIST narrow-beam), wipe test cpm to dpm/Bq/µCi, and minimum detectable activity (Currie and MARSSIM) |
+| **Patient release** | 10 CFR 35.75 calculator based on Regulatory Guide 8.39 Rev. 1, with Tables 1–3, Appendix B patient-specific dose, sample instructions and § 35.2075 record triggers |
 | **Isotope lookup** | Half-life, emissions, specific activity and decay products for 1,269 radionuclides, with the 10 CFR limits for each: ALI, DAC, effluent and sewer (Part 20 Appendix B), labeling quantity, exempt quantity and concentration, and Part 37 security thresholds |
 | **Nuclear medicine dose** | Dose values for 184 radiopharmaceuticals (176 with effective dose and 62 with organ doses), for a reference adult, with doses by age for three |
 | **Transportation** | A shipment check that works out the package type, label, transport index, reportable quantity and a draft shipping paper entry, with quick references for packages, labels, markings, papers, placards, air shipments and receiving, and the 49 CFR sections that apply to radioactive material |
@@ -48,6 +50,7 @@ HP Field Reference puts the regulations, licensing guidance and decay data used 
 | **Event reporting** | NRC Operations Center and Regional Office numbers, medical event criteria, and 32 other reporting and notice triggers with their deadlines |
 | **NRC documents** | 151 PDFs: the NRC Enforcement Policy and Enforcement Manual, the Allegation Manual, every NUREG-1556 volume, NUREG-1757, NUREG-2155, inspection procedures, manual chapters, management directives, Regulatory Guide 8.39, and the regulatory issue summaries that apply to byproduct material |
 | **Toolboxes** | Enforcement and allegation documents gathered in one place, with links to the sections used most and to the 10 CFR sections behind them |
+| **Bookmarks and recents** | Star regulations, isotopes, documents, calculators, events and transport pages for one-tap access, with your last 25 opened pages saved offline |
 | **Search** | One search across all the regulations and documents |
 
 <details>
@@ -126,6 +129,25 @@ The app has five tabs, and follows your phone's light or dark setting.
 4. Enter two dates or an elapsed time. For a target activity, enter the target instead. A reference date is optional there.
 
 The answer appears as you type. Activities are shown in the unit you chose, with the curie or becquerel equivalent below. For an activity on a later date, open **Decay products grown in** to see the activity of each radioactive decay product. That calculation assumes a pure parent source and that no decay product escapes.
+
+### Field calculators
+
+Open **Field calculators** from the menu button at the top right (or jump straight from an isotope page).
+
+- **Exposure rate and distance:** inverse square law from a known reading, or point-source estimate from activity and `Γ₂₀` (ENDF/B-VIII.1 photon lines ≥ 20 keV, with an optional custom `Γ` override), plus 2, 5 and 100 mrem/h boundary distances.
+- **Shielding thickness:** calculate transmitted rate or required thickness from a known HVL/TVL, or from isotope + material using NIST narrow-beam attenuation coefficients (lead, steel, concrete, tungsten, water). Narrow-beam estimates omit photon buildup; confirm behind installed shields with a survey meter.
+- **Wipe test (cpm to dpm):** convert count rate or total counts and time to dpm, Bq and µCi for sealed source leak tests (0.005 µCi / 11,100 dpm limit), 100 cm² area smears, and DOT 300 cm² package wipes (24 / 240 dpm/cm² limits), with 95% uncertainty, `Lc` and MDA when count times are entered.
+- **Minimum detectable activity (MDA):** Currie (`C = 2.71`, NUREG-1556 Vol. 9) or MARSSIM (`C = 3`, NUREG-1757 Vol. 2) MDA, critical level (`Lc`) and optional MDC per cm² / 100 cm².
+
+### Patient release (10 CFR 35.75)
+
+Open **Patient release (35.75)** from the menu button at the top right. Pick one of the 25 radionuclides from Regulatory Guide 8.39 Rev. 1 (or an unlisted radionuclide with auto-filled half-life and `Γ₂₀`), choose the basis (administered activity, retained activity, measured dose rate at 1 m, or Appendix B patient-specific calculation including the two-component I-131 models), and optionally check the breastfeeding Table 3 guidance.
+
+The page reports the release status, hold time to reach the limit if above 5 mSv, written instruction requirement (§ 35.75(b)), record trigger clauses (§ 35.2075(a)/(b)), I-131 internal dose estimate (Eq. B-6), and sample instructions. Agreement States may have different requirements.
+
+### Bookmarks and recents
+
+Tap the star button in the top bar on any regulation section or part, isotope, PDF document page, calculator, event page or transport reference page to pin it. Tap the bookmarks button in the top bar (or open **Bookmarks & recents** from the menu) to jump back in one tap, reorder or remove bookmarks, pin recent pages, or clear recents. Pinned items also appear in quick strips on the matching list tabs and on the empty Search tab.
 
 ### Nuclear medicine dose
 
@@ -207,6 +229,8 @@ This check is the only time the app uses the network. It has no accounts, ads or
 | Nuclear medicine effective doses | [Andersson et al. 2014](https://doi.org/10.1186/2197-7364-1-9), values from the [2015 erratum](https://doi.org/10.1186/s40658-015-0121-4), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Rows that failed a plausibility check are left out. | September 30, 2015 |
 | Nuclear medicine doses by age | [Andersson et al. 2025](https://doi.org/10.1186/s40658-025-00774-z), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Values that failed a check are left out. | June 13, 2025 |
 | Nuclear medicine organ doses | [NUREG/CR-6345](https://www.nrc.gov/docs/ML1513/ML15131A143.pdf) | April 1996 |
+| Photon attenuation and air energy-absorption | [NIST SRD 126](https://physics.nist.gov/PhysRefData/XrayMassCoef/tab3.html) (Hubbell & Seltzer, X-Ray Mass Attenuation Coefficients) | |
+| Patient release criteria and tables | 10 CFR 35.75, 10 CFR 35.2075, and NRC Regulatory Guide 8.39, Rev. 1 | April 2020 |
 
 Full citations are in [DECAY-DATA-CREDITS.txt](www/data/DECAY-DATA-CREDITS.txt) and [DOSE-DATA-CREDITS.txt](www/data/DOSE-DATA-CREDITS.txt). Versions 1.0 and 1.1 used ICRP Publication 107, so some half-lives and decay fractions differ from theirs.
 

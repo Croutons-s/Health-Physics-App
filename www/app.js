@@ -7,12 +7,22 @@ import { doseFor, doseAges, doseSearch, DOSE_COMMON } from './dose.js';
 import { classify, label as shipLabel, exceptedLimit, activityText, FORMS, LABELS, isH3 } from './ship.js';
 import { PAGES, TGROUPS, secOf, pageText } from './transport.js';
 import { HOC, NRESP, REGIONS, GROUPS, TIERS, HAVE, EVENTS, eventText } from './events.js';
+import * as F from './field.js';
+import * as R from './release.js';
+import { createSavedStore, canonicalUrl } from './saved.js';
 const $ = (s, r = document) => r.querySelector(s), main = $('#main');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
 const cache = new Map();
 const json = p => { if (!cache.has(p)) cache.set(p, fetch(p).then(r => { if (!r.ok) throw Error('Missing file ' + p); return r.json(); }).catch(e => { cache.delete(p); throw e; })); return cache.get(p); };
 const nuc = async () => { const j = await json('data/nuclides.json'); j.map ||= new Map(j.nuclides.map(n => [n.n, n])); return j; };
 const store = { get(k, d) { try { return JSON.parse(localStorage[k]) ?? d; } catch { return d; } }, set(k, v) { try { localStorage[k] = JSON.stringify(v); } catch {} } };
+const saved = createSavedStore(store);
+const starBtn = $('#star'), savedBtn = $('#savedbtn'); let currentPage = null;
+const STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.7 5.5 6.1.9-4.4 4.3 1 6-5.4-2.9-5.4 2.9 1-6-4.4-4.3 6.1-.9z"/></svg>';
+const syncStar = () => { const on = !!(currentPage && saved.isBookmarked(currentPage.u)); starBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); starBtn.setAttribute('aria-label', on ? 'Remove bookmark' : 'Bookmark this page'); };
+const setPage = (meta, showSaved = false) => { currentPage = meta ? { ...meta, u: canonicalUrl(meta.u) } : null; starBtn.hidden = !currentPage; savedBtn.hidden = !!currentPage || !showSaved; if (currentPage) { saved.recordRecent(currentPage); syncStar(); } };
+starBtn.onclick = () => { if (!currentPage) return; saved.toggleBookmark(currentPage); syncStar(); };
+const pinnedStrip = kinds => { const L = saved.bookmarksFor(kinds); return L.length ? `<div class="saved-strip links" aria-label="Pinned bookmarks">${L.slice(0, 8).map(x => `<a href="${esc(x.u)}">${STAR_SVG}<span>${esc(x.t)}</span></a>`).join('')}</div>` : ''; };
 const fmt = (x, n = 4) => x === 0 ? '0' : !isFinite(x) ? '—' : (Math.abs(x) >= 1e-3 && Math.abs(x) < 1e6) ? Number(x.toPrecision(n)).toLocaleString('en-US', { maximumSignificantDigits: n }) : x.toExponential(n - 1).replace('e+', 'e').replace(/e(-?\d+)/, ' × 10^$1').replace(/\^(-?\d+)/, (_, e) => [...e].map(c => c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join(''));
 const dur = s => { for (const [u, l] of [['y','years'],['d','days'],['h','hours'],['min','minutes']]) if (Math.abs(s) >= D.TIME_UNITS[u]) { const v = fmt(s / D.TIME_UNITS[u]); return v + ' ' + (v === '1' ? l.slice(0, -1) : l); } return fmt(s) + ' seconds'; };
 const UL = { s:'seconds', m:'minutes', min:'minutes', h:'hours', d:'days', y:'years', ky:'thousand years', My:'million years', By:'billion years', Gy:'billion years', Ty:'trillion years', Py:'quadrillion years', ns:'nanoseconds', ms:'milliseconds', 'μs':'microseconds', us:'microseconds' };
@@ -107,7 +117,7 @@ async function decay(preset) {
 async function dose(preset) {
   const tk = route.tok; title('Nuclear medicine dose', 1); const L = await json('data/dose.json'), name = g => `${g.n} ${g.a}`, s = { g:'F-18 FDG', c:'', y:'Adult', a:'', u:'mCi', ...store.get('dose', {}) };
   if (preset && L.some(g => name(g) === preset)) { if (s.g !== preset) s.c = ''; s.g = preset; }
-  if (tk !== route.tok) return; main.innerHTML = `<section class="card"><label for="dg">Radiopharmaceutical</label><input id="dg" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(s.g)}">
+  if (tk !== route.tok) return; setPage({ u: preset ? '#/dose/' + encodeURIComponent(preset) : '#/dose', t: preset ? preset : 'Nuclear medicine dose', k: 'Calculator', s: preset ? 'Nuclear medicine dose' : 'Effective and organ doses' }); main.innerHTML = `<section class="card"><label for="dg">Radiopharmaceutical</label><input id="dg" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(s.g)}">
   <div id="cw"><label for="dc">Condition</label><select id="dc"></select></div>
   <div id="yw"><label for="dy">Age</label><select id="dy"></select></div>
   <label for="a">Administered activity</label><div class="row"><input id="a" inputmode="decimal" value="${esc(s.a)}"><select id="u" class="u" aria-label="Activity unit">${opts(Object.keys(D.ACT_UNITS).filter(u => u !== 'dpm' && u !== 'pCi' && u !== 'TBq'), s.u)}</select></div>
@@ -146,7 +156,7 @@ async function dose(preset) {
 /* Isotopes */
 async function isotopes() {
   const tk = route.tok; title('Isotopes'); const [N, L] = await Promise.all([nuc(), json('data/limits.json')]);
-  if (tk !== route.tok) return; main.innerHTML = `<input id="q" type="search" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="Co-60, 99mTc, cesium" aria-label="Search isotopes" value="${esc(store.get('iso', ''))}"><div id="r"></div><p class="mute">${N.nuclides.length} radionuclides. <a href="#/about">Data source</a></p><p class="mute" id="nodata">Limits only, no decay data: ${L.extra.map(x => `<a href="#/isotope/${x}">${x}</a>`).join(', ')}, <a href="#/isotope/unlisted">unlisted radionuclides</a></p>`;
+  if (tk !== route.tok) return; main.innerHTML = `${pinnedStrip(['Isotope'])}<input id="q" type="search" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="Co-60, 99mTc, cesium" aria-label="Search isotopes" value="${esc(store.get('iso', ''))}"><div id="r"></div><p class="mute">${N.nuclides.length} radionuclides. <a href="#/about">Data source</a></p><p class="mute" id="nodata">Limits only, no decay data: ${L.extra.map(x => `<a href="#/isotope/${x}">${x}</a>`).join(', ')}, <a href="#/isotope/unlisted">unlisted radionuclides</a></p>`;
   const go = () => { const q = $('#q').value; store.set('iso', q); const F = q.trim() ? D.findNuclides(N.nuclides, q) : COMMON.map(n => N.map.get(n));
     $('#r').innerHTML = F.length ? `<ul class="list">${F.slice(0, 80).map(n => `<li><a href="#/isotope/${n.n}"><span><strong>${n.n}</strong> ${n.e}</span><span>${hl(n)}</span></a></li>`).join('')}</ul>` : '<p>No radionuclide matches. Stable isotopes are not listed.</p>'; };
   $('#q').oninput = go; go();
@@ -187,12 +197,15 @@ function emissionsHtml(em, eq, N) {
 async function isotope(id) {
   const tk = route.tok; const [N, L, B, S] = await Promise.all([nuc(), json('data/limits.json'), json('data/cfr/appb.json'), json('data/transport.json')]), n = N.map.get(id);
   if (tk !== route.tok) return;
-  if (id === 'unlisted') { title('Unlisted radionuclides', 1); main.innerHTML = `<h2>10 CFR 20 Appendix B limits</h2><p>For a single radionuclide that Appendix B does not list by name, or a mixture that is not fully known.</p>${L.unlisted.map(([c, v]) => limitTable({ c, v })).join('')}<p class="mute">Read the notes at the end of Appendix B before using these for a mixture.</p><div class="links">${cfrLink(20, B.id, 'Appendix B notes')}</div>`; return; }
-  if (!n && L.extra.includes(id)) { title(id, 1); main.innerHTML = `<p>The app has no decay data for ${esc(id)}, only the regulatory limits.</p>${limitsHtml(L, id, null, null, B)}`; return; }
+  if (id === 'unlisted') { title('Unlisted radionuclides', 1); setPage({ u: '#/isotope/unlisted', t: 'Unlisted radionuclides', k: 'Isotope', s: 'Appendix B limits' }); main.innerHTML = `<h2>10 CFR 20 Appendix B limits</h2><p>For a single radionuclide that Appendix B does not list by name, or a mixture that is not fully known.</p>${L.unlisted.map(([c, v]) => limitTable({ c, v })).join('')}<p class="mute">Read the notes at the end of Appendix B before using these for a mixture.</p><div class="links">${cfrLink(20, B.id, 'Appendix B notes')}</div>`; return; }
+  if (!n && L.extra.includes(id)) { title(id, 1); setPage({ u: '#/isotope/' + encodeURIComponent(id), t: id, k: 'Isotope', s: 'Limits only' }); main.innerHTML = `<p>The app has no decay data for ${esc(id)}, only the regulatory limits.</p>${limitsHtml(L, id, null, null, B)}`; return; }
   if (!n) return isotopes(); title(`${n.n} ${n.e}`, 1);
   const E = await json('data/emissions.json'), sa = D.specificActivity(n), parents = N.nuclides.filter(p => p.d.some(x => x[0] === id)), bp = B.z[n.z]; N.em = E.n;
   const link = x => N.map.has(x) ? `<a href="#/isotope/${x}">${x}</a>` : x;
-  if (tk !== route.tok) return; main.innerHTML = `<div class="result">Half-life<b>${hl(n)}</b>${dur(n.s) === hl(n) ? '' : dur(n.s)}</div><a class="b on full" href="#/decay/${n.n}">Calculate decay for ${n.n}</a>
+  const rgHit = R.RG_NUCLIDES.find(x => x.nuc === n.n);
+  if (tk !== route.tok) return; setPage({ u: '#/isotope/' + encodeURIComponent(n.n), t: `${n.n} ${n.e}`, k: 'Isotope', s: hl(n) });
+  main.innerHTML = `<div class="result">Half-life<b>${hl(n)}</b>${dur(n.s) === hl(n) ? '' : dur(n.s)}</div><a class="b on full" href="#/decay/${n.n}">Calculate decay for ${n.n}</a>
+  <div class="links">${`<a href="#/field/exposure/${encodeURIComponent(n.n)}">Exposure rate</a><a href="#/field/shielding/${encodeURIComponent(n.n)}">Shielding</a>${rgHit ? `<a href="#/release/${encodeURIComponent(rgHit.id)}">Patient release (35.75)</a>` : ''}`}</div>
   <div class="links" id="jump">${[['em','Emissions'],['ql','Quantity limits'],['ab','ALI, DAC, effluent'],['tr','Transportation'],['dk','Decay data']].map(([k, l]) => `<button data-to="${k}">${l}</button>`).join('')}</div>
   <section id="em">${emissionsHtml(E.n[id] || {}, D.inEquilibrium(N.map, id), N)}</section>
   <section id="lm">${limitsHtml(L, id, n, bp, B)}</section>
@@ -214,11 +227,11 @@ const CFR = { 10: { dir: 'cfr', url: 'cfr', name: '10 CFR' }, 49: { dir: 'cfr49'
 const changes = (u, t) => (u?.cfr || []).filter(c => (c.title || 10) === t);
 async function cfr(t = 10) {
   const B = CFR[t], tk = route.tok; title(B.name, t === 49); const I = await json(`data/${B.dir}/index.json`), u = await updates(), ch = new Set(changes(u, t).map(c => c.part)), ban = await uBanner();
-  if (tk !== route.tok) return; main.innerHTML = `<p class="mute">eCFR text current as of ${esc(I.date)}</p>${ban}${t === 10 ? '' : '<p>DOT rules for radioactive material. Sections that cover only other hazardous materials are left out. For the full parts, see ecfr.gov.</p>'}<ul class="list num">${I.parts.map(p => `<li><a href="#/${B.url}/${p.n}"><strong><span class="vh">Part </span>${p.n}</strong><span>${esc(cased(p.title))}</span>${ch.has(p.n) ? '<span class="new">Changed</span>' : ''}</a></li>`).join('')}</ul>${t === 10 ? '<h2>DOT rules</h2><ul class="list num"><li><a href="#/dot"><strong>49</strong><span>49 CFR, Transportation</span></a></li></ul>' : ''}`;
+  if (tk !== route.tok) return; main.innerHTML = `<p class="mute">eCFR text current as of ${esc(I.date)}</p>${pinnedStrip([B.name])}${ban}${t === 10 ? '' : '<p>DOT rules for radioactive material. Sections that cover only other hazardous materials are left out. For the full parts, see ecfr.gov.</p>'}<ul class="list num">${I.parts.map(p => `<li><a href="#/${B.url}/${p.n}"><strong><span class="vh">Part </span>${p.n}</strong><span>${esc(cased(p.title))}</span>${ch.has(p.n) ? '<span class="new">Changed</span>' : ''}</a></li>`).join('')}</ul>${t === 10 ? '<h2>DOT rules</h2><ul class="list num"><li><a href="#/dot"><strong>49</strong><span>49 CFR, Transportation</span></a></li></ul>' : ''}`;
 }
 async function cfrPart(n, t = 10) {
   const B = CFR[t], tk = route.tok; const P = await json(`data/${B.dir}/part-${n}.json`); if (tk !== route.tok) return; title((t === 10 ? '' : B.name + ' ') + 'Part ' + n, 1); let g = null;
-  if (tk !== route.tok) return; main.innerHTML = `<h2>${esc(cased(P.title))}</h2><input id="q" type="search" placeholder="Filter sections" aria-label="Filter sections"><div id="r"></div>`;
+  if (tk !== route.tok) return; setPage({ u: `#/${B.url}/${n}`, t: `${B.name} Part ${n}`, k: B.name, s: cased(P.title) }); main.innerHTML = `<h2>${esc(cased(P.title))}</h2><input id="q" type="search" placeholder="Filter sections" aria-label="Filter sections"><div id="r"></div>`;
   const go = () => { const q = $('#q').value.toLowerCase(); let h = ''; g = null; for (const s of P.sections) { if (q && !s.head.toLowerCase().includes(q)) continue;
     if (s.sub !== g) { h += (g !== null ? '</ul>' : '') + (s.sub ? `<h3>${esc(s.sub)}</h3>` : '') + '<ul class="list">'; g = s.sub; } h += `<li><a href="#/${B.url}/${n}/${encodeURIComponent(s.id)}"><span>${esc(s.head)}</span></a></li>`; }
     $('#r').innerHTML = h ? h + '</ul>' : '<p>No section title matches.</p>'; };
@@ -227,7 +240,8 @@ async function cfrPart(n, t = 10) {
 async function cfrSec(n, id, q, mode, t = 10) {
   const B = CFR[t], tk = route.tok; const P = await json(`data/${B.dir}/part-${n}.json`), I = await json(`data/${B.dir}/index.json`), i = P.sections.findIndex(s => s.id === id), s = P.sections[i]; if (!s) return cfrPart(n, t);
   const chg = changes(await updates(), t).find(c => c.part === n && c.id === id);
-  if (tk !== route.tok) return; title((t === 10 ? '' : B.name + ' ') + (/^[\d.]+[a-z]?$/.test(id) ? '§ ' + id : id), 1); const nb = (x, a, z) => x ? `<a class="b" href="#/${B.url}/${n}/${encodeURIComponent(x.id)}">${a}${esc(x.id)}${z}</a>` : '<span></span>';
+  const label = (t === 10 ? '' : B.name + ' ') + (/^[\d.]+[a-z]?$/.test(id) ? '§ ' + id : id);
+  if (tk !== route.tok) return; title(label, 1); setPage({ u: `#/${B.url}/${n}/${encodeURIComponent(id)}`, t: label, k: B.name, s: s.head.replace(/^§\s*\S+\s*/, '') }); const nb = (x, a, z) => x ? `<a class="b" href="#/${B.url}/${n}/${encodeURIComponent(x.id)}">${a}${esc(x.id)}${z}</a>` : '<span></span>';
   if (tk !== route.tok) return; main.innerHTML = `${chg ? `<p class="result warn">${chg.removed ? 'Removed from' : 'Changed in'} the eCFR ${cday(chg.date)}. The text below is the older version. <a href="#/updates">See updates</a></p>` : ''}<article class="cfr"><h2>${esc(s.head)}</h2>${s.html}</article><div class="row pager">${nb(P.sections[i - 1], '‹ ', '')}${nb(P.sections[i + 1], '', ' ›')}</div><p class="mute">${B.name}, eCFR text current as of ${esc(I.date)}</p>`;
   document.querySelectorAll('.cfr img').forEach(m => { const w = document.createElement('div'); w.className = 'fig'; m.replaceWith(w); w.append(m); m.onclick = () => w.classList.toggle('big'); });
   if (q?.startsWith('appb-')) document.getElementById(q)?.scrollIntoView(); else if (q) highlight($('.cfr'), q, MATCH[mode] ? mode : 'all');
@@ -246,7 +260,7 @@ const SERIES = { 'NUREG-1556':'NUREG-1556, Materials Licenses', 'NUREG-1757':'NU
 const boxes = () => `<div class="boxes">${BOXES.map(b => `<a class="card box" href="#/toolbox/${b.id}"><strong>${b.name}</strong><span>${b.sub}</span></a>`).join('')}</div>`;
 async function docs() {
   const tk = route.tok; title('Documents'); const I = await json('data/docs/index.json'), nw = new Set(((await updates())?.docs || []).map(d => d.id)), ban = await uBanner(); let type = store.get('dtype', 'all');
-  if (tk !== route.tok) return; main.innerHTML = `${boxes()}<div class="seg types" role="group" aria-label="Document type">${['all', ...Object.keys(TYPES)].map(k => `<button class="b" data-k="${k}">${k === 'all' ? 'All' : SHORT[k]}</button>`).join('')}</div><input id="q" type="search" placeholder="Filter by number or title" aria-label="Filter documents">${ban}<div id="r"></div><p class="mute">${I.docs.length} documents from nrc.gov, collected ${esc(I.date)}. <a href="#/about">Sources</a></p>`;
+  if (tk !== route.tok) return; main.innerHTML = `${boxes()}${pinnedStrip(['Document', 'Toolbox'])}<div class="seg types" role="group" aria-label="Document type">${['all', ...Object.keys(TYPES)].map(k => `<button class="b" data-k="${k}">${k === 'all' ? 'All' : SHORT[k]}</button>`).join('')}</div><input id="q" type="search" placeholder="Filter by number or title" aria-label="Filter documents">${ban}<div id="r"></div><p class="mute">${I.docs.length} documents from nrc.gov, collected ${esc(I.date)}. <a href="#/about">Sources</a></p>`;
   const go = () => { const w = $('#q').value.toLowerCase().split(/\s+/).filter(Boolean); let h = '', g = null;
     for (const k of Object.keys(TYPES)) { if (type !== 'all' && type !== k) continue; const L = I.docs.filter(d => d.type === k && w.every(x => (d.label + ' ' + d.title).toLowerCase().includes(x))); if (!L.length) continue;
       h += `<h2>${TYPES[k]}</h2>${ABOUT[k] ? `<p class="mute">${ABOUT[k]}</p>` : ''}`; g = null; let open = false;
@@ -258,7 +272,7 @@ async function docs() {
 }
 async function toolbox(id) {
   const tk = route.tok, b = BOXES.find(x => x.id === id); if (!b) return docs(); const I = await json('data/docs/index.json'), C = await json('data/cfr/index.json'), nw = new Set(((await updates())?.docs || []).map(d => d.id));
-  if (tk !== route.tok) return; title(b.name, 1); const by = new Map(I.docs.map(d => [d.id, d]));
+  if (tk !== route.tok) return; title(b.name, 1); setPage({ u: '#/toolbox/' + id, t: b.name, k: 'Toolbox', s: b.sub }); const by = new Map(I.docs.map(d => [d.id, d]));
   main.innerHTML = `${id === 'ALG' ? hotline() : ''}<button class="b full" id="bs">Search these documents</button>${b.groups.map(([g, L]) => `<h2>${g}</h2><ul class="list two">${L.map(([k, use, jumps = []]) => { const d = by.get(k);
     return `<li><a href="#/doc/${k}"><span><strong>${esc(d.label)}</strong> ${esc(d.title)}${use ? `<small>${esc(use)}</small>` : ''}${d.st ? `<small class="st">${esc(d.st)}</small>` : ''}</span>${nw.has(k) ? '<span class="new">Newer version</span>' : `<span>${esc(d.date || '')}</span>`}</a>${jumps.length ? `<div class="links jump">${jumps.map(([p, t]) => `<a href="#/doc/${k}/${p}">${esc(t)}</a>`).join('')}</div>` : ''}</li>`; }).join('')}</ul>`).join('')}
   <h2>10 CFR</h2><ul class="list">${b.cfr.map(([p, s, t]) => `<li><a href="${secUrl([p, s])}"><span><strong>§ ${s}</strong> ${esc(t)}</span></a></li>`).join('')}</ul>
@@ -269,13 +283,16 @@ let pdfjs;
 async function docPage(id, page) {
   const tk = route.tok; const I = await json('data/docs/index.json'), v = I.docs.find(x => x.id === id); if (!v) return docs();
   if (tk !== route.tok) return; title(`${v.label.replace('NUREG-1556 ', '')} ${v.title}`, 1); const tok = route.tok, nv = ((await updates())?.docs || []).some(d => d.id === id);
-  if (tk !== route.tok) return; main.innerHTML = `<div class="pdfbar"><input id="pg" inputmode="numeric" aria-label="Page"><span class="mute">of ${v.sizes.length}</span><button class="b" id="toc">Contents</button><button class="b" id="zo" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><button class="b" id="zi" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button>${nv ? '<a class="old" href="#/updates">The NRC lists a newer PDF for this document</a>' : ''}${v.st ? `<p class="old st">${esc(v.st)}</p>` : ''}</div><div id="tocl" hidden></div><div id="pages"></div>`;
-  const box = $('#pages'), css = getComputedStyle(main), padTop = parseFloat(css.paddingTop), base = main.clientWidth - 2 * parseFloat(css.paddingLeft), under = () => padTop + $('.pdfbar').offsetHeight + 8; let z = store.get('zoom', 1), cur = 1;
+  const startPg = Math.min(Math.max(1, page || store.get('pg-' + id, 1)), v.sizes.length);
+  const docMeta = p => ({ u: `#/doc/${id}/${p}`, t: v.label, k: 'Document', s: `${v.title} · p. ${p}` });
+  if (tk !== route.tok) return; setPage(docMeta(startPg)); main.innerHTML = `<div class="pdfbar"><input id="pg" inputmode="numeric" aria-label="Page"><span class="mute">of ${v.sizes.length}</span><button class="b" id="toc">Contents</button><button class="b" id="zo" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><button class="b" id="zi" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button>${nv ? '<a class="old" href="#/updates">The NRC lists a newer PDF for this document</a>' : ''}${v.st ? `<p class="old st">${esc(v.st)}</p>` : ''}</div><div id="tocl" hidden></div><div id="pages"></div>`;
+  const box = $('#pages'), css = getComputedStyle(main), padTop = parseFloat(css.paddingTop), base = main.clientWidth - 2 * parseFloat(css.paddingLeft), under = () => padTop + $('.pdfbar').offsetHeight + 8; let z = store.get('zoom', 1), cur = startPg;
+  const syncDocPage = p => { if (tok === route.tok) { currentPage = docMeta(p); syncStar(); } };
   if (v.toc.length) $('#tocl').innerHTML = `<ul class="list">${v.toc.map(([l, t, p]) => `<li><a data-p="${p}" href="#" style="padding-left:${14 + l * 14}px"><span>${esc(t)}</span><span>${p}</span></a></li>`).join('')}</ul>`; else $('#toc').hidden = true;
   box.innerHTML = v.sizes.map((_, i) => `<div class="page" data-p="${i + 1}"></div>`).join(''); const pages = [...box.children];
   const layout = () => { pages.forEach((d, i) => { const [w, h] = v.sizes[i]; d.style.width = base * z + 'px'; d.style.height = base * z * h / w + 'px'; drop(d); }); };
   // under(): height covered by the header and the PDF bar
-  const goTo = p => { cur = Math.min(Math.max(1, p | 0), pages.length); main.scrollTop = pages[cur - 1].offsetTop - under(); $('#pg').value = cur; };
+  const goTo = p => { cur = Math.min(Math.max(1, p | 0), pages.length); main.scrollTop = pages[cur - 1].offsetTop - under(); $('#pg').value = cur; syncDocPage(cur); };
   if (!pdfjs) { const m = await import('./lib/pdf.min.mjs'); globalThis.pdfjsWorker = await import('./lib/pdf.worker.min.mjs'); pdfjs = m; }
   const buf = await (await fetch('data/docs/' + v.file)).arrayBuffer(); if (tok !== route.tok) return;
   const doc = await pdfjs.getDocument({ data: buf, cMapUrl: 'lib/cmaps/', cMapPacked: true, standardFontDataUrl: 'lib/standard_fonts/', isEvalSupported: false }).promise;
@@ -291,13 +308,13 @@ async function docPage(id, page) {
     const w = base * z, dpr = Math.min(devicePixelRatio || 1, 4096 / w, 3), vp = pg.getViewport({ scale: w / pg.getViewport({ scale: 1 }).width * dpr }), c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
     d.pg = pg; d.task = pg.render({ canvasContext: c.getContext('2d'), viewport: vp }); await d.task.promise; if (d.r === my) { d.task = null; d.replaceChildren(c); d.dataset.ok = 1; } };
   const io = new IntersectionObserver(es => { es.forEach(e => { const d = e.target; if (!e.isIntersecting) drop(d); else if (!d.r) { d.r = Symbol(); want.add(d); } }); pump(); }, { root: main, rootMargin: '900px 0px' });
-  layout(); goTo(page || store.get('pg-' + id, 1)); pages.forEach(p => io.observe(p));
+  layout(); goTo(startPg); pages.forEach(p => io.observe(p));
   const rezoom = f => { z = Math.min(4, Math.max(1, z * f)); store.set('zoom', z); const c = cur; io.disconnect(); layout(); goTo(c); pages.forEach(p => io.observe(p)); };
   $('#zi').onclick = () => rezoom(1.4); $('#zo').onclick = () => rezoom(1 / 1.4);
   $('#pg').onchange = e => goTo(+e.target.value);
   $('#toc').onclick = () => { $('#tocl').hidden = !$('#tocl').hidden; main.scrollTop = 0; };
   $('#tocl').onclick = e => { const a = e.target.closest('[data-p]'); if (a) { e.preventDefault(); $('#tocl').hidden = true; goTo(+a.dataset.p); } };
-  main.onscroll = () => { shade(); const y = main.scrollTop + under() + 40; let lo = 0, hi = pages.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (pages[m].offsetTop <= y) lo = m; else hi = m - 1; } if (cur !== lo + 1) { cur = lo + 1; if (document.activeElement !== $('#pg')) $('#pg').value = cur; store.set('pg-' + id, cur); } };
+  main.onscroll = () => { shade(); const y = main.scrollTop + under() + 40; let lo = 0, hi = pages.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (pages[m].offsetTop <= y) lo = m; else hi = m - 1; } if (cur !== lo + 1) { cur = lo + 1; if (document.activeElement !== $('#pg')) $('#pg').value = cur; store.set('pg-' + id, cur); syncDocPage(cur); } };
 }
 
 /* Event reporting */
@@ -322,7 +339,7 @@ function events() {
 }
 async function eventPage(id) {
   const tk = route.tok, e = EVENTS.find(x => x.id === id); if (!e) return events(); const I = await json('data/cfr/index.json'), u = await updates(), J = await json('data/cfr49/index.json'), dot = e.dot || [], chg = [...changes(u, 10).filter(c => e.s.some(([p, s]) => p === c.part && s === c.id)), ...changes(u, 49).filter(c => dot.includes(c.id))];
-  if (tk !== route.tok) return; title('Event reporting', 1); let h = '';
+  if (tk !== route.tok) return; title('Event reporting', 1); setPage({ u: '#/event/' + id, t: e.t, k: 'Event', s: e.w }); let h = '';
   e.c.forEach(x => { if (Array.isArray(x)) h += `<p>${esc(x[0])}</p><ul>${x[1].map(y => `<li>${esc(y)}</li>`).join('')}</ul>`; else if (x.startsWith('# ')) h += `<h3>${esc(x.slice(2))}</h3>`; else h += `<p>${esc(x)}</p>`; });
   const btn = { hoc: () => call(HOC.tel, 'Call NRC Operations Center'), nresp: () => call(NRESP.tel, 'Call National Response Center'), region: () => '<a class="b on full call" href="#/contacts">' + PHONE + '<span>NRC Regional Office numbers</span></a>' }[e.who];
   main.innerHTML = `${chg.length ? `<p class="result warn">${chg.map(c => esc(c.name)).join(', ')} changed in the eCFR after this page was written. <a href="#/updates">See updates</a></p>` : ''}
@@ -333,7 +350,7 @@ async function eventPage(id) {
   <p class="mute">Condensed from ${[e.s.length ? `10 CFR, current as of ${esc(I.date)}` : '', dot.length ? `49 CFR, current as of ${esc(J.date)}` : ''].filter(Boolean).join(', and ')}. The regulation controls. Agreement State licensees report to their State.</p>`;
 }
 function contacts() {
-  title('NRC phone numbers', 1);
+  title('NRC phone numbers', 1); setPage({ u: '#/contacts', t: 'NRC phone numbers', k: 'Event', s: 'Operations Center, Regions, Hotline' });
   main.innerHTML = `${hocCard()}<table class="kv"><tr><th>Second number</th><td>${tel(HOC.tel2)}</td></tr><tr><th>Fax</th><td>${HOC.fax}</td></tr><tr><th>Email</th><td><a href="mailto:${HOC.mail}">${HOC.mail}</a></td></tr></table><p class="mute">Reports that a rule requires by telephone must be made by telephone.</p>
   <h2>Regional Offices</h2>${REGIONS.map(r => `<section class="card region"><h3>${r.n}, ${r.city}</h3><p>${r.tel.map(tel).join(' or ')}</p><p class="mute">${r.states}</p>${r.note ? `<p class="mute">${r.note}</p>` : ''}</section>`).join('')}
   <h2>NRC Safety Hotline</h2><section class="card region"><p>${tel(HOTLINE.tel)}</p><p class="mute">For safety and security concerns. See the <a href="#/toolbox/ALG">Allegation Toolbox</a>.</p></section>
@@ -356,20 +373,20 @@ function transportHtml(S, id) {
   <a class="b full" href="#/ship${L.length ? '/' + encodeURIComponent(L[0].k) : ''}">Check a shipment</a>`;
 }
 async function transport(id) {
-  const tk = route.tok; if (id === 'un') { const S = await json('data/transport.json'); if (tk !== route.tok) return; title('UN numbers', 1);
+  const tk = route.tok; if (id === 'un') { const S = await json('data/transport.json'); if (tk !== route.tok) return; title('UN numbers', 1); setPage({ u: '#/transport/un', t: 'UN numbers', k: 'Transportation', s: 'Class 7 shipping names' });
     main.innerHTML = `<p>Class 7 shipping names from the Hazardous Materials Table. Words in brackets are not part of the shipping name.</p><ul class="list two">${Object.entries(S.un).sort().map(([u, x]) => `<li><a href="${dotUrl('172.101')}"><span><strong>${u}</strong> ${esc(x.n)}${x.i !== x.n ? `<small>[${esc(x.i.replace(/^.*?(?=(?:non.fissile|non-special|less than))/, ''))}]</small>` : ''}</span></a></li>`).join('')}</ul>${dotLinks(['172.101', '172.102'])}`; return; }
   const I = await json('data/cfr49/index.json'), p = PAGES.find(x => x.id === id), u = await updates(); if (tk !== route.tok) return;
-  if (!p) { title('Transportation', 1); main.innerHTML = `<a class="b on full" href="#/ship">Check a shipment</a><p class="mute">Works out the package type, label, transport index and RQ from the isotope, activity and dose rates.</p>
+  if (!p) { title('Transportation', 1); setPage({ u: '#/transport', t: 'Transportation', k: 'Transportation', s: 'Quick reference and shipment check' }); main.innerHTML = `<a class="b on full" href="#/ship">Check a shipment</a><p class="mute">Works out the package type, label, transport index and RQ from the isotope, activity and dose rates.</p>
     ${TGROUPS.map((g, i) => `<h2>${g}</h2><ul class="list ev">${PAGES.filter(x => x.g === i).map(x => `<li><a href="#/transport/${x.id}"><strong>${esc(x.t)}</strong><span>${esc(x.w)}</span></a></li>`).join('')}${i ? '' : '<li><a href="#/transport/un"><strong>UN numbers</strong><span>Class 7 shipping names</span></a></li>'}</ul>`).join('')}
     <h2>Regulations</h2><ul class="list num"><li><a href="#/dot"><strong>49</strong><span>49 CFR, DOT transport rules</span></a></li><li><a href="#/cfr/71"><strong>71</strong><span>10 CFR Part 71, NRC packaging and transport rules</span></a></li></ul>
     <p class="mute">10 CFR 71.5 makes NRC licensees follow the DOT rules when they ship licensed material or carry it on public highways. Agreement States have matching rules. Certificates, special permits and State rules can add to these.</p>`; return; }
   const chg = p.s.filter(s => { const [t, a, x] = secOf(s); return changes(u, t).some(c => c.part === a && c.id === x); });
   const html = x => typeof x === 'string' ? x.startsWith('# ') ? `<h3>${esc(x.slice(2))}</h3>` : `<p>${esc(x)}</p>` : Array.isArray(x) ? `<p>${esc(x[0])}</p><ul>${x[1].map(y => `<li>${esc(y)}</li>`).join('')}</ul>` : `<div class="scroll"><table class="kv tight${x.h.length > 5 ? ' wide' : ''}"><tr class="hd">${x.h.map(y => `<td>${esc(y)}</td>`).join('')}</tr>${x.r.map(y => `<tr>${y.map(z => `<td>${esc(z)}</td>`).join('')}</tr>`).join('')}</table></div>`;
-  title(p.t, 1); main.innerHTML = `${chg.length ? `<p class="result warn">${chg.map(dotName).join(', ')} changed in the eCFR after this page was written. <a href="#/updates">See updates</a></p>` : ''}<article class="card crit">${p.c.map(html).join('')}</article>
+  title(p.t, 1); setPage({ u: '#/transport/' + p.id, t: p.t, k: 'Transportation', s: p.w }); main.innerHTML = `${chg.length ? `<p class="result warn">${chg.map(dotName).join(', ')} changed in the eCFR after this page was written. <a href="#/updates">See updates</a></p>` : ''}<article class="card crit">${p.c.map(html).join('')}</article>
   ${p.ev ? `<ul class="list"><li><a href="#/event/${p.ev}"><span>Who to call, and the reporting criteria</span></a></li></ul>` : ''}<h2>Read the regulation</h2>${dotLinks(p.s)}<p class="mute">Condensed from the regulations, 49 CFR current as of ${esc(I.date)}. The regulation controls.</p>`;
 }
 async function ship(preset) {
-  const tk = route.tok; title('Shipment check', 1); const [S, N, L] = await Promise.all([json('data/transport.json'), nuc(), json('data/limits.json')]);
+  const tk = route.tok; title('Shipment check', 1); setPage({ u: preset ? '#/ship/' + encodeURIComponent(preset) : '#/ship', t: 'Shipment check', k: 'Transportation', s: '49 CFR package check' }); const [S, N, L] = await Promise.all([json('data/transport.json'), nuc(), json('data/limits.json')]);
   const s = { items: [{ k: 'Cs-137', a: '', u: 'mCi' }], form: 'ns', art: 'no', count: '1', g: '', surf: '', m1: '', ru: 'mrem/h', dom: true, ...store.get('ship', {}) };
   if (!Array.isArray(s.items) || !s.items.length) s.items = [{ k: 'Cs-137', a: '', u: 'mCi' }];
   const plain = t => t.toLowerCase().replace(/[^a-z0-9]+/g, ''), byN = n => S.n.filter(e => e.n === n.n);
@@ -433,10 +450,412 @@ async function ship(preset) {
   rows(); calc();
 }
 
+/* Field calculators: exposure rate, shielding, wipe test and MDA */
+const fNum = v => { const s = String(v ?? '').replace(/,/g, '').trim(); return s === '' ? null : Number(s); };
+const fRateOpts = Object.keys(F.RATE_UNITS), fDistOpts = Object.keys(F.DIST_UNITS), fThickOpts = Object.keys(F.THICK_UNITS);
+const fActOpts = Object.keys(D.ACT_UNITS).filter(u => u !== 'dpm' && u !== 'pCi');
+const fIsoFind = (N, q) => { const some = D.findNuclides(N.nuclides, q); return D.exactNuclide(N.nuclides, q) || (some.length === 1 ? some[0] : null); };
+const fIsoComplete = (inp, N, pick) => {
+  let picked = inp.value;
+  complete(inp, q => (!q.trim() || q === picked && fIsoFind(N, q) ? COMMON.map(k => N.map.get(k)).filter(Boolean) : isotopesFor(N.nuclides, q).slice(0, 30)).map(n => ({ h: `<strong>${esc(n.n)}</strong> ${esc(n.e)}`, k: hl(n), n })), r => { inp.value = picked = r.n.n; pick(r.n); });
+  inp.addEventListener('focus', () => { picked = inp.value; setTimeout(() => { if (document.activeElement === inp) inp.select(); }); });
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.defaultPrevented) inp.blur(); });
+};
+function fieldHub() {
+  title('Field calculators', 1); setPage({ u: '#/field', t: 'Field calculators', k: 'Calculator', s: 'Exposure, shielding, wipes and MDA' });
+  main.innerHTML = `<ul class="list ev">${F.FIELD_TOOLS.map(x => `<li><a href="#/field/${x.id}"><strong>${esc(x.t)}</strong><span>${esc(x.w)}</span></a></li>`).join('')}</ul>
+  <h2>More calculators</h2><ul class="list ev"><li><a href="#/decay"><strong>Decay calculator</strong><span>Activity decay, original activity, and ingrowth</span></a></li><li><a href="#/release"><strong>Patient release (10 CFR 35.75)</strong><span>Regulatory Guide 8.39 thresholds, instructions and records</span></a></li></ul>
+  <p class="mute">Calculations use bundled ENSDF / ENDF/B-VIII.1 decay data and NIST SRD 126 narrow-beam attenuation coefficients. Verify critical measurements and compliance decisions against primary sources.</p>`;
+}
+async function fieldTool(tool, preset) {
+  const meta = F.FIELD_TOOLS.find(x => x.id === tool); if (!meta) return fieldHub();
+  const tk = route.tok; title(meta.t, 1); setPage({ u: '#/field/' + tool, t: meta.t, k: 'Calculator', s: meta.w });
+
+  if (tool === 'exposure') {
+    const [N, E] = await Promise.all([nuc(), json('data/emissions.json')]); if (tk !== route.tok) return;
+    const s = { mode: 'invsq', find: 'rate', r1: '', d1: '', d1u: 'm', d2: '', d2u: 'm', r2: '', ru: 'mrem/h', n: 'Cs-137', a: '', au: 'mCi', gCustom: '', eq: true, ...store.get('field-exp', {}) };
+    if (preset && N.map.has(preset)) { s.n = preset; s.mode = 'point'; s.gCustom = ''; }
+    main.innerHTML = `<section class="card"><label for="emode">Calculate from</label><select id="emode">${opts([['invsq','Inverse square law (known reading)'],['point','Point source (activity and Γ)']], s.mode)}</select>
+    <label for="efind">Find</label><select id="efind">${opts([['rate','Rate at another distance'],['dist','Distance for a target rate']], s.find)}</select></section>
+    <section class="card" id="ep-inv"><label for="er1">Known dose / exposure rate</label><div class="row"><input id="er1" inputmode="decimal" value="${esc(s.r1)}"><select id="eru" class="u wide" aria-label="Rate unit">${opts(fRateOpts, s.ru)}</select></div>
+    <label for="ed1">Measured at distance</label><div class="row"><input id="ed1" inputmode="decimal" value="${esc(s.d1)}"><select id="ed1u" class="u" aria-label="Distance unit">${opts(fDistOpts, s.d1u)}</select></div></section>
+    <section class="card" id="ep-pt"><label for="en">Isotope</label><input id="en" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(s.n)}"><div id="eni" class="field-note"></div>
+    <label class="tick"><input type="checkbox" id="eeq"${s.eq ? ' checked' : ''}> Include short-lived decay products in equilibrium</label>
+    <label for="ea">Activity</label><div class="row"><input id="ea" inputmode="decimal" value="${esc(s.a)}"><select id="eau" class="u" aria-label="Activity unit">${opts(fActOpts, s.au)}</select></div>
+    <label for="egc">Custom Γ override (optional, R·cm²/(mCi·h))</label><input id="egc" inputmode="decimal" placeholder="Use computed Γ₂₀" value="${esc(s.gCustom)}"></section>
+    <section class="card"><div id="ew-d2"><label for="ed2">Target distance</label><div class="row"><input id="ed2" inputmode="decimal" value="${esc(s.d2)}"><select id="ed2u" class="u" aria-label="Target distance unit">${opts(fDistOpts, s.d2u)}</select></div></div>
+    <div id="ew-r2"><label for="er2">Target rate (<span id="er2u"></span>)</label><input id="er2" inputmode="decimal" value="${esc(s.r2)}"></div></section>
+    <div id="out" aria-live="polite"></div>
+    <p class="mute">Γ₂₀ sums gamma and x-ray lines at or above 20 keV from ENDF/B-VIII.1 using NIST air mass energy-absorption coefficients (1 R ≈ 1 rem). Lower-energy x-rays (for example Tc-99m 18.3 keV or Am-241 L x-rays) are excluded from Γ₂₀; enter a custom Γ if needed. Point-source estimates ignore self-absorption, shielding, and air scatter.</p>`;
+    const calc = () => {
+      for (const [id, k] of [['emode','mode'],['efind','find'],['er1','r1'],['eru','ru'],['ed1','d1'],['ed1u','d1u'],['ed2','d2'],['ed2u','d2u'],['er2','r2'],['en','n'],['ea','a'],['eau','au'],['egc','gCustom']]) s[k] = $('#' + id).value;
+      s.eq = $('#eeq').checked; store.set('field-exp', s);
+      const pt = s.mode === 'point', findRate = s.find === 'rate';
+      $('#ep-inv').hidden = pt; $('#ep-pt').hidden = !pt; $('#ew-d2').hidden = !findRate; $('#ew-r2').hidden = findRate;
+      const ruUse = pt ? 'mrem/h' : s.ru;
+      $('#er2u').textContent = ruUse;
+      const out = $('#out'), say = (m, e) => out.innerHTML = m ? `<div class="result${e ? ' err' : ''}">${m}</div>` : '';
+      const rk = F.RATE_UNITS[ruUse];
+      let refRateMrem = null, refDistCm = null, gammaNote = '';
+      if (!pt) {
+        const r1 = fNum(s.r1), d1 = fNum(s.d1);
+        if (r1 === null || d1 === null) return say('');
+        if (!(r1 > 0 && isFinite(r1)) || !(d1 > 0 && isFinite(d1))) return say('Enter a rate and distance greater than zero.', 1);
+        refRateMrem = r1 * rk; refDistCm = d1 * F.DIST_UNITS[s.d1u];
+      } else {
+        const n = fIsoFind(N, s.n), gc = fNum(s.gCustom);
+        const info = n ? F.gammaConstant(N.map, E.n, n.n, { withEq: s.eq, minKeV: 20 }) : null;
+        $('#eni').textContent = n
+          ? `Γ₂₀ = ${fmt(info.gammaRcm2, 4)} R·cm²/(mCi·h) (${fmt(info.gammaSvM2, 4)} mSv·m²/(GBq·h))${info.eqNames.length ? ` · with ${info.eqNames.join(', ')}` : ''}`
+          : s.n.trim() ? 'Choose an isotope from the list.' : '';
+        if (gc !== null && (!(gc > 0) || !isFinite(gc))) return say('Enter a custom Γ greater than zero.', 1);
+        const gamma = gc !== null ? gc : info?.gammaRcm2 ?? null;
+        if (gamma === null) return say(s.n.trim() ? 'Choose an isotope from the list, or enter a custom Γ.' : '');
+        if (gamma === 0) return say(`${esc(n.n)} has no photons ≥ 20 keV listed in ENDF/B-VIII.1 (pure beta or low-energy emitter). Bremsstrahlung or custom Γ must be used instead.`, 1);
+        const a = fNum(s.a); if (a === null) return say('');
+        if (!(a > 0 && isFinite(a))) return say('Enter an activity greater than zero.', 1);
+        const bq = a * D.ACT_UNITS[s.au];
+        refDistCm = 100; refRateMrem = F.pointRateMremH(gamma, bq, 100);
+        gammaNote = gc !== null ? `Using custom Γ = ${fmt(gc, 4)} R·cm²/(mCi·h)` : `Using Γ₂₀ = ${fmt(gamma, 4)} R·cm²/(mCi·h) (${esc(n.n)})`;
+      }
+      let h = '', d2Cm = null;
+      if (findRate) {
+        const d2 = fNum(s.d2); if (d2 === null) return say('');
+        if (!(d2 > 0 && isFinite(d2))) return say('Enter a target distance greater than zero.', 1);
+        d2Cm = d2 * F.DIST_UNITS[s.d2u];
+        const rateMrem = F.invSqRate(refRateMrem, refDistCm, d2Cm);
+        const rateUnit = rateMrem / rk;
+        h = `<div class="result">Estimated rate at ${esc(fmt(d2))} ${esc(s.d2u)}<b>${fmt(rateUnit)} ${esc(ruUse)}</b>${fmt(rateMrem)} mrem/h · ${fmt(rateMrem / 100)} mSv/h${gammaNote ? `<br>${gammaNote}` : ''}</div>`;
+      } else {
+        const r2 = fNum(s.r2); if (r2 === null) return say('');
+        if (!(r2 > 0 && isFinite(r2))) return say('Enter a target rate greater than zero.', 1);
+        d2Cm = F.invSqDist(refRateMrem, refDistCm, r2 * rk);
+        const d2U = d2Cm / F.DIST_UNITS[s.d2u];
+        h = `<div class="result">Distance for ${esc(fmt(r2))} ${esc(ruUse)}<b>${fmt(d2U)} ${esc(s.d2u)}</b>${fmt(d2Cm)} cm · ${fmt(d2Cm / 100)} m · ${fmt(d2Cm / 30.48)} ft${gammaNote ? `<br>${gammaNote}` : ''}</div>`;
+      }
+      const bds = F.boundaryDistances(refRateMrem, refDistCm);
+      h += `<h2>Posting / boundary distances</h2><table class="kv">${bds.map(b => `<tr><th>${esc(b.label)}<small><a href="${secUrl(b.sec)}">${esc(secName(b.sec))}</a></small></th><td>${fmt(b.distCm / 100)} m<small>${fmt(b.distCm / 30.48)} ft (${fmt(b.distCm)} cm)</small></td></tr>`).join('')}</table>`;
+      if (pt && d2Cm < 30) h += '<div class="result warn">Point-source approximation breaks down close to extended sources.</div>';
+      out.innerHTML = h;
+    };
+    fIsoComplete($('#en'), N, n => { s.n = n.n; calc(); });
+    for (const id of ['emode','efind','er1','eru','ed1','ed1u','ed2','ed2u','er2','en','ea','eau','egc','eeq']) $('#' + id).addEventListener('input', calc);
+    calc(); return;
+  }
+
+  if (tool === 'shielding') {
+    const [N, E] = await Promise.all([nuc(), json('data/emissions.json')]); if (tk !== route.tok) return;
+    const s = { find: 'rate', src: 'hvl', hvl: '', tvl: '', hu: 'cm', n: 'Cs-137', mat: 'lead', eq: true, r0: '', target: '', ru: 'mrem/h', thick: '', tu: 'cm', ...store.get('field-shd', {}) };
+    if (preset && N.map.has(preset)) { s.n = preset; s.src = 'nuc'; }
+    main.innerHTML = `<section class="card"><label for="sfind">Find</label><select id="sfind">${opts([['rate','Rate through a shield'],['thick','Thickness needed']], s.find)}</select>
+    <label for="ssrc">Attenuation from</label><select id="ssrc">${opts([['hvl','Enter HVL or TVL'],['nuc','Isotope and material (NIST narrow-beam)']], s.src)}</select></section>
+    <section class="card" id="sp-hvl"><label for="shvl">Half-value layer (HVL)</label><div class="row"><input id="shvl" inputmode="decimal" value="${esc(s.hvl)}"><select id="shu" class="u" aria-label="HVL/TVL unit">${opts(fThickOpts, s.hu)}</select></div>
+    <label for="stvl">Or tenth-value layer (TVL, same unit)</label><input id="stvl" inputmode="decimal" placeholder="Optional if HVL entered" value="${esc(s.tvl)}"></section>
+    <section class="card" id="sp-nuc"><label for="sn">Isotope</label><input id="sn" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(s.n)}">
+    <label for="smat">Material</label><select id="smat">${opts(Object.entries(F.SHIELD_MATS).map(([k, m]) => [k, `${m.name} (${m.rho} g/cm³)`]), s.mat)}</select>
+    <label class="tick"><input type="checkbox" id="seq"${s.eq ? ' checked' : ''}> Include short-lived decay products in equilibrium</label><div id="sni" class="field-note"></div></section>
+    <section class="card"><label for="sr0">Unshielded rate</label><div class="row"><input id="sr0" inputmode="decimal" value="${esc(s.r0)}"><select id="sru" class="u wide" aria-label="Rate unit">${opts(fRateOpts, s.ru)}</select></div>
+    <div id="sw-th"><label for="sth">Shield thickness</label><div class="row"><input id="sth" inputmode="decimal" value="${esc(s.thick)}"><select id="stu" class="u" aria-label="Thickness unit">${opts(fThickOpts, s.tu)}</select></div></div>
+    <div id="sw-tg"><label for="stg">Target shielded rate (<span id="stgu"></span>)</label><input id="stg" inputmode="decimal" value="${esc(s.target)}"></div></section>
+    <div id="out" aria-live="polite"></div>
+    <div class="result warn"><strong>Narrow-beam estimate (no buildup)</strong><br>Scattered photons increase the real dose rate behind thick shields, especially for low-Z materials like concrete and water. Confirm with a survey meter after shielding is installed. See <a href="#/doc/v2/175">NUREG-1556 Vol. 2, Table J-8</a> for published HVL examples.</div>`;
+    const calc = () => {
+      for (const [id, k] of [['sfind','find'],['ssrc','src'],['shvl','hvl'],['stvl','tvl'],['shu','hu'],['sn','n'],['smat','mat'],['sr0','r0'],['sru','ru'],['sth','thick'],['stu','tu'],['stg','target']]) s[k] = $('#' + id).value;
+      s.eq = $('#seq').checked; store.set('field-shd', s);
+      const useNuc = s.src === 'nuc', findRate = s.find === 'rate';
+      $('#sp-hvl').hidden = useNuc; $('#sp-nuc').hidden = !useNuc; $('#sw-th').hidden = !findRate; $('#sw-tg').hidden = findRate; $('#stgu').textContent = s.ru;
+      const out = $('#out'), say = (m, e) => out.innerHTML = m ? `<div class="result${e ? ' err' : ''}">${m}</div>` : '';
+      const r0 = fNum(s.r0);
+      let infoHtml = '';
+      let lines = null, hvlCm = null;
+      if (!useNuc) {
+        const hv = fNum(s.hvl), tv = fNum(s.tvl), uk = F.THICK_UNITS[s.hu];
+        if (hv !== null) { if (!(hv > 0 && isFinite(hv))) return say('Enter an HVL greater than zero.', 1); hvlCm = hv * uk; }
+        else if (tv !== null) { if (!(tv > 0 && isFinite(tv))) return say('Enter a TVL greater than zero.', 1); hvlCm = F.hvlFromTvl(tv * uk); }
+        else return say('');
+        infoHtml = `<table class="kv"><tr><th>HVL</th><td>${fmt(hvlCm / uk)} ${esc(s.hu)} (${fmt(hvlCm)} cm)</td></tr><tr><th>TVL</th><td>${fmt(F.tvlFromHvl(hvlCm) / uk)} ${esc(s.hu)} (${fmt(F.tvlFromHvl(hvlCm))} cm)</td></tr></table>`;
+      } else {
+        const n = fIsoFind(N, s.n);
+        if (!n) { $('#sni').textContent = s.n.trim() ? 'Choose an isotope from the list.' : ''; return say(''); }
+        const spec = F.photonLines(N.map, E.n, n.n, { withEq: s.eq, minKeV: 20 });
+        if (!spec.lines.length) { $('#sni').textContent = `${n.n} has no photon lines ≥ 20 keV.`; return say(`${esc(n.n)} has no photons ≥ 20 keV listed. Use beta/bremsstrahlung shielding guidance or enter HVL/TVL manually.`, 1); }
+        lines = spec.lines;
+        const ht = F.spectrumHvlTvl(lines, s.mat);
+        $('#sni').textContent = `${spec.lines.length} photon lines ≥ 20 keV${spec.eqNames.length ? ` · with ${spec.eqNames.join(', ')}` : ''}`;
+        infoHtml = `<table class="kv"><tr><th>1st HVL</th><td>${fmt(ht.hvl1)} cm<small>${fmt(ht.hvl1 * 10)} mm · ${fmt(ht.hvl1 / 2.54)} in</small></td></tr><tr><th>1st TVL</th><td>${fmt(ht.tvl1)} cm<small>${fmt(ht.tvl1 * 10)} mm · ${fmt(ht.tvl1 / 2.54)} in</small></td></tr><tr><th>Equilibrium HVL</th><td>${fmt(ht.hvlEq)} cm<small>${fmt(ht.hvlEq * 10)} mm · ${fmt(ht.hvlEq / 2.54)} in</small></td></tr></table>`;
+      }
+      if (r0 === null) { out.innerHTML = infoHtml; return; }
+      if (!(r0 > 0 && isFinite(r0))) return say('Enter an unshielded rate greater than zero.', 1);
+      if (findRate) {
+        const th = fNum(s.thick); if (th === null) { out.innerHTML = infoHtml; return; }
+        if (!(th >= 0 && isFinite(th))) return say('Enter a thickness of zero or more.', 1);
+        const thCm = th * F.THICK_UNITS[s.tu];
+        let trans, rate, factor, hvls, tvls;
+        if (!useNuc) { const res = F.shieldRate(r0, thCm, hvlCm); ({ transmission: trans, rate, factor, hvls, tvls } = res); }
+        else { trans = F.spectrumTransmission(lines, s.mat, thCm); rate = r0 * trans; factor = trans > 0 ? 1 / trans : Infinity; hvls = trans > 0 ? -Math.log2(trans) : Infinity; tvls = hvls / F.LOG2_10; }
+        out.innerHTML = `<div class="result">Shielded rate through ${esc(fmt(th))} ${esc(s.tu)}<b>${fmt(rate)} ${esc(s.ru)}</b>Transmission ${fmt(trans * 100, 4)}% · attenuation factor ${fmt(factor, 4)}×<br>${fmt(hvls, 3)} HVLs · ${fmt(tvls, 3)} TVLs</div>${infoHtml}`;
+      } else {
+        const tg = fNum(s.target); if (tg === null) { out.innerHTML = infoHtml; return; }
+        if (!(tg > 0 && isFinite(tg))) return say('Enter a target rate greater than zero.', 1);
+        if (tg >= r0) return say('Target rate is already at or above the unshielded rate (no shielding required).');
+        const targetT = tg / r0;
+        let thCm, hvls, tvls;
+        if (!useNuc) { const res = F.shieldThickness(r0, tg, hvlCm); ({ thickCm: thCm, hvls, tvls } = res); }
+        else { thCm = F.spectrumThickness(lines, s.mat, targetT); hvls = -Math.log2(targetT); tvls = hvls / F.LOG2_10; }
+        out.innerHTML = `<div class="result">Shield thickness needed<b>${fmt(thCm / F.THICK_UNITS[s.tu])} ${esc(s.tu)}</b>${fmt(thCm)} cm · ${fmt(thCm * 10)} mm · ${fmt(thCm / 2.54)} in<br>Transmission ${fmt(targetT * 100, 4)}% · attenuation factor ${fmt(1 / targetT, 4)}× (${fmt(hvls, 3)} HVLs · ${fmt(tvls, 3)} TVLs)</div>${infoHtml}`;
+      }
+    };
+    fIsoComplete($('#sn'), N, n => { s.n = n.n; calc(); });
+    for (const id of ['sfind','ssrc','shvl','stvl','shu','sn','smat','seq','sr0','sru','sth','stu','stg']) $('#' + id).addEventListener('input', calc);
+    calc(); return;
+  }
+
+  if (tool === 'wipe') {
+    const s = { mode: 'leak', entry: 'cpm', gross: '', gcnt: '', bkg: '', bcnt: '', ts: '1', tb: '1', eff: '15', area: '0', weff: '100', formula: 'currie', ...store.get('field-wipe', {}) };
+    main.innerHTML = `<section class="card"><label for="wmode">Wipe type</label><select id="wmode">${opts(Object.entries(F.WIPE_MODES).map(([k, v]) => [k, v.name]), s.mode)}</select>
+    <label for="wentry">Count entry</label><select id="wentry">${opts([['cpm','Count rate (cpm)'],['counts','Total counts and time']], s.entry)}</select>
+    <div id="wg-cpm"><label for="wg">Gross sample count rate (cpm)</label><input id="wg" inputmode="decimal" value="${esc(s.gross)}"></div>
+    <div id="wg-cnt"><label for="wgc">Gross sample counts</label><input id="wgc" inputmode="decimal" value="${esc(s.gcnt)}"></div>
+    <div id="wb-cpm"><label for="wb">Background count rate (cpm)</label><input id="wb" inputmode="decimal" value="${esc(s.bkg)}"></div>
+    <div id="wb-cnt"><label for="wbc">Background counts</label><input id="wbc" inputmode="decimal" value="${esc(s.bcnt)}"></div>
+    <div class="row pair"><div><label for="wts">Sample time (min)</label><input id="wts" inputmode="decimal" value="${esc(s.ts)}"></div><div><label for="wtb">Background time (min)</label><input id="wtb" inputmode="decimal" value="${esc(s.tb)}"></div></div>
+    <label for="wef">Detector efficiency (%)</label><input id="wef" inputmode="decimal" value="${esc(s.eff)}">
+    <div id="warea-w"><div class="row pair"><div><label for="warea">Wiped area (cm²)</label><input id="warea" inputmode="decimal" value="${esc(s.area)}"></div><div><label for="wwef">Wipe efficiency (%)</label><input id="wwef" inputmode="decimal" value="${esc(s.weff)}"></div></div></div>
+    <label for="wfm">MDA formula</label><select id="wfm">${opts([['currie','Currie (C = 2.71, NUREG-1556)'],['marssim','MARSSIM (C = 3, NUREG-1757)']], s.formula)}</select></section>
+    <div id="out" aria-live="polite"></div>
+    <p class="mute">1 µCi = 2.22 × 10⁶ dpm = 37,000 Bq. Sealed source leak test limit is 0.005 µCi (11,100 dpm / 185 Bq) per 10 CFR 35.67 &amp; NUREG-1556. DOT removable limits are in <a href="#/dot/173/173.443">49 CFR 173.443</a> and <a href="#/transport/contamination">Contamination</a>.</p>`;
+    $('#wmode').addEventListener('change', () => { const m = F.WIPE_MODES[$('#wmode').value]; if (m) { $('#warea').value = m.area; $('#wwef').value = m.wipeEff; } calc(); });
+    const calc = () => {
+      for (const [id, k] of [['wmode','mode'],['wentry','entry'],['wg','gross'],['wgc','gcnt'],['wb','bkg'],['wbc','bcnt'],['wts','ts'],['wtb','tb'],['wef','eff'],['warea','area'],['wwef','weff'],['wfm','formula']]) s[k] = $('#' + id).value;
+      store.set('field-wipe', s);
+      const isCnt = s.entry === 'counts', showArea = s.mode !== 'leak';
+      $('#wg-cpm').hidden = isCnt; $('#wb-cpm').hidden = isCnt; $('#wg-cnt').hidden = !isCnt; $('#wb-cnt').hidden = !isCnt; $('#warea-w').hidden = !showArea;
+      const out = $('#out'), say = (m, e) => out.innerHTML = m ? `<div class="result${e ? ' err' : ''}">${m}</div>` : '';
+      const eff = fNum(s.eff), ts = fNum(s.ts), tb = fNum(s.tb), area = showArea ? (fNum(s.area) || 0) : 0, weff = showArea ? (fNum(s.weff) || 0) : 100;
+      if (eff === null) return say('');
+      if (!(eff > 0 && eff <= 100)) return say('Enter detector efficiency between 0 and 100%.', 1);
+      if (showArea && (!(area >= 0) || !(weff > 0 && weff <= 100))) return say('Enter area ≥ 0 cm² and wipe efficiency between 0 and 100%.', 1);
+      let grossCpm, bkgCpm;
+      if (isCnt) {
+        const gc = fNum(s.gcnt), bc = fNum(s.bcnt);
+        if (gc === null || bc === null || ts === null || tb === null) return say('');
+        if (!(gc >= 0) || !(bc >= 0) || !(ts > 0) || !(tb > 0)) return say('Enter counts ≥ 0 and times greater than zero.', 1);
+        grossCpm = gc / ts; bkgCpm = bc / tb;
+      } else {
+        grossCpm = fNum(s.gross); bkgCpm = fNum(s.bkg);
+        if (grossCpm === null || bkgCpm === null) return say('');
+        if (!(grossCpm >= 0) || !(bkgCpm >= 0)) return say('Enter count rates of zero or more.', 1);
+        if ((ts !== null && !(ts > 0)) || (tb !== null && !(tb > 0))) return say('Enter count times greater than zero.', 1);
+      }
+      const res = F.wipeCalc({ grossCpm, bkgCpm, effPct: eff, tsMin: ts || 0, tbMin: tb || 0, areaCm2: area, wipeEffPct: weff, formula: s.formula });
+      let h = `<div class="result">Removable activity<b>${fmt(res.dpm)} dpm</b>${fmt(res.bq)} Bq · ${fmt(res.uCi, 4)} µCi<br>Net ${fmt(res.netCpm)} cpm${res.rawDpm < 0 ? ' (below background; clamped to 0)' : ''}${res.stats ? ` · ±${fmt(res.stats.err95Dpm)} dpm (95%)` : ''}</div>`;
+      if (s.mode === 'leak') {
+        h += res.uCi >= F.LEAK_LIMIT_UCI
+          ? `<div class="result err"><strong>At or above leak test limit (0.005 µCi)</strong><br>11,100 dpm / 185 Bq. Immediately withdraw the source from use and check reporting criteria. <a href="#/event/leak">Leaking sealed source</a></div>`
+          : `<div class="result"><strong>Below 0.005 µCi limit</strong> (${fmt(res.uCi / F.LEAK_LIMIT_UCI * 100, 3)}% of limit)</div>`;
+      } else if (s.mode === 'dot' && res.perCm2) {
+        const bg = res.perCm2.dpmCm2, overBG = bg > 240, overA = bg > 24;
+        h += overBG
+          ? `<div class="result err"><strong>Exceeds DOT beta/gamma &amp; low-toxicity alpha limit (240 dpm/cm² / 4 Bq/cm²)</strong><br>See <a href="#/transport/contamination">Contamination</a> and <a href="#/dot/173/173.443">49 CFR 173.443</a>.</div>`
+          : overA
+            ? `<div class="result warn"><strong>Above DOT other-alpha limit (24 dpm/cm²), below beta/gamma limit (240 dpm/cm²)</strong><br>See <a href="#/transport/contamination">Contamination</a> and <a href="#/dot/173/173.443">49 CFR 173.443</a>.</div>`
+            : `<div class="result"><strong>Below DOT removable limits</strong> (24 dpm/cm² alpha, 240 dpm/cm² beta/gamma)</div>`;
+      }
+      const rows = [['Activity', `${fmt(res.dpm)} dpm (${fmt(res.bq)} Bq)`], ['Microcuries', `${fmt(res.uCi, 4)} µCi`]];
+      if (res.perCm2) rows.push(['Per cm²', `${fmt(res.perCm2.dpmCm2)} dpm/cm² (${fmt(res.perCm2.bqCm2)} Bq/cm²)`], ['Per 100 cm²', `${fmt(res.perCm2.dpm100)} dpm/100 cm²`], ['µCi/cm²', `${fmt(res.perCm2.uCiCm2, 4)} µCi/cm²`]);
+      if (res.stats) {
+        rows.push(['1σ uncertainty', `±${fmt(res.stats.sigmaDpm)} dpm (±${fmt(res.stats.sigmaCpm)} cpm)`]);
+        rows.push(['Critical level (Lc)', `${fmt(res.stats.mda.lcDpm)} dpm (${fmt(res.stats.mda.lcCpm)} net cpm)`]);
+        rows.push(['MDA', `${fmt(res.stats.mda.mdaDpm)} dpm (${fmt(res.stats.mda.mdaBq)} Bq · ${fmt(res.stats.mda.mdaUCi, 4)} µCi)`]);
+      }
+      h += `<table class="kv">${rows.map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</table>`;
+      if (res.stats?.belowLc) h += `<p class="mute">Net count rate is at or below Lc (${fmt(res.stats.mda.lcCpm)} cpm): not distinguishable from background at 95% confidence.</p>`;
+      else if (res.stats?.belowMda) h += `<p class="mute">Detected above Lc, but below the MDA (${fmt(res.stats.mda.mdaDpm)} dpm).</p>`;
+      if (s.mode === 'area') h += `<div class="links"><a href="#/doc/v9/325">NUREG-1556 Vol. 9 Table R-2</a><a href="#/doc/v9/326">Table R-3</a></div>`;
+      out.innerHTML = h;
+    };
+    for (const id of ['wmode','wentry','wg','wgc','wb','wbc','wts','wtb','wef','warea','wwef','wfm']) $('#' + id).addEventListener('input', calc);
+    calc(); return;
+  }
+
+  if (tool === 'mda') {
+    const s = { bentry: 'cpm', bkg: '', bcnt: '', ts: '2', tb: '2', eff: '10', formula: 'currie', area: '', weff: '100', ...store.get('field-mda', {}) };
+    main.innerHTML = `<section class="card"><label for="mbentry">Background entry</label><select id="mbentry">${opts([['cpm','Background count rate (cpm)'],['counts','Background counts in background time']], s.bentry)}</select>
+    <div id="mb-cpm"><label for="mb">Background count rate (cpm)</label><input id="mb" inputmode="decimal" value="${esc(s.bkg)}"></div>
+    <div id="mb-cnt"><label for="mbc">Background counts</label><input id="mbc" inputmode="decimal" value="${esc(s.bcnt)}"></div>
+    <div class="row pair"><div><label for="mts">Sample count time (min)</label><input id="mts" inputmode="decimal" value="${esc(s.ts)}"></div><div><label for="mtb">Background time (min)</label><input id="mtb" inputmode="decimal" placeholder="Same as sample" value="${esc(s.tb)}"></div></div>
+    <label for="mef">Detector efficiency (%)</label><input id="mef" inputmode="decimal" value="${esc(s.eff)}">
+    <label for="mfm">Formula</label><select id="mfm">${opts([['currie','Currie (C = 2.71, NUREG-1556 Vol. 9)'],['marssim','MARSSIM (C = 3, NUREG-1757 Vol. 2)']], s.formula)}</select>
+    <div class="row pair"><div><label for="marea">Area for MDC (cm², optional)</label><input id="marea" inputmode="decimal" value="${esc(s.area)}"></div><div><label for="mwef">Wipe efficiency (%)</label><input id="mwef" inputmode="decimal" value="${esc(s.weff)}"></div></div></section>
+    <div id="out" aria-live="polite"></div>
+    <div class="links"><a href="#/doc/v9/317">NUREG-1556 Vol. 9 p. 317</a><a href="#/doc/nureg-1757-v2/157">NUREG-1757 Vol. 2 p. 157</a></div>
+    <p class="mute">NUREG-1556 Vol. 9 recommends an MDA of 10–50% of the applicable criterion. For the 0.005 µCi (11,100 dpm) leak-test criterion, 10% is 1,110 dpm and 50% is 5,550 dpm.</p>`;
+    const calc = () => {
+      for (const [id, k] of [['mbentry','bentry'],['mb','bkg'],['mbc','bcnt'],['mts','ts'],['mtb','tb'],['mef','eff'],['mfm','formula'],['marea','area'],['mwef','weff']]) s[k] = $('#' + id).value;
+      store.set('field-mda', s);
+      const isCnt = s.bentry === 'counts';
+      $('#mb-cpm').hidden = isCnt; $('#mb-cnt').hidden = !isCnt;
+      const out = $('#out'), say = (m, e) => out.innerHTML = m ? `<div class="result${e ? ' err' : ''}">${m}</div>` : '';
+      const ts = fNum(s.ts), tbRaw = fNum(s.tb), tb = tbRaw === null ? ts : tbRaw, eff = fNum(s.eff), area = fNum(s.area) || 0, weff = fNum(s.weff) || 100;
+      if (ts === null || eff === null) return say('');
+      if (!(ts > 0 && isFinite(ts)) || !(tb > 0 && isFinite(tb))) return say('Enter count times greater than zero.', 1);
+      if (!(eff > 0 && eff <= 100)) return say('Enter detector efficiency between 0 and 100%.', 1);
+      if (!(area >= 0) || !(weff > 0 && weff <= 100)) return say('Enter area ≥ 0 cm² and wipe efficiency between 0 and 100%.', 1);
+      let bkgCpm;
+      if (isCnt) { const bc = fNum(s.bcnt); if (bc === null) return say(''); if (!(bc >= 0 && isFinite(bc))) return say('Enter background counts of zero or more.', 1); bkgCpm = bc / tb; }
+      else { bkgCpm = fNum(s.bkg); if (bkgCpm === null) return say(''); if (!(bkgCpm >= 0 && isFinite(bkgCpm))) return say('Enter background cpm of zero or more.', 1); }
+      const r = F.mdaCalc({ bkgCpm, tsMin: ts, tbMin: tb, effPct: eff, areaCm2: area, wipeEffPct: weff, formula: s.formula });
+      const rows = [['MDA (dpm)', `${fmt(r.mdaDpm, 5)} dpm`], ['MDA (Bq / µCi)', `${fmt(r.mdaBq, 4)} Bq · ${fmt(r.mdaUCi, 4)} µCi`], ['MDA (net cpm)', `${fmt(r.mdaCpm, 4)} cpm`], ['Critical level (Lc)', `${fmt(r.lcDpm, 4)} dpm (${fmt(r.lcCpm, 4)} net cpm)`], ['Constant C', String(r.C)]];
+      if (r.mdc) rows.push(['MDC (per cm²)', `${fmt(r.mdc.dpmCm2, 4)} dpm/cm² (${fmt(r.mdc.bqCm2, 4)} Bq/cm²)`], ['MDC (per 100 cm²)', `${fmt(r.mdc.dpm100, 4)} dpm/100 cm²`], ['MDC (µCi/cm²)', `${fmt(r.mdc.uCiCm2, 4)} µCi/cm²`]);
+      const pctLeak = r.mdaDpm / F.LEAK_LIMIT_DPM * 100;
+      const cmp = pctLeak <= 10 ? `Good for leak tests (${fmt(pctLeak, 3)}% of 11,100 dpm, ≤ 10%).` : pctLeak <= 50 ? `Within NUREG-1556 10–50% range for leak tests (${fmt(pctLeak, 3)}% of 11,100 dpm).` : `Above 50% of the 0.005 µCi leak-test limit (${fmt(pctLeak, 3)}% of 11,100 dpm). Increase count time or detector efficiency.`;
+      out.innerHTML = `<div class="result">Minimum detectable activity<b>${fmt(r.mdaDpm, 5)} dpm</b>${fmt(r.mdaBq, 4)} Bq · ${fmt(r.mdaUCi, 4)} µCi<br>${cmp}</div><table class="kv">${rows.map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</table>`;
+    };
+    for (const id of ['mbentry','mb','mbc','mts','mtb','mef','mfm','marea','mwef']) $('#' + id).addEventListener('input', calc);
+    calc();
+  }
+}
+
+/* Patient release calculator (10 CFR 35.75 / Regulatory Guide 8.39 Rev. 1) */
+async function releasePage(preset) {
+  const tk = route.tok; title('Patient release (35.75)', 1); setPage({ u: '#/release', t: 'Patient release (35.75)', k: 'Calculator', s: '10 CFR 35.75 and RG 8.39' });
+  const [N, E] = await Promise.all([nuc(), json('data/emissions.json')]); if (tk !== route.tok) return;
+  const s = { nid: 'I-131', customNuc: '', customTp: '', customGamma: '', basis: 'admin', act: '', au: 'mCi', ret: '', ru: 'mCi', retMode: 'direct', el: '', eu: 'h', rate: '', rateu: 'mrem/h', model: 'cancer', hlMode: 'physical', tb: '', teff: '', occ: '0.25', rCm: '100', tf: '1', tExp: '', f2: '0.05', t1eff: '0.32', t2eff: '7.3', e1: '0.75', e2: '0.25', bf: false, bfAgent: 'I-131 NaI', ...store.get('release', {}) };
+  if (preset && R.RG_NUCLIDES.some(x => x.id === preset)) {
+    s.nid = preset;
+    const entry = R.RG_NUCLIDES.find(x => x.id === preset);
+    const hit = entry && R.RG_BREASTFEEDING.find(x => x.nuc === entry.nuc);
+    if (hit) s.bfAgent = hit.name;
+  }
+  const nucOpts = [...R.RG_NUCLIDES.map(x => [x.id, x.inTable1 === false ? `${x.label} (pure beta, not in Table 1)` : x.pureBeta ? `${x.label} (pure beta)` : x.label]), ['other', 'Other radionuclide (unlisted in Table 1)']];
+  main.innerHTML = `<section class="card"><label for="rn">Radionuclide</label><select id="rn">${opts(nucOpts, s.nid)}</select>
+  <div id="rcustom"><label for="rcn">Unlisted radionuclide</label><input id="rcn" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(s.customNuc)}">
+  <div class="row pair"><div><label for="rctp">Physical half-life (days)</label><input id="rctp" inputmode="decimal" value="${esc(s.customTp)}"></div><div><label for="rcg">Γ (R·cm²/(mCi·h))</label><input id="rcg" inputmode="decimal" value="${esc(s.customGamma)}"></div></div></div>
+  <label for="rbasis">Evaluation basis</label><select id="rbasis">${opts([['admin','Administered activity (Table 1 / 2)'],['retained','Retained activity'],['rate','Measured dose rate at 1 m'],['specific','Patient-specific calculation (Appendix B)']], s.basis)}</select>
+  <div id="rw-act"><label for="ract">Administered activity</label><div class="row"><input id="ract" inputmode="decimal" value="${esc(s.act)}"><select id="rau" class="u" aria-label="Activity unit">${opts(fActOpts, s.au)}</select></div></div>
+  <div id="rw-ret"><label for="rrm">Retained activity from</label><select id="rrm">${opts([['direct','Enter retained activity directly'],['decay','Decay administered activity by elapsed time']], s.retMode)}</select>
+  <div id="rw-retd"><label for="rret">Retained activity</label><div class="row"><input id="rret" inputmode="decimal" value="${esc(s.ret)}"><select id="rru" class="u" aria-label="Retained unit">${opts(fActOpts, s.ru)}</select></div></div>
+  <div id="rw-retel"><label for="rel">Elapsed time since administration</label><div class="row"><input id="rel" inputmode="decimal" value="${esc(s.el)}"><select id="reu" class="u" aria-label="Elapsed unit">${opts([['h','hours'],['d','days']], s.eu)}</select></div></div></div>
+  <div id="rw-rate"><label for="rrate">Measured dose rate at 1 m</label><div class="row"><input id="rrate" inputmode="decimal" value="${esc(s.rate)}"><select id="rrateu" class="u wide" aria-label="Dose rate unit">${opts(fRateOpts, s.rateu)}</select></div></div></section>
+  <section class="card" id="rw-spec"><h2>Appendix B parameters</h2>
+  <div id="rw-mod"><label for="rmod">I-131 biokinetic model (Table B-1)</label><select id="rmod">${opts([['cancer',R.I131_MODELS.cancer.name],['hyper',R.I131_MODELS.hyper.name],['single','Single-component (Eq. B-2 / B-4)']], s.model)}</select></div>
+  <div id="rw-2c"><div class="row pair"><div><label for="rf2">Retained fraction F₂</label><input id="rf2" inputmode="decimal" value="${esc(s.f2)}"></div><div><label for="rt1">T₁eff (days)</label><input id="rt1" inputmode="decimal" value="${esc(s.t1eff)}"></div></div>
+  <div class="row pair"><div><label for="rt2">T₂eff (days)</label><input id="rt2" inputmode="decimal" value="${esc(s.t2eff)}"></div><div><label for="re1">E₁ (0–8 h)</label><input id="re1" inputmode="decimal" value="${esc(s.e1)}"></div></div>
+  <label for="re2">E₂ (after 8 h)</label><input id="re2" inputmode="decimal" value="${esc(s.e2)}"></div>
+  <div id="rw-1c"><label for="rhlm">Half-life used</label><select id="rhlm">${opts([['physical','Physical half-life Tp'],['bio','Biological half-life Tb (computes Teff)'],['eff','Direct effective half-life Teff']], s.hlMode)}</select>
+  <div id="rw-tb"><label for="rtb">Biological half-life Tb (days)</label><input id="rtb" inputmode="decimal" value="${esc(s.tb)}"></div>
+  <div id="rw-te"><label for="rte">Effective half-life Teff (days)</label><input id="rte" inputmode="decimal" value="${esc(s.teff)}"></div>
+  <div class="row pair"><div><label for="rocc">Occupancy factor E</label><input id="rocc" inputmode="decimal" value="${esc(s.occ)}"></div><div><label for="rdist">Distance r (cm)</label><input id="rdist" inputmode="decimal" value="${esc(s.rCm)}"></div></div></div>
+  <div class="row pair"><div><label for="rtf">Tissue factor</label><input id="rtf" inputmode="decimal" value="${esc(s.tf)}"></div><div id="rw-texp"><label for="rtexp">Exposure time (days, blank = ∞)</label><input id="rtexp" inputmode="decimal" value="${esc(s.tExp)}"></div></div></section>
+  <section class="card"><label class="tick"><input type="checkbox" id="rbf"${s.bf ? ' checked' : ''}> Patient is breastfeeding an infant or child</label>
+  <div id="rw-bf"><label for="rbfa">Radiopharmaceutical (RG 8.39 Table 3)</label><select id="rbfa">${opts(R.RG_BREASTFEEDING.map(x => x.name), s.bfAgent)}</select></div></section>
+  <div id="out" aria-live="polite"></div>
+  <div class="links"><a href="#/cfr/35/35.75">§ 35.75</a><a href="#/cfr/35/35.2075">§ 35.2075</a><a href="#/doc/rg-8.39/8">Table 1</a><a href="#/doc/rg-8.39/11">Table 3</a><a href="#/doc/rg-8.39/25">Appendix B</a><a href="#/doc/ris-2011-01">RIS 2011-01</a><a href="#/doc/ris-2008-11">RIS 2008-11</a></div>
+  <p class="mute">Based on 10 CFR 35.75 and Regulatory Guide 8.39, Rev. 1 (April 2020), using the guide's constants (34.6 and 0.693). Unofficial reference. Agreement States may have different requirements; verify against your license conditions and the current regulation.</p>`;
+  const autoBf = nid => { const entry = R.RG_NUCLIDES.find(x => x.id === nid); if (!entry) return; const hit = R.RG_BREASTFEEDING.find(x => x.nuc === entry.nuc); if (hit) $('#rbfa').value = hit.name; };
+  $('#rn').addEventListener('change', () => { autoBf($('#rn').value); calc(); });
+  $('#rmod').addEventListener('change', () => { const m = R.I131_MODELS[$('#rmod').value]; if (m) { $('#rf2').value = m.f2; $('#rt1').value = m.t1; $('#rt2').value = m.t2; $('#re1').value = m.e1; $('#re2').value = m.e2; } calc(); });
+  const toMCi = (v, u) => v * D.ACT_UNITS[u] / D.ACT_UNITS.mCi;
+  const calc = () => {
+    for (const [id, k] of [['rn','nid'],['rcn','customNuc'],['rctp','customTp'],['rcg','customGamma'],['rbasis','basis'],['ract','act'],['rau','au'],['rrm','retMode'],['rret','ret'],['rru','ru'],['rel','el'],['reu','eu'],['rrate','rate'],['rrateu','rateu'],['rmod','model'],['rhlm','hlMode'],['rtb','tb'],['rte','teff'],['rocc','occ'],['rdist','rCm'],['rtf','tf'],['rtexp','tExp'],['rf2','f2'],['rt1','t1eff'],['rt2','t2eff'],['re1','e1'],['re2','e2'],['rbfa','bfAgent']]) s[k] = $('#' + id).value;
+    s.bf = $('#rbf').checked; store.set('release', s);
+    const isOther = s.nid === 'other', isI131 = s.nid === 'I-131', isSpec = s.basis === 'specific', isRet = s.basis === 'retained', isRate = s.basis === 'rate';
+    const is2C = isSpec && isI131 && (s.model === 'cancer' || s.model === 'hyper');
+    $('#rcustom').hidden = !isOther; $('#rw-ret').hidden = !isRet; $('#rw-retd').hidden = !isRet || s.retMode !== 'direct'; $('#rw-retel').hidden = !isRet || s.retMode !== 'decay';
+    $('#rw-rate').hidden = !isRate; $('#rw-act').hidden = (isRate || (isRet && s.retMode === 'direct')) && !s.bf; $('#rw-spec').hidden = !isSpec; $('#rw-mod').hidden = !isI131;
+    $('#rw-2c').hidden = !is2C; $('#rw-1c').hidden = is2C; $('#rw-texp').hidden = is2C; $('#rw-tb').hidden = s.hlMode !== 'bio'; $('#rw-te').hidden = s.hlMode !== 'eff'; $('#rw-bf').hidden = !s.bf;
+    const out = $('#out'), say = (m, e) => out.innerHTML = m ? `<div class="result${e ? ' err' : ''}">${m}</div>` : '';
+    const entry = isOther ? null : R.RG_NUCLIDES.find(x => x.id === s.nid);
+    const customTp = isOther ? fNum(s.customTp) : null, customGamma = isOther ? fNum(s.customGamma) : null;
+    if (isOther && (customTp === null || customGamma === null)) return say('Enter physical half-life and Γ, or pick an unlisted radionuclide from the list.');
+    if (isOther && (!(customTp > 0) || !(customGamma > 0))) return say('Half-life and Γ must be greater than zero.', 1);
+    const tp = entry ? entry.tp : customTp;
+    const actV = fNum(s.act), adminMCi = actV !== null ? toMCi(actV, s.au) : 0;
+    if (actV !== null && !(actV >= 0 && isFinite(actV))) return say('Enter a valid administered activity.', 1);
+    let retainedMCi = 0;
+    if (isRet) {
+      if (s.retMode === 'direct') { const rv = fNum(s.ret); if (rv === null) return say(''); if (!(rv >= 0)) return say('Enter a retained activity of zero or more.', 1); retainedMCi = toMCi(rv, s.ru); }
+      else { const el = fNum(s.el); if (actV === null || el === null) return say(''); if (!(el >= 0)) return say('Enter an elapsed time of zero or more.', 1); retainedMCi = adminMCi * Math.pow(2, -(s.eu === 'h' ? el / 24 : el) / tp); }
+    }
+    let rateMremH = 0;
+    if (isRate) { const rv = fNum(s.rate); if (rv === null) return say(''); if (!(rv >= 0)) return say('Enter a dose rate of zero or more.', 1); rateMremH = rv * F.RATE_UNITS[s.rateu]; }
+    if (!entry?.pureBeta && (s.basis === 'admin' || isSpec) && actV === null) return say('');
+    const tExpV = fNum(s.tExp), tfV = fNum(s.tf) ?? 1, occV = fNum(s.occ) ?? 0.25, rCmV = fNum(s.rCm) ?? 100;
+    if (!(tfV > 0 && tfV <= 1) || !(occV > 0 && occV <= 1) || !(rCmV > 0)) return say('Check tissue factor (0–1], occupancy (0–1], and distance (> 0 cm).', 1);
+    const res = R.evaluateRelease({
+      nuclideId: isOther ? '' : s.nid, customTp: customTp || 0, customGamma: customGamma || 0,
+      basis: s.basis, adminMCi, retainedMCi, rateMremH, model: s.model, halfLifeMode: s.hlMode,
+      tbDays: fNum(s.tb) || 0, teffDays: fNum(s.teff) || 0, occ: occV, rCm: rCmV, tissueFactor: tfV,
+      tExpDays: tExpV !== null && tExpV > 0 ? tExpV : Infinity,
+      f2: fNum(s.f2) ?? 0.05, t1eff: fNum(s.t1eff) ?? 0.32, t2eff: fNum(s.t2eff) ?? 7.3, e1: fNum(s.e1) ?? 0.75, e2: fNum(s.e2) ?? 0.25,
+      breastfeeding: s.bf, bfAgent: s.bfAgent,
+    });
+    let h = '';
+    if (res.pureBeta) {
+      h += `<div class="result">10 CFR 35.75 release status<b>May release</b>Pure beta emitter (${esc(entry.label)}). RG 8.39 treats dose to others from external exposure as negligible below 5 mSv / 0.5 rem.${entry.inTable1 === false ? ' (Not listed in Table 1; see NUREG-1556 Vol. 9 / licensee guidance for Y-90.)' : ''}</div>`;
+    } else {
+      const holdTxt = res.holdDays > 0 ? `<br>Estimated hold time to reach limit: <strong>${fmt(res.holdDays, 3)} days</strong> (${fmt(res.holdDays * 24, 3)} hours)` : '';
+      const doseLine = res.doseMSv !== null ? `${fmt(res.doseMSv, 3)} mSv (${fmt(res.doseRem, 3)} rem) total effective dose equivalent` : '';
+      h += res.canRelease
+        ? `<div class="result">10 CFR 35.75 release status<b>May release</b>${doseLine || (isRate ? `Measured ${fmt(rateMremH, 3)} mrem/h vs ${fmt(res.maxR5, 3)} mrem/h limit at 1 m` : isRet ? `Retained ${fmt(retainedMCi, 3)} mCi vs ${fmt(res.maxQ5MCi, 3)} mCi limit` : `Administered ${fmt(adminMCi, 3)} mCi vs ${fmt(res.maxQ5MCi, 3)} mCi limit`)}</div>`
+        : `<div class="result err">10 CFR 35.75 release status<b>Do not release yet</b>${doseLine || (isRate ? `Measured ${fmt(rateMremH, 3)} mrem/h exceeds ${fmt(res.maxR5, 3)} mrem/h limit at 1 m` : isRet ? `Retained ${fmt(retainedMCi, 3)} mCi exceeds ${fmt(res.maxQ5MCi, 3)} mCi limit` : `Administered ${fmt(adminMCi, 3)} mCi exceeds ${fmt(res.maxQ5MCi, 3)} mCi limit`)}${holdTxt}</div>`;
+      if (res.components) h += `<p class="mute">Two-component contributions: 0–8 h ${fmt(res.components[0], 3)} mSv · rapid ${fmt(res.components[1], 3)} mSv · slow ${fmt(res.components[2], 3)} mSv.</p>`;
+      const rows = [
+        ['Written instructions (§ 35.75(b))', res.instructionsRequired ? 'Required (> 1 mSv / 0.1 rem)' : 'Not required (≤ 1 mSv / 0.1 rem)'],
+        ['Release record (§ 35.2075)', res.recordRequired ? `Required — keep 3 years<br><small>${res.recordReasons.map(esc).join('<br>')}</small>` : 'Not required under Table 1 / 2 alone'],
+        ['5 mSv (0.5 rem) limit', `${fmt(res.maxQ5MCi, 3)} mCi (${fmt(res.maxQ5MCi * 0.037, 3)} GBq)${res.maxR5 ? ` · ${fmt(res.maxR5, 3)} mrem/h (${fmt(res.maxR5 / 100, 3)} mSv/h) at 1 m` : ''}`],
+        ['1 mSv (0.1 rem) instructions', `${fmt(res.maxQ1MCi, 3)} mCi (${fmt(res.maxQ1MCi * 0.037, 3)} GBq)${res.maxR1 ? ` · ${fmt(res.maxR1, 3)} mrem/h (${fmt(res.maxR1 / 100, 3)} mSv/h) at 1 m` : ''}`],
+      ];
+      if (res.internalDose) {
+        const pct = res.doseMSv > 0 ? res.internalDose.mSv / res.doseMSv * 100 : 0;
+        rows.push(['I-131 internal dose (Eq. B-6)', `${fmt(res.internalDose.mSv, 3)} mSv (${fmt(res.internalDose.rem, 3)} rem)<small>${pct > 10 ? 'Over 10% of total dose — consider including internal dose in the calculation.' : '≤ 10% of total dose (may typically be neglected under Appendix B).'}</small>`]);
+      }
+      h += `<table class="kv">${rows.map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</table>`;
+    }
+    if (res.breastfeeding) {
+      const bf = res.breastfeeding;
+      if (bf.noThresh) h += `<div class="result warn"><strong>Breastfeeding — ${esc(bf.agent.name)}</strong><br>RG 8.39 Table 3 lists no activity threshold (see Stabin 1995 / ACMUI recommendations). Recommended interruption: <strong>${esc(bf.dur)}</strong>.</div>`;
+      else if (actV === null) h += `<div class="result warn"><strong>Breastfeeding — ${esc(bf.agent.name)}</strong><br>Enter administered activity above to compare against RG 8.39 Table 3 thresholds.${bf.dur ? `<br>Typical interruption: <strong>${esc(bf.dur)}</strong>.` : ''}<br><small>Inst. &gt; ${bf.agent.inst[0]} MBq (${bf.agent.inst[1]} mCi) · Record &gt; ${bf.agent.rec[0]} MBq (${bf.agent.rec[1]} mCi)</small></div>`;
+      else h += `<div class="result${bf.record ? ' err' : bf.instructions ? ' warn' : ''}"><strong>Breastfeeding — ${esc(bf.agent.name)}</strong><br>${bf.record ? 'Interruption record required (§ 35.2075(b)) — continued breastfeeding could exceed 5 mSv.' : bf.instructions ? 'Written breastfeeding instructions required (§ 35.75(b)) — continued breastfeeding could exceed 1 mSv.' : 'Below RG 8.39 Table 3 instruction threshold.'}${bf.dur ? `<br>Typical interruption: <strong>${esc(bf.dur)}</strong>.` : ''}<br><small>Inst. &gt; ${bf.agent.inst[0]} MBq (${bf.agent.inst[1]} mCi) · Record &gt; ${bf.agent.rec[0]} MBq (${bf.agent.rec[1]} mCi)</small></div>`;
+    }
+    h += `<details><summary><strong>Sample instructions &amp; Section 3.1 record items</strong></summary><div class="pad"><h3>E = 0.25 instructions</h3><ul>${R.OCC_25.map(x => `<li>${esc(x)}</li>`).join('')}</ul><h3>E = 0.125 additional instructions</h3><ul>${R.OCC_125.map(x => `<li>${esc(x)}</li>`).join('')}</ul><h3>Record elements (keep 3 years)</h3><ul><li>Patient identifier, radionuclide, and administered/retained activity or dose rate</li><li>Date and time of administration and release (and calculation basis if Appendix B used)</li><li>Any occupancy factor &lt; 0.25, effective/biological half-life, or tissue shielding assumed</li><li>Copy of instructions provided, including breastfeeding guidance when § 35.2075(b) applies</li></ul></div></details>`;
+    out.innerHTML = h;
+  };
+  fIsoComplete($('#rcn'), N, n => {
+    s.customNuc = n.n;
+    $('#rctp').value = n.s > 0 ? Number((n.s / 86400).toPrecision(4)) : '';
+    const g = F.gammaConstant(N.map, E.n, n.n, { withEq: true, minKeV: 20 });
+    $('#rcg').value = g.gammaRcm2 > 0 ? Number(g.gammaRcm2.toPrecision(4)) : '';
+    calc();
+  });
+  for (const id of ['rn','rcn','rctp','rcg','rbasis','ract','rau','rrm','rret','rru','rel','reu','rrate','rrateu','rmod','rhlm','rtb','rte','rocc','rdist','rtf','rtexp','rf2','rt1','rt2','re1','re2','rbf','rbfa']) $('#' + id).addEventListener('input', calc);
+  calc();
+}
+
+/* Bookmarks and recents */
+function savedPage() {
+  title('Bookmarks & recents', 1);
+  const bms = saved.getBookmarks(), recs = saved.getRecents();
+  const bmHtml = bms.length
+    ? `<ul class="list">${bms.map((x, i) => `<li class="bm-row"><a href="${esc(x.u)}"><span><strong>${esc(x.t)}</strong>${x.s || x.k ? `<small>${esc(x.s || x.k)}</small>` : ''}</span></a><div class="bm-tools">${i > 0 ? `<button class="bm-act" data-mv="-1" data-u="${esc(x.u)}" aria-label="Move ${esc(x.t)} up">↑</button>` : ''}${i < bms.length - 1 ? `<button class="bm-act" data-mv="1" data-u="${esc(x.u)}" aria-label="Move ${esc(x.t)} down">↓</button>` : ''}<button class="bm-act" data-rm="${esc(x.u)}" aria-label="Remove bookmark ${esc(x.t)}">×</button></div></li>`).join('')}</ul>`
+    : `<p class="mute">No bookmarks yet. Tap the star icon in the top bar on any regulation, isotope, document, calculator, event, or transportation page to pin it here.</p>`;
+  const recHtml = recs.length
+    ? `<ul class="list">${recs.map(x => { const on = saved.isBookmarked(x.u); return `<li class="bm-row"><a href="${esc(x.u)}"><span><strong>${esc(x.t)}</strong>${x.s || x.k ? `<small>${esc(x.s || x.k)}</small>` : ''}</span></a><button class="bm-act" data-pin="${esc(x.u)}" aria-pressed="${on}" aria-label="${on ? 'Remove bookmark' : 'Bookmark'} ${esc(x.t)}">${STAR_SVG}</button></li>`; }).join('')}</ul>`
+    : `<p class="mute">Pages you open appear here automatically.</p>`;
+  main.innerHTML = `<div class="row-head"><h2>Bookmarks</h2></div>${bmHtml}<div class="row-head"><h2>Recent</h2>${recs.length ? '<button class="b" id="clr-rec">Clear recents</button>' : ''}</div>${recHtml}`;
+  main.onclick = e => {
+    const rm = e.target.closest('[data-rm]'); if (rm) { saved.removeBookmark(rm.dataset.rm); return savedPage(); }
+    const mv = e.target.closest('[data-mv]'); if (mv) { saved.moveBookmark(mv.dataset.u, +mv.dataset.mv); return savedPage(); }
+    const pin = e.target.closest('[data-pin]'); if (pin) { const item = recs.find(x => x.u === pin.dataset.pin); if (item) saved.toggleBookmark(item); return savedPage(); }
+    if (e.target.closest('#clr-rec')) { saved.clearRecents(); return savedPage(); }
+  };
+  cleanup = () => { main.onclick = null; };
+}
+
 /* Menu */
 const menu = $('#menu'), mbtn = $('#more');
 const closeMenu = window.closeMenu = () => { if (menu.hidden) return false; menu.hidden = true; mbtn.setAttribute('aria-expanded', 'false'); return true; };   // MainActivity also calls this for the phone's Back button
-menu.innerHTML = `${call(HOC.tel, 'NRC Operations Center<br>')}<ul>${[['#/transport','Transportation'],['#/ship','Shipment check'],['#/dose','Nuclear medicine dose'],['#/events','Event reporting'],['#/event/medical','Medical event criteria'],['#/contacts','NRC phone numbers'],['#/toolbox/ENF','Enforcement Toolbox'],['#/toolbox/ALG','Allegation Toolbox'],['#/updates','Check for updates'],['#/about','Sources']].map(([u, t]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul>`;
+menu.innerHTML = `${call(HOC.tel, 'NRC Operations Center<br>')}<ul>${[['#/saved','Bookmarks & recents'],['#/field','Field calculators'],['#/release','Patient release (35.75)'],['#/transport','Transportation'],['#/ship','Shipment check'],['#/dose','Nuclear medicine dose'],['#/events','Event reporting'],['#/event/medical','Medical event criteria'],['#/contacts','NRC phone numbers'],['#/toolbox/ENF','Enforcement Toolbox'],['#/toolbox/ALG','Allegation Toolbox'],['#/updates','Check for updates'],['#/about','Sources']].map(([u, t]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul>`;
 mbtn.onclick = () => { if (closeMenu()) return; menu.hidden = false; mbtn.setAttribute('aria-expanded', 'true'); };
 menu.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
 document.addEventListener('pointerdown', e => { if (!menu.hidden && !menu.contains(e.target) && !mbtn.contains(e.target)) closeMenu(); });
@@ -481,18 +900,20 @@ const HINT = { all:'Finds every word, in any order. "Add" also finds "adds" and 
 async function* ahead(L, path) { for (let i = 0; i < L.length; i++) { for (const x of L.slice(i, i + 6)) json(path(x)).catch(() => {}); yield [L[i], await json(path(L[i]))]; } }
 // The words of a 10 CFR section. Much quicker than parsing it as a page; tools/test_plain.mjs checks that the result is the same.
 const plain = s => (s.head + ' ' + sectionText(s.html)).replace(/\s+/g, ' ');
+const SEARCH_TOOLS = [...F.FIELD_TOOLS.map(x => ({ t: x.t, w: x.w, u: '#/field/' + x.id })), { t: 'Field calculators', w: 'Exposure rate, shielding, wipe test and MDA', u: '#/field' }, { t: 'Patient release (10 CFR 35.75)', w: 'RG 8.39 release limits, instructions, breastfeeding and records', u: '#/release' }];
 async function search(q0 = '') {
   const mode = MATCH[store.get('match', 'all')] ? store.get('match', 'all') : 'all'; title('Search'); main.innerHTML = `<form id="f" class="row"><input id="q" type="search" placeholder="Leak test, 20.1301, survey meter" aria-label="Search regulations and guidance" value="${esc(q0)}"><button class="b u">Search</button></form>
   <label for="in">Search in</label><select id="in">${opts([['all','Everything'],['cfr','10 CFR'],['dot','49 CFR'],...Object.entries(TYPES),...BOXES.map(b => [b.id, b.name])], store.get('in', 'all'))}</select>
-  <div class="seg" id="how" role="group" aria-label="Match">${Object.entries(MATCH).map(([k, v]) => `<button type="button" class="b${k === mode ? ' on' : ''}" aria-pressed="${k === mode}" data-k="${k}">${v}</button>`).join('')}</div><p class="mute" id="hint">${HINT[mode]}</p><div id="r"></div>`;
+  <div class="seg" id="how" role="group" aria-label="Match">${Object.entries(MATCH).map(([k, v]) => `<button type="button" class="b${k === mode ? ' on' : ''}" aria-pressed="${k === mode}" data-k="${k}">${v}</button>`).join('')}</div><p class="mute" id="hint">${HINT[mode]}</p><div id="saved"></div><div id="r"></div>`;
   const setMode = k => { store.set('match', k); const t = $('#q').value; if (q0) return t.trim() ? run(t) : route(); search().then(() => $('#q').value = t); };
   $('#how').onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.k !== mode) setMode(b.dataset.k); };
   const run = t => { store.set('in', $('#in').value); const h = '#/search/' + encodeURIComponent(t.trim()); if (location.hash === h) route(); else location.hash = h; };
   const hide = complete($('#q'), async t => { const [S, N, C, C49, I] = await Promise.all([json('data/suggest.json'), nuc(), json('data/cfr/index.json'), json('data/cfr49/index.json'), json('data/docs/index.json')]);
-    return searchFor({ S, N: N.nuclides, C, C49, I, E: EVENTS, P: PAGES }, t, $('#in').value, cased).map(x => ({ ...x, h: esc(x.t) })); }, x => { if (x.u) location.hash = x.u; else { $('#q').value = x.t; run(x.t); } });
+    return searchFor({ S, N: N.nuclides, C, C49, I, E: EVENTS, P: PAGES, F: SEARCH_TOOLS }, t, $('#in').value, cased).map(x => ({ ...x, h: esc(x.t) })); }, x => { if (x.u) location.hash = x.u; else { $('#q').value = x.t; run(x.t); } });
   $('#f').onsubmit = e => { e.preventDefault(); hide(); $('#q').blur(); run($('#q').value); };
   $('#in').onchange = () => { store.set('in', $('#in').value); if (q0) route(); };
-  if (!q0) return; const tok = route.tok, r = $('#r'), where = $('#in').value, box = boxDocs(where), q = q0.toLowerCase().replace(/^§\s*/, ''); r.innerHTML = '<p class="mute">Searching…</p>';
+  if (!q0) { $('#saved').innerHTML = pinnedStrip(['10 CFR','49 CFR','Document','Toolbox','Isotope','Event','Transportation','Calculator']); return; }
+  const tok = route.tok, r = $('#r'), where = $('#in').value, box = boxDocs(where), q = q0.toLowerCase().replace(/^§\s*/, ''); r.innerHTML = '<p class="mute">Searching…</p>';
   const N = await nuc(), hit = D.findNuclides(N.nuclides, q)[0], id = hit && hit.n.toLowerCase(), full = hit && hit.e.toLowerCase() + id.replace(/^[a-z]+/, ''), sq = q.replace(/[\s-]/g, '');
   const same = !!hit && [id, full, id.replace(/^([a-z]+)-(.+)$/, '$2$1')].some(x => x.replace(/-/g, '') === sq), alts = same && mode !== 'exact' && [full, id];   // Ir-192 also finds Iridium-192
   const rank = matcher(q, mode, alts);
@@ -502,6 +923,7 @@ async function search(q0 = '') {
   const block = (h, hits) => { if (!hits.length) return; if (!total) r.textContent = ''; const open = total < 40, d = document.createElement('details'); total += hits.length; hits.sort((a, b) => b.s - a.s);
     const fill = () => { d.ontoggle = null; d.insertAdjacentHTML('beforeend', `<ul class="list">${hits.slice(0, 50).map(x => `<li><a class="hit" href="${x.u}"><strong>${esc(x.h)}</strong><small>${x.t}</small></a></li>`).join('')}</ul>${hits.length > 50 ? `<p class="mute">Showing the best 50 of ${hits.length}. Add a word to narrow it.</p>` : ''}`); };
     d.innerHTML = `<summary><strong>${h}</strong><span>${hits.length}</span></summary>`; if (open) { d.open = true; fill(); } else d.ontoggle = fill; r.append(d); };
+  if (where === 'all') { const hits = []; for (const x of SEARCH_TOOLS) { const t = `${x.t} ${x.w}`, m = rank(t.toLowerCase()); if (m) hits.push({ s: m[1] + (m[0] < x.t.length ? 3 : 0), h: x.t, u: x.u, t: esc(x.w) }); } block('Calculators', hits); }
   if (where === 'all') block('Nuclear medicine dose', doseSearch(await json('data/dose.json'), q0).slice(0, 50).map((g, i) => ({ s: -i, h: `${g.n} ${g.a}`, u: '#/dose/' + encodeURIComponent(`${g.n} ${g.a}`), t: !g.c.length ? 'Link to the FDA label' : g.t || g.c.some(c => c.k) ? 'Effective dose and organ doses' : 'Effective dose' })));
   if (tok !== route.tok) return;
   if (where === 'all') { const hits = []; for (const e of EVENTS) { const t = eventText(e), m = rank(t.toLowerCase()); if (m) hits.push({ s: m[1] + (m[0] < e.t.length ? 3 : 0), h: e.t, u: '#/event/' + e.id, t: `${esc(e.w)}. ${snip(t, m[0])}` }); } block('Event reporting', hits); }
@@ -519,6 +941,8 @@ async function about() {
   const tk = route.tok; title('Sources', 1); const N = await nuc(), [credits, dcred] = await Promise.all(['DECAY', 'DOSE'].map(async k => (await fetch(`data/${k}-DATA-CREDITS.txt`)).text())); const S = await json('data/transport.json'); let c = {}, n = {}, d = {}; try { d = await json('data/cfr49/index.json'); c = await json('data/cfr/index.json'); n = await json('data/docs/index.json'); } catch {}
   if (tk !== route.tok) return; main.innerHTML = `<h2>Decay data</h2><div class="card text"><p>${esc(N.source)}. Calculations use these values. Versions 1.0 and 1.1 used ICRP Publication 107, so some half-lives and decay fractions differ. Check which half-life your procedures or source certificate use.</p>
   <p>This app is not affiliated with or endorsed by Brookhaven National Laboratory or the U.S. Department of Energy. Verify critical values against the primary sources.</p></div>
+  <h2>Field calculators</h2><div class="card text"><p>Gamma exposure constants (Γ₂₀) and narrow-beam shielding estimates use ENDF/B-VIII.1 photon lines (≥ 20 keV) and NIST Standard Reference Database 126 X-ray mass attenuation and dry-air energy-absorption coefficients (Hubbell &amp; Seltzer). Wipe-test and MDA formulas follow NUREG-1556 Vol. 9 and Vol. 11 (Currie, C = 2.71) and NUREG-1757 Vol. 2 (MARSSIM, C = 3). Shielding estimates omit photon buildup; see NUREG-1556 Vol. 2 Table J-8 for published HVL examples.</p></div>
+  <h2>Patient release</h2><div class="card text"><p>Thresholds, two-component I-131 biokinetic defaults, sample instructions, breastfeeding guidance (Table 3), and record triggers follow 10 CFR 35.75, 10 CFR 35.2075, and NRC Regulatory Guide 8.39, Rev. 1 (April 2020), using the guide's constants (34.6 and 0.693).</p></div>
   <h2>Nuclear medicine dose</h2><div class="card text"><p>Effective doses: Andersson and others, EJNMMI Physics 2014, corrected 2015. They use adult male and female computer phantoms and ICRP Publication 103 weighting factors.</p><p>Organ doses: NUREG/CR-6345, 1996. They use an older adult male phantom, so the two sets do not match exactly. Many tables assume the bladder is emptied every 4.8 hours.</p>
   <p>Doses by age for F-18 FDG, oral Tc-99m pertechnetate and oral I-131 iodide: Andersson and others, EJNMMI Physics 2025, calculated with IDAC-Dose 2.2 and ICRP reference models from newborn to adult. Its values for a 100-day-old infant are left out because they are identical to the newborn values.</p>
   <p>All other values are for a reference adult. Effective dose is for comparing procedures and for radiation protection, not for one person's risk, and it does not apply to treatment doses. Newer agents such as Lu-177 and Ga-68 DOTATATE or PSMA are not in these sources, so the app links to their FDA labels instead.</p><p>Published values that failed a check are left out, for example where they differ from the earlier published value by more than a factor of 2.</p></div>
@@ -533,12 +957,14 @@ const shade = () => document.body.classList.toggle('under', main.scrollTop > 4);
 // Hide the tab bar while the on-screen keyboard is open, so it does not cover the field being typed in.
 const tall = {}; const fit = () => { const w = innerWidth; tall[w] = Math.max(tall[w] || 0, innerHeight); document.body.classList.toggle('kb', innerHeight < tall[w] - 150); };
 fit(); addEventListener('resize', fit);
+const TOP_TABS = new Set(['decay','isotopes','cfr','dot','docs','events','search']);
 async function route() {
   route.tok = Symbol(); const tok = route.tok; closeMenu(); cleanup?.(); cleanup = null; main.onscroll = shade; main.scrollTop = 0; shade();
   const dec = x => { try { return decodeURIComponent(x); } catch { return x; } };
   const [, a = 'decay', b, c, d, e] = location.hash.split('/').map(dec);
-  const tab = { isotope:'isotopes', about:'docs', updates:'docs', doc:'docs', toolbox:'docs', event:'events', dose:'decay', dot:'cfr' }[a] || a; main.className = a === 'doc' ? 'doc' : ''; document.querySelectorAll('nav a').forEach(x => { const on = x.hash === '#/' + tab; x.classList.toggle('on', on); if (on) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
-  try { await ({ decay: () => decay(b), dose: () => dose(b), isotopes, isotope: () => isotope(b), cfr: () => c ? cfrSec(b, c, d, e) : b ? cfrPart(b) : cfr(), dot: () => c ? cfrSec(b, c, d, e, 49) : b ? cfrPart(b, 49) : cfr(49), transport: () => transport(b), ship: () => ship(b), docs, doc: () => docPage(b, +c), toolbox: () => toolbox(b), search: () => search(b), events, event: () => eventPage(b), contacts, updates: () => updatesPage(), about }[a] || (() => decay()))(); }
+  setPage(null, TOP_TABS.has(a));
+  const tab = { isotope:'isotopes', about:'docs', updates:'docs', doc:'docs', toolbox:'docs', event:'events', dose:'decay', field:'decay', release:'decay', dot:'cfr' }[a] || a; main.className = a === 'doc' ? 'doc' : ''; document.querySelectorAll('nav a').forEach(x => { const on = x.hash === '#/' + tab; x.classList.toggle('on', on); if (on) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
+  try { await ({ decay: () => decay(b), field: () => b ? fieldTool(b, c) : fieldHub(), release: () => releasePage(b), saved: () => savedPage(), dose: () => dose(b), isotopes, isotope: () => isotope(b), cfr: () => c ? cfrSec(b, c, d, e) : b ? cfrPart(b) : cfr(), dot: () => c ? cfrSec(b, c, d, e, 49) : b ? cfrPart(b, 49) : cfr(49), transport: () => transport(b), ship: () => ship(b), docs, doc: () => docPage(b, +c), toolbox: () => toolbox(b), search: () => search(b), events, event: () => eventPage(b), contacts, updates: () => updatesPage(), about }[a] || (() => decay()))(); }
   catch (e) { if (tok === route.tok) main.innerHTML = `<div class="result err">This could not be opened: ${esc(e.message)}</div>`; console.error(e); }
 }
 $('#back').onclick = () => history.back(); addEventListener('hashchange', route); route();

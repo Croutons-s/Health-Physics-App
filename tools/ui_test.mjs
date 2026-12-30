@@ -1,4 +1,4 @@
-// usage: node ui_test.mjs WWW_DIR OUT_DIR [browse|search|events|dose|transport]   The parts are independent and can run at the same time.
+// usage: node ui_test.mjs WWW_DIR OUT_DIR [browse|search|events|dose|transport|extra]   The parts are independent and can run at the same time.
 import {createRequire} from 'module';const {chromium}=createRequire('/opt/node-tools/')('playwright');import http from 'http';import fs from 'fs';
 const [,,W,O,ONLY]=process.argv;fs.mkdirSync(O,{recursive:true});const T={js:'text/javascript',mjs:'text/javascript',html:'text/html',css:'text/css',json:'application/json'};
 const srv=http.createServer((q,r)=>{const f=W+decodeURIComponent(q.url.split('?')[0]).replace(/^\/$/,'/index.html');if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':T[f.split('.').pop()]||'application/octet-stream'});fs.createReadStream(f).pipe(r)}).listen(0);const U='http://localhost:'+srv.address().port+'/';
@@ -91,5 +91,22 @@ await p.evaluate(async()=>{const S=await Promise.all(['docs','cfr','cfr49'].map(
 await go('#/transport/papers');ok('warns when 49 CFR changed',/changed in the eCFR/.test(await p.textContent('main')));await go('#/event/transport');ok('event warns',/changed in the eCFR/.test(await p.textContent('main')));await go('#/cfr');ok('10 CFR 171 not flagged',!await p.locator('a[href="#/cfr/171"] .u').count());await go('#/dot/172/172.203');await shot('upd-sec');await go('#/updates');t=await p.textContent('main');ok('updates page',/49 CFR Part 172/.test(t)&&/title-49\/section-172\.203/.test(await p.innerHTML('main')),t.slice(0,400));await shot('upd');await p.evaluate(()=>localStorage.removeItem('upd'));
 await go('#/about');ok('sources',/49 CFR text from the Electronic Code/.test(await p.textContent('main'))&&!/undefined/.test(await p.textContent('main')));
 await p.setViewportSize({width:360,height:640});await p.emulateMedia({colorScheme:'dark'});await go('#/ship');await p.fill('#sa0','3');await p.fill('#surf','60');await p.fill('#m1','2');await p.evaluate(()=>document.querySelector('#out').scrollIntoView());await shot('ship-dark');await go('#/transport/labels');await shot('labels-dark');
+}
+if(!ONLY||ONLY==='extra'){
+await go('#/field');ok('field hub',await p.locator('.ev a').count()>=4);await shot('field-hub');
+await go('#/field/exposure');await p.selectOption('#emode','invsq');await p.fill('#er1','100');await p.fill('#ed1','1');await p.selectOption('#ed1u','m');await p.fill('#ed2','2');await p.selectOption('#ed2u','m');t=await p.textContent('#out');ok('inverse square 100->25',/25 mrem\/h/.test(t)&&/§ 20\.1301/.test(t),t);await shot('field-exposure');
+await p.selectOption('#emode','point');await p.fill('#en','Cs-137');await p.keyboard.press('Escape');await p.fill('#ea','10');await p.selectOption('#eau','mCi');await p.fill('#ed2','10');await p.selectOption('#ed2u','cm');t=await p.textContent('#out');ok('point source close warning',/Point-source approximation/.test(t)&&/Γ₂₀/.test(t),t);
+await go('#/field/shielding');await p.selectOption('#ssrc','nuc');await p.fill('#sn','Cs-137');await p.keyboard.press('Escape');await p.selectOption('#smat','lead');await p.fill('#sr0','100');await p.fill('#sth','0.54');await p.selectOption('#stu','cm');t=await p.textContent('#out');ok('shielding Cs-137 lead',/1st HVL/.test(t)&&/Narrow-beam/.test(await p.textContent('main')),t);await shot('field-shielding');
+await go('#/field/wipe');await p.selectOption('#wmode','dot');await p.fill('#wg','720');await p.fill('#wb','0');await p.fill('#wef','10');t=await p.textContent('#out');ok('wipe DOT 720 cpm -> 240 dpm/cm²',/7,200 dpm/.test(t)&&/240 dpm\/cm²/.test(t),t);await p.selectOption('#wmode','leak');t=await p.textContent('#out');ok('wipe switches to leak recalc',/Below 0\.005 µCi/.test(t),t);await shot('field-wipe');
+await go('#/field/mda');await p.fill('#mb','200');await p.fill('#mts','2');await p.fill('#mtb','2');await p.fill('#mef','10');t=await p.textContent('#out');ok('MDA Vol. 9 example',/478\.55 dpm|478\.6 dpm/.test(t),t);await shot('field-mda');
+await go('#/release');await p.selectOption('#rn','I-131');await p.selectOption('#rbasis','admin');await p.fill('#ract','33');t=await p.textContent('#out');ok('I-131 33 mCi release',/May release/.test(t)&&/Required/.test(t),t);
+await p.fill('#ract','50');t=await p.textContent('#out');ok('I-131 50 mCi hold',/Do not release yet/.test(t)&&/hold time/.test(t),t);
+await p.selectOption('#rbasis','specific');await p.selectOption('#rmod','cancer');await p.fill('#ract','200');t=await p.textContent('#out');ok('I-131 cancer 200 mCi ~4.53 mSv',/4\.53 mSv/.test(t),t);
+await p.selectOption('#rmod','hyper');await p.fill('#ract','55');t=await p.textContent('#out');ok('I-131 hyper 55 mCi ~4.86 mSv',/4\.86 mSv/.test(t),t);
+await p.check('#rbf');t=await p.textContent('#out');ok('breastfeeding card & § 35.2075(b)',/35\.2075\(b\)/.test(t)&&/I-131 NaI/.test(t),t);await shot('release');
+await p.evaluate(()=>localStorage.removeItem('bookmarks'));await p.evaluate(()=>localStorage.removeItem('recents'));
+await go('#/cfr/20/20.1301');await p.waitForSelector('.cfr');await p.tap('#star');ok('stars § 20.1301',await p.getAttribute('#star','aria-pressed')==='true');
+await go('#/cfr');t=await p.textContent('.saved-strip');ok('cfr shows pinned strip',/20\.1301/.test(t),t);
+await go('#/saved');t=await p.textContent('main');ok('saved page shows bookmark & recents',/20\.1301/.test(t)&&/Recent/.test(t),t);await shot('saved');
 }
 await b.close();srv.close();console.log(fail?'FAILURES '+fail:'ALL PASS');process.exit(fail?1:0);
