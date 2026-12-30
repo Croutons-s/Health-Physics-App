@@ -1,0 +1,178 @@
+name: Build & Release APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v1.4; defaults to v<versionName> from AndroidManifest.xml)'
+        required: false
+        type: string
+        default: ''
+      draft:
+        description: 'Create as draft release (recommended so you can review notes before publishing)'
+        required: false
+        type: boolean
+        default: true
+      notes:
+        description: 'Optional release notes (leave blank to auto-generate notes, then edit the draft)'
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Check version and secrets
+        id: meta
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          KS_B64: ${{ secrets.HPFIELD_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.HPFIELD_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          VER="$(sed -n 's/.*android:versionName="\([^"]*\)".*/\1/p' android/AndroidManifest.xml)"
+          VCODE="$(sed -n 's/.*android:versionCode="\([^"]*\)".*/\1/p' android/AndroidManifest.xml)"
+          if [ -z "$VER" ] || [ -z "$VCODE" ]; then
+            echo "::error::Could not read versionName/versionCode from android/AndroidManifest.xml"
+            exit 1
+          fi
+          TAG="${INPUT_TAG:-v${VER}}"
+          if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]; then
+            echo "::error::Invalid tag '$TAG'. Expected format v<major>.<minor> or v<major>.<minor>.<patch>."
+            exit 1
+          fi
+          if [ "$TAG" != "v${VER}" ]; then
+            echo "::error::Tag '$TAG' does not match android:versionName '${VER}' (expected 'v${VER}')."
+            exit 1
+          fi
+          if [ -z "$KS_B64" ] || [ -z "$KS_PASS" ]; then
+            echo "::error::Missing repository secrets. Add HPFIELD_KEYSTORE_B64 and HPFIELD_KEY_PASSWORD in Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+          echo "ver=${VER}" >> "$GITHUB_OUTPUT"
+          echo "vcode=${VCODE}" >> "$GITHUB_OUTPUT"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "Preparing release ${TAG} (versionCode ${VCODE})"
+
+      - name: Run syntax checks and offline tests
+        run: |
+          set -euo pipefail
+          for f in www/*.js; do node --check "$f"; done
+          bash -n tools/build.sh
+          for f in \
+            tools/test_decay.mjs \
+            tools/test_dose.mjs \
+            tools/test_events.mjs \
+            tools/test_limits.mjs \
+            tools/test_match.mjs \
+            tools/test_ship.mjs \
+            tools/test_toolbox.mjs \
+            tools/test_transport.mjs \
+            tools/test_field.mjs \
+            tools/test_release.mjs \
+            tools/test_saved.mjs; do
+            echo "=== $f ==="
+            node "$f" www/data
+          done
+          python3 tools/shrink.py --check www/data/docs
+
+      - name: Prepare Android SDK 35 and esbuild
+        id: tools
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          if [ -z "$SDK" ] || [ ! -d "$SDK" ]; then
+            echo "::error::Android SDK directory not found on runner."
+            exit 1
+          fi
+          SDKMGR="$(command -v sdkmanager || echo "$SDK/cmdline-tools/latest/bin/sdkmanager")"
+          if [ ! -d "$SDK/build-tools/35.0.0" ] || [ ! -f "$SDK/platforms/android-35/android.jar" ]; then
+            yes | "$SDKMGR" --sdk_root="$SDK" --licenses > /dev/null || true
+            "$SDKMGR" --sdk_root="$SDK" "build-tools;35.0.0" "platforms;android-35"
+          fi
+          mkdir -p "$RUNNER_TEMP/esb"
+          npm --prefix "$RUNNER_TEMP/esb" install --no-save esbuild
+          echo "sdk=${SDK}" >> "$GITHUB_OUTPUT"
+
+      - name: Build, sign, and verify APK
+        id: build
+        env:
+          HPFIELD_KEYSTORE_B64: ${{ secrets.HPFIELD_KEYSTORE_B64 }}
+          HPFIELD_KEY_PASSWORD: ${{ secrets.HPFIELD_KEY_PASSWORD }}
+          SDK: ${{ steps.tools.outputs.sdk }}
+          VER: ${{ steps.meta.outputs.ver }}
+        run: |
+          set -euo pipefail
+          KS="$RUNNER_TEMP/hpfield.jks"
+          APK="$RUNNER_TEMP/hp-field-reference-${VER}.apk"
+          printf '%s' "$HPFIELD_KEYSTORE_B64" | tr -d ' \n\r' | base64 -d > "$KS"
+          chmod 600 "$KS"
+          ANDROID_SDK_ROOT="$SDK" ESBUILD="$RUNNER_TEMP/esb/node_modules/.bin/esbuild" tools/build.sh "$KS" "$APK"
+          EXPECTED="32e19a589fb506c008cce904b87e6605883625099919517fd39861fd87c03924"
+          CERT_OUT="$("$SDK/build-tools/35.0.0/apksigner" verify --print-certs "$APK")"
+          echo "$CERT_OUT"
+          NORM="$(printf '%s' "$CERT_OUT" | tr -d ':' | tr '[:upper:]' '[:lower:]')"
+          if ! printf '%s' "$NORM" | grep -q "$EXPECTED"; then
+            echo "::error::APK signing certificate SHA-256 does not match the fingerprint documented in README.md."
+            exit 1
+          fi
+          echo "apk=${APK}" >> "$GITHUB_OUTPUT"
+          echo "size=$(ls -lh "$APK" | awk '{print $5}')" >> "$GITHUB_OUTPUT"
+
+      - name: Clean up temporary keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/hpfield.jks"
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          VER: ${{ steps.meta.outputs.ver }}
+          APK: ${{ steps.build.outputs.apk }}
+          SIZE: ${{ steps.build.outputs.size }}
+          DRAFT: ${{ inputs.draft }}
+          NOTES: ${{ inputs.notes }}
+        run: |
+          set -euo pipefail
+          ARGS=(
+            "$TAG" "$APK"
+            --target "$GITHUB_SHA"
+            --title "HP Field Reference ${VER}"
+          )
+          if [ "$DRAFT" = "true" ]; then
+            ARGS+=(--draft)
+          fi
+          if [ -n "$NOTES" ]; then
+            NOTES_FILE="$RUNNER_TEMP/release-notes.md"
+            printf '%s\n' "$NOTES" > "$NOTES_FILE"
+            ARGS+=(--notes-file "$NOTES_FILE")
+          else
+            ARGS+=(--generate-notes)
+          fi
+          URL="$(gh release create "${ARGS[@]}")"
+          {
+            echo "### Release created: ${TAG}"
+            echo ""
+            echo "- **URL:** ${URL}"
+            echo "- **APK:** \`$(basename "$APK")\` (${SIZE})"
+            echo "- **Draft:** ${DRAFT}"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "Created release: ${URL}"

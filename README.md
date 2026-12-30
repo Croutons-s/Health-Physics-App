@@ -80,7 +80,7 @@ HP Field Reference puts the regulations, licensing guidance and decay data used 
 
 ## Install
 
-You need a phone or tablet with Android 8.0 or newer. The download is about 120 MB, so use Wi-Fi if you can. There is no iPhone version.
+You need a phone or tablet with Android 8.0 or newer. The download is about 128 MB, so use Wi-Fi if you can. There is no iPhone version.
 
 ### With Obtainium (recommended)
 
@@ -187,7 +187,7 @@ The **Enforcement Toolbox** and **Allegation Toolbox** at the top gather the doc
 
 ### Menu and event reporting
 
-The menu button at the top right has the NRC Operations Center number, nuclear medicine dose, event reporting, medical event criteria, NRC phone numbers and the two toolboxes. Tapping a number opens your phone's dialer with it filled in.
+The menu button at the top right has the NRC Operations Center number, bookmarks and recents, field calculators, patient release (35.75), transportation, the shipment check, nuclear medicine dose, event reporting, medical event criteria, NRC phone numbers and the two toolboxes. Tapping a number opens your phone's dialer with it filled in.
 
 Events are listed by type or by deadline. Each page gives the criteria, who to notify and by when, and links to the 10 CFR sections it is condensed from. These are NRC rules: Agreement State licensees report to their State program.
 
