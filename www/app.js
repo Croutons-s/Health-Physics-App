@@ -878,6 +878,8 @@ const watchInstalling = worker => {
     if (worker.state === 'installed' && navigator.serviceWorker.controller) {
       swWaiting = worker;
       if (!dlJob) refreshSwView();
+    } else if (worker.state === 'activated' && !dlJob && location.hash === '#/offline') {
+      offlinePage();
     }
   });
 };
@@ -950,7 +952,7 @@ async function startDownload(packId, manifest) {
     manifest,
     packId,
     baseUrl: BASE_URL,
-    fetchFn: fetch,
+    fetchFn: (u, o) => fetch(u, o),
     cache: dataCache,
     hashes: store.get(HASH_KEY, {}),
     saveHashes: h => store.set(HASH_KEY, h),
@@ -1145,7 +1147,7 @@ async function route() {
   try { await ({ decay: () => decay(b), field: () => b ? fieldTool(b, c) : fieldHub(), release: () => releasePage(b), saved: () => savedPage(), dose: () => dose(b), isotopes, isotope: () => isotope(b), cfr: () => c ? cfrSec(b, c, d, e) : b ? cfrPart(b) : cfr(), dot: () => c ? cfrSec(b, c, d, e, 49) : b ? cfrPart(b, 49) : cfr(49), transport: () => transport(b), ship: () => ship(b), docs, doc: () => docPage(b, +c), toolbox: () => toolbox(b), search: () => search(b), events, event: () => eventPage(b), contacts, offline: () => offlinePage(), updates: () => updatesPage(), about }[a] || (() => decay()))(); }
   catch (e) {
     if (tok === route.tok) {
-      if (ENV.isWeb && (!navigator.onLine || /failed to fetch|load failed|networkerror|missing file|could not load/i.test(e.message))) {
+      if (ENV.isWeb && (!navigator.onLine || /failed to fetch|load failed|networkerror|missing file|could not load|importing a module|dynamically imported/i.test(e.message))) {
         main.innerHTML = '<div class="result warn"><strong>Not saved for offline use</strong><br>This page is not saved for offline use yet. Connect to the internet to open it, or download everything ahead of time in Offline storage.<br><a class="b on" href="#/offline">Open Offline storage</a></div>';
       } else {
         main.innerHTML = `<div class="result err">This could not be opened: ${esc(e.message)}</div>`;
