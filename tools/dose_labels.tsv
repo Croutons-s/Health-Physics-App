@@ -1,0 +1,14 @@
+# FDA labels on DailyMed with a radiation dose table. Links only: manufacturers write the labels and some carry copyright notices, so no values are copied.
+# nuclide, agent, other names for search, setid, product, what the label has (checked December 29, 2026)
+F-18	FDG		08044d8f-036c-4809-997f-dd5180feebe6	Fludeoxyglucose F-18	organ doses from newborn to adult
+F-18	sodium fluoride		96e61ba1-30ca-4844-b503-056afd247e69	Sodium fluoride F-18	doses from 1 year to adult
+Tc-99m	MAG3		0ad62039-f848-4f3d-b489-2524e6b6b86e	Technetium Tc 99m mertiatide	organ doses from 8 days old to adult
+Tc-99m	DMSA		ddd90c4a-5792-49c9-837f-710d1a604742	Nephroscan	doses from 1 year to adult
+Tc-99m	pertechnetate		3ae14c6b-3daf-4dd1-bbdb-e990fe8100e4	Technelite	intravenous doses from 1 year to adult
+I-123	mIBG		c89d3ecc-4f4c-4566-8808-79152344194d	AdreView	doses from newborn to adult
+Cu-64	DOTATATE	detectnet	f898c8a7-beb7-4318-a8ea-6f058d69342b	Detectnet	adult doses
+F-18	flotufolastat (PSMA)	posluma	907ac4a4-a088-4826-ab50-cfc31985c9d4	Posluma	adult doses
+Ga-68	DOTATATE	netspot	b2b3be70-17d8-4093-896c-f1c54a2cf242	Netspot	adult organ doses, and effective dose from newborn to adult
+Ga-68	PSMA-11 (gozetotide)	illuccix	d4643b31-9b4f-673f-e053-2a95a90a559d	Illuccix	adult doses
+Lu-177	DOTATATE	lutathera oxodotreotide	72d1a024-00b7-418a-b36e-b2cb48f2ab55	Lutathera	organ doses for adults and for ages 12 and over
+Lu-177	PSMA-617 (vipivotide tetraxetan)	pluvicto	14908037-2892-4d98-a053-253ce35afb1a	Pluvicto	adult organ doses
