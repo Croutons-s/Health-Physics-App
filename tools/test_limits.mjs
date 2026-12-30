@@ -6,6 +6,8 @@ const v=(k,i=0)=>L.n[k].b[i].v.join(' ');
 // read from the 2026 CFR page images
 for(const [k,i,w] of [['Co-60',0,'5E+2 2E+2 7E-8 2E-10 3E-6 3E-5'],['Co-60',1,'2E+2 3E+1 1E-8 5E-11  '],['Cs-137',0,'1E+2 2E+2 6E-8 2E-10 1E-6 1E-5'],['I-131',0,'3E+1 5E+1 2E-8 2E-10 1E-6 1E-5'],['H-3',0,'8E+4 8E+4 2E-5 1E-7 1E-3 1E-2'],
  ['Am-241',0,'8E-1 6E-3 3E-12 2E-14 2E-8 2E-7'],['Kr-85',0,'  1E-4 7E-7  '],['F-18',0,'5E+4 7E+4 3E-5 1E-7 7E-4 7E-3'],['S-35',1,'1E+4 2E+4 7E-6 2E-8 1E-4 1E-3'],['Br-75',1,' 5E+4 2E-5 7E-8  '],['In-110m',0,'2E+4 4E+4 2E-5 6E-8 2E-4 2E-3'],['Re-182m',0,'7E+3 1E+4 5E-6 2E-8 9E-5 9E-4'],['Eu-150m',0,'3E+3 8E+3 4E-6 1E-8 4E-5 4E-4'],['Dy-155',0,'9E+3 3E+4 1E-5 4E-8 1E-4 1E-3']])ok(`${k} row ${i+1}`,v(k,i)===w,v(k,i));
+// the CFR's older isomer names: the long-lived state must carry the lower limits
+for(const [k,w,bn,c] of [['Rh-102m','6E+2 9E+1 4E-8 1E-10 8E-6 8E-5','Rhodium-102','10'],['Rh-102','1E+3 5E+2 2E-7 7E-10 2E-5 2E-4','Rhodium-102m','10'],['Ta-180m','1E+3 4E+2 2E-7 6E-10 2E-5 2E-4','Tantalum-180','100'],['Ta-180','2E+4 7E+4 3E-5 9E-8 3E-4 3E-3','Tantalum-180m','1,000']])ok('older name '+k,v(k)===w&&L.n[k].bn===bn&&L.n[k].c===c&&/older names/.test(L.n[k].n));
 ok('I-131 thyroid',JSON.stringify(L.n['I-131'].b[0].o)==='[["Thyroid","9E+1"],["Thyroid","2E+2"]]');
 ok('class text spelled out',L.n['Co-60'].b[1].c==='Y, oxides, hydroxides, halides, and nitrates',L.n['Co-60'].b[1].c);
 // Appendix C was derived from Appendix B: a tenth of the smallest ALI, to a factor of 10, kept within 0.001 to 1,000. Its footnote exempts very long-lived nuclides.

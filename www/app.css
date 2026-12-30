@@ -116,3 +116,9 @@ details>p,details>pre{margin:0;padding:0 16px 14px}pre{white-space:pre-wrap;over
 .lim{margin:0 0 14px;background:var(--panel);border:1px solid var(--edge);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}.lim>p{margin:0;padding:14px 16px 12px;border-bottom:1px solid var(--line);font-size:15px;color:var(--mute)}.lim>p strong{display:block;color:var(--ink);font-size:16px}
 .lim .kv{background:none;border:0;border-radius:0;box-shadow:none;margin:0}
 .kv.tight td,.kv.tight th{padding:7px 16px}
+
+/* Transportation */
+.row .u.wide{flex-basis:130px;width:130px}
+.card details.in{margin:12px 0 0;background:none;box-shadow:none;border-color:var(--rim);border-radius:14px}.pad{padding:0 14px 14px}.rm{margin:10px 0 6px;min-height:44px;font-size:15px}
+.lb{color:inherit}.lb::before{content:"";display:inline-block;width:20px;height:20px;margin-right:10px;border:2px solid #13201b;border-radius:4px;transform:rotate(45deg) scale(.8);vertical-align:-1px;background:linear-gradient(135deg,#ffd400 50%,#fff 50%)}.lb.l0::before{background:#fff}
+.crit .scroll{margin:6px -16px 0;padding:0}.crit .kv{background:none;border:0;border-radius:0;box-shadow:none;margin:0}.kv.wide td{padding:7px 9px;white-space:nowrap}.kv.wide .hd td{white-space:normal;min-width:62px}#paper{overflow-wrap:anywhere;user-select:text}
