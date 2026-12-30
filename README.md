@@ -4,9 +4,10 @@
 
 # HP Field Reference
 
-**An offline health physics reference and decay calculator for Android**
+**An offline health physics reference and decay calculator for Android, iPhone and iPad**
 
 ![Android 8.0 or newer](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
+![iPhone and iPad web app](https://img.shields.io/badge/iPhone%20%2F%20iPad-Web%20App-0b5d4b)
 ![Works offline](https://img.shields.io/badge/works-offline-1f6feb)
 
 [Install](#install) · [How to use it](#how-to-use-it) · [Data sources](#data-sources) · [Development](docs/DEVELOPMENT.md)
@@ -80,9 +81,22 @@ HP Field Reference puts the regulations, licensing guidance and decay data used 
 
 ## Install
 
-You need a phone or tablet with Android 8.0 or newer. The download is about 128 MB, so use Wi-Fi if you can. There is no iPhone version.
+### iPhone and iPad (Web App)
 
-### With Obtainium (recommended)
+Open **HP Field Reference** in Safari at `https://croutons-s.github.io/Health-Physics-App/` (no App Store account or Mac needed):
+
+1. Tap the **Share** button in Safari.
+2. Choose **Add to Home Screen**, then tap **Add**.
+3. Open **HP Field** from your Home Screen. (iOS keeps Safari and Home Screen storage separate, so install it before downloading documents.)
+4. Open the menu button at the top right, tap **Offline storage**, and tap **Download everything for offline** (~145 MB, best on Wi-Fi).
+
+On iPhone and iPad, iOS can reclaim web storage if the device runs very low on space—check **Offline storage** before heading to a site without service. The live `nrc.gov` / `ecfr.gov` update check is only available in the Android app, because browsers block direct cross-site requests to those servers.
+
+### Android
+
+You need a phone or tablet with Android 8.0 or newer. The download is about 128 MB, so use Wi-Fi if you can.
+
+#### With Obtainium (recommended)
 
 [Obtainium](https://github.com/ImranR98/Obtainium) is a free app that installs Android apps straight from their release pages and tells you when a new version is out.
 
@@ -96,7 +110,7 @@ You need a phone or tablet with Android 8.0 or newer. The download is about 128 
 
 4. Tap **Install**. If Android asks, allow Obtainium to install apps.
 
-### By hand
+#### By hand
 
 1. On your phone, open the [latest release](https://github.com/Croutons-s/Health-Physics-App/releases/latest).
 2. Under **Assets**, download the file ending in `.apk`.
@@ -207,12 +221,12 @@ Choose how to match:
 
 There are two kinds of update:
 
-- **New versions of the app** come from this page, through Obtainium or by hand. They carry the updated regulations and documents.
-- **New versions of the source documents** are flagged inside the app. When you open it with service, it checks nrc.gov and ecfr.gov about once a week and marks anything that has changed. It links to the new version but doesn't replace the copy on your phone.
+- **New versions of the app** come from this page (on Android, through Obtainium or by hand). On iPhone and iPad, the web app checks for new versions in the background when opened with service and offers a reload banner when ready; open **Offline storage** afterward to download any changed regulations or PDFs.
+- **New versions of the source documents** are flagged inside the Android app. When you open it with service, it checks nrc.gov and ecfr.gov about once a week and marks anything that has changed. It links to the new version but doesn't replace the copy on your phone.
 
-To check right away or turn off the weekly check, open **10 CFR** or **Documents** and tap the update line near the top.
+To check right away or turn off the weekly check on Android, open **10 CFR** or **Documents** and tap the update line near the top.
 
-This check is the only time the app uses the network. It has no accounts, ads or tracking.
+These checks are the only time the app uses the network (along with downloading offline packs in the web app). It has no accounts, ads or tracking.
 
 ## Data sources
 

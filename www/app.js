@@ -10,6 +10,9 @@ import { HOC, NRESP, REGIONS, GROUPS, TIERS, HAVE, EVENTS, eventText } from './e
 import * as F from './field.js';
 import * as R from './release.js';
 import { createSavedStore, canonicalUrl } from './saved.js';
+import { DATA_CACHE, HASH_KEY, PACKS, formatBytes, inspectOffline, downloadPack, clearOfflineData, envInfo } from './offline.js';
+const ENV = envInfo(location, navigator, window);
+const BASE_URL = new URL('./', location.href).href;
 const $ = (s, r = document) => r.querySelector(s), main = $('#main');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
 const cache = new Map();
@@ -286,7 +289,7 @@ async function docPage(id, page) {
   const startPg = Math.min(Math.max(1, page || store.get('pg-' + id, 1)), v.sizes.length);
   const docMeta = p => ({ u: `#/doc/${id}/${p}`, t: v.label, k: 'Document', s: `${v.title} · p. ${p}` });
   if (tk !== route.tok) return; setPage(docMeta(startPg)); main.innerHTML = `<div class="pdfbar"><input id="pg" inputmode="numeric" aria-label="Page"><span class="mute">of ${v.sizes.length}</span><button class="b" id="toc">Contents</button><button class="b" id="zo" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><button class="b" id="zi" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button>${nv ? '<a class="old" href="#/updates">The NRC lists a newer PDF for this document</a>' : ''}${v.st ? `<p class="old st">${esc(v.st)}</p>` : ''}</div><div id="tocl" hidden></div><div id="pages"></div>`;
-  const box = $('#pages'), css = getComputedStyle(main), padTop = parseFloat(css.paddingTop), base = main.clientWidth - 2 * parseFloat(css.paddingLeft), under = () => padTop + $('.pdfbar').offsetHeight + 8; let z = store.get('zoom', 1), cur = startPg;
+  const box = $('#pages'), css = getComputedStyle(main), padTop = parseFloat(css.paddingTop), base = main.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight), under = () => padTop + $('.pdfbar').offsetHeight + 8; let z = store.get('zoom', 1), cur = startPg;
   const syncDocPage = p => { if (tok === route.tok) { currentPage = docMeta(p); syncStar(); } };
   if (v.toc.length) $('#tocl').innerHTML = `<ul class="list">${v.toc.map(([l, t, p]) => `<li><a data-p="${p}" href="#" style="padding-left:${14 + l * 14}px"><span>${esc(t)}</span><span>${p}</span></a></li>`).join('')}</ul>`; else $('#toc').hidden = true;
   box.innerHTML = v.sizes.map((_, i) => `<div class="page" data-p="${i + 1}"></div>`).join(''); const pages = [...box.children];
@@ -294,12 +297,13 @@ async function docPage(id, page) {
   // under(): height covered by the header and the PDF bar
   const goTo = p => { cur = Math.min(Math.max(1, p | 0), pages.length); main.scrollTop = pages[cur - 1].offsetTop - under(); $('#pg').value = cur; syncDocPage(cur); };
   if (!pdfjs) { const m = await import('./lib/pdf.min.mjs'); globalThis.pdfjsWorker = await import('./lib/pdf.worker.min.mjs'); pdfjs = m; }
-  const buf = await (await fetch('data/docs/' + v.file)).arrayBuffer(); if (tok !== route.tok) return;
+  const res = await fetch('data/docs/' + v.file); if (!res.ok) throw Error('Could not load document (' + res.status + ')');
+  const buf = await res.arrayBuffer(); if (tok !== route.tok) return;
   const doc = await pdfjs.getDocument({ data: buf, cMapUrl: 'lib/cmaps/', cMapPacked: true, standardFontDataUrl: 'lib/standard_fonts/', isEvalSupported: false }).promise;
   if (tok !== route.tok) return doc.destroy(); cleanup = () => { io.disconnect(); want.clear(); main.onscroll = shade; doc.destroy(); };
   // One page is drawn at a time, nearest to the middle of the screen first. A page that has scrolled away is dropped, so a fast scroll does not leave a queue of pages nobody sees.
   const want = new Set(); let busy = false;
-  const drop = d => { want.delete(d); d.r = 0; d.task?.cancel(); d.pg?.cleanup(); d.task = d.pg = null; d.replaceChildren(); };   // cleanup() frees the page's decoded pictures
+  const drop = d => { want.delete(d); d.r = 0; d.task?.cancel(); d.pg?.cleanup(); d.task = d.pg = null; d.querySelectorAll('canvas').forEach(c => { c.width = 0; c.height = 0; }); d.replaceChildren(); };   // cleanup() frees the page's decoded pictures
   const pump = async () => { if (busy) return; busy = true;
     while (want.size) { const mid = main.scrollTop + main.clientHeight / 2, far = d => Math.abs(d.offsetTop + d.offsetHeight / 2 - mid); let d = null; for (const x of want) if (!d || far(x) < far(d)) d = x;
       want.delete(d); const my = d.r; try { await draw(d, my); } catch (x) { if (tok === route.tok && d.r === my) d.textContent = 'This page could not be drawn: ' + x.message; } }
@@ -855,11 +859,165 @@ function savedPage() {
 /* Menu */
 const menu = $('#menu'), mbtn = $('#more');
 const closeMenu = window.closeMenu = () => { if (menu.hidden) return false; menu.hidden = true; mbtn.setAttribute('aria-expanded', 'false'); return true; };   // MainActivity also calls this for the phone's Back button
-menu.innerHTML = `${call(HOC.tel, 'NRC Operations Center<br>')}<ul>${[['#/saved','Bookmarks & recents'],['#/field','Field calculators'],['#/release','Patient release (35.75)'],['#/transport','Transportation'],['#/ship','Shipment check'],['#/dose','Nuclear medicine dose'],['#/events','Event reporting'],['#/event/medical','Medical event criteria'],['#/contacts','NRC phone numbers'],['#/toolbox/ENF','Enforcement Toolbox'],['#/toolbox/ALG','Allegation Toolbox'],['#/updates','Check for updates'],['#/about','Sources']].map(([u, t]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul>`;
+menu.innerHTML = `${call(HOC.tel, 'NRC Operations Center<br>')}<ul>${[['#/saved','Bookmarks & recents'],['#/field','Field calculators'],['#/release','Patient release (35.75)'],['#/transport','Transportation'],['#/ship','Shipment check'],['#/dose','Nuclear medicine dose'],['#/events','Event reporting'],['#/event/medical','Medical event criteria'],['#/contacts','NRC phone numbers'],['#/toolbox/ENF','Enforcement Toolbox'],['#/toolbox/ALG','Allegation Toolbox'],...(ENV.isWeb ? [['#/offline','Offline storage']] : []),['#/updates', ENV.hasNet ? 'Check for updates' : 'App & data updates'],['#/about','Sources']].map(([u, t]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul>`;
 mbtn.onclick = () => { if (closeMenu()) return; menu.hidden = false; mbtn.setAttribute('aria-expanded', 'true'); };
 menu.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
 document.addEventListener('pointerdown', e => { if (!menu.hidden && !menu.contains(e.target) && !mbtn.contains(e.target)) closeMenu(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && closeMenu()) mbtn.focus(); });
+
+/* Service worker & offline storage (web / iOS PWA only) */
+let swReg = null, swWaiting = null, swReloading = false, dlJob = null, dlMsg = null, clearArm = false;
+const refreshSwView = () => {
+  const h = location.hash;
+  if (h === '#/offline') offlinePage();
+  else if (h === '#/updates') updatesPage();
+};
+const watchInstalling = worker => {
+  if (!worker) return;
+  worker.addEventListener('statechange', () => {
+    if (worker.state === 'installed' && navigator.serviceWorker.controller) {
+      swWaiting = worker;
+      if (!dlJob) refreshSwView();
+    }
+  });
+};
+const applySwUpdate = () => { if (swWaiting) swWaiting.postMessage({ type: 'SKIP_WAITING' }); };
+if (ENV.isWeb && 'serviceWorker' in navigator) {
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (swReloading) return;
+    swReloading = true;
+    location.reload();
+  });
+  const registerSw = () => navigator.serviceWorker.register('./sw.js', { scope: './' }).then(reg => {
+    swReg = reg;
+    if (reg.waiting) { swWaiting = reg.waiting; if (!dlJob) refreshSwView(); }
+    if (reg.installing) watchInstalling(reg.installing);
+    reg.addEventListener('updatefound', () => watchInstalling(reg.installing));
+  }).catch(() => {});
+  if (document.readyState === 'complete') registerSw();
+  else addEventListener('load', registerSw, { once: true });
+}
+const checkAppUpdate = async btn => {
+  const st = $('#swstat');
+  if (!swReg) { if (st) st.textContent = 'Offline updates are unavailable in this browser.'; return; }
+  if (btn) btn.disabled = true;
+  if (st) st.textContent = 'Checking for app updates…';
+  try {
+    await swReg.update();
+    if (swReg.waiting) { swWaiting = swReg.waiting; refreshSwView(); return; }
+    if (st) st.textContent = swReg.installing ? 'Downloading a newer version…' : 'App is up to date.';
+  } catch {
+    if (st) st.textContent = 'Could not check. Try again when you have service.';
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+};
+const swBannerHtml = () => swWaiting ? '<div class="result warn"><strong>App update ready</strong><br>A newer version has been downloaded.<br><button class="b on" id="sw-reload">Reload to update</button></div>' : '';
+const loadPwaManifest = async () => {
+  const r = await fetch('data/pwa-files.json', { cache: 'no-cache' });
+  if (!r.ok) throw Error('Missing offline file list (' + r.status + ')');
+  return r.json();
+};
+const readCacheKeys = async () => {
+  const names = await caches.keys();
+  const dataCache = await caches.open(DATA_CACHE);
+  const dataSet = new Set((await dataCache.keys()).map(r => r.url.split('#')[0]));
+  const allSet = new Set(dataSet);
+  for (const n of names) {
+    if (!n.startsWith('hpfield-app-')) continue;
+    const c = await caches.open(n);
+    for (const req of await c.keys()) allSet.add(req.url.split('#')[0]);
+  }
+  return { dataCache, dataSet, allSet };
+};
+const packTag = st => st.missing === 0 && st.outdated === 0 ? '<span class="pack-tag">Ready</span>' : st.outdated > 0 && st.missing === 0 ? `<span class="pack-tag warn">${st.outdated} to update</span>` : st.cached > 0 ? `<span class="pack-tag">${st.cached} / ${st.total} saved</span>` : '<span class="pack-tag">Not downloaded</span>';
+const renderDlProgress = () => {
+  if (!dlJob) return;
+  const pct = dlJob.totalBytes ? Math.min(100, Math.round(dlJob.doneBytes / dlJob.totalBytes * 100)) : 0;
+  const bar = $('#dl-bar'), stat = $('#dl-stat');
+  if (bar) bar.style.width = pct + '%';
+  if (stat) stat.textContent = `Downloading ${dlJob.doneFiles} of ${dlJob.totalFiles} files (${formatBytes(dlJob.doneBytes)} / ${formatBytes(dlJob.totalBytes)})${dlJob.failedCount ? ` · ${dlJob.failedCount} failed` : ''}…`;
+};
+async function startDownload(packId, manifest) {
+  if (dlJob) return;
+  dlMsg = null; clearArm = false;
+  navigator.storage?.persist?.().catch(() => {});
+  const dataCache = await caches.open(DATA_CACHE);
+  const abort = new AbortController();
+  dlJob = { packId, abort, doneFiles: 0, totalFiles: 0, doneBytes: 0, totalBytes: 0, failedCount: 0 };
+  if (location.hash === '#/offline') offlinePage();
+  const res = await downloadPack({
+    manifest,
+    packId,
+    baseUrl: BASE_URL,
+    fetchFn: fetch,
+    cache: dataCache,
+    hashes: store.get(HASH_KEY, {}),
+    saveHashes: h => store.set(HASH_KEY, h),
+    concurrency: 4,
+    signal: abort.signal,
+    onProgress: p => {
+      if (!dlJob) return;
+      Object.assign(dlJob, p);
+      renderDlProgress();
+    },
+  });
+  dlJob = null;
+  if (res.quotaExceeded) dlMsg = { kind: 'err', text: 'Device storage is full. Some files could not be saved; free up space and try again.' };
+  else if (res.aborted) dlMsg = { kind: 'warn', text: `Download paused (${res.doneFiles} of ${res.totalFiles} saved). Tap Download to resume.` };
+  else if (res.failed.length) dlMsg = { kind: 'warn', text: `Saved ${res.doneFiles} of ${res.totalFiles} files. ${res.failed.length} failed — check your connection and try again.` };
+  if (location.hash === '#/offline') offlinePage();
+}
+async function offlinePage() {
+  const tk = route.tok; title('Offline storage', 1);
+  if (!('caches' in window)) {
+    main.innerHTML = '<div class="result warn">Offline storage requires HTTPS (or localhost) and a modern browser.</div>';
+    return;
+  }
+  const [manifest, { allSet }, persisted, est] = await Promise.all([
+    loadPwaManifest(),
+    readCacheKeys(),
+    navigator.storage?.persisted?.().catch(() => false),
+    navigator.storage?.estimate?.().catch(() => null),
+  ]);
+  if (tk !== route.tok) return;
+  const info = inspectOffline(manifest, allSet, store.get(HASH_KEY, {}), BASE_URL);
+  const allReady = info.all.missing === 0 && info.all.outdated === 0;
+  store.set('pwa-all-ready', allReady);
+  const iosCard = ENV.isIos && !ENV.isStandalone ? `<section class="card text"><h2>Install on iPhone or iPad</h2><p>Add this app to your Home Screen before downloading documents. iOS keeps Safari and Home Screen app storage separate.</p><ol class="step-list"><li>Tap the <strong>Share</strong> button in Safari.</li><li>Choose <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.</li><li>Open <strong>HP Field</strong> from your Home Screen and return to <strong>Offline storage</strong>.</li></ol></section>` : '';
+  const allLabel = info.all.cached === 0 ? `Download everything for offline (${formatBytes(info.all.remainingBytes)})` : info.all.missing === 0 && info.all.outdated > 0 ? `Update ${info.all.outdated} changed file${info.all.outdated > 1 ? 's' : ''} (${formatBytes(info.all.remainingBytes)})` : `Download remaining (${formatBytes(info.all.remainingBytes)})`;
+  const pct = dlJob?.totalBytes ? Math.min(100, Math.round(dlJob.doneBytes / dlJob.totalBytes * 100)) : 0;
+  const summaryHtml = allReady
+    ? `<div class="result"><b>Ready for offline use</b>All regulations, search indexes, and ${info.packs.pdfs.total} PDFs are saved on this device (${formatBytes(info.all.totalBytes)}).</div>`
+    : `<div class="result"><b>${info.core.missing === 0 ? 'Core calculators ready offline' : 'Preparing offline app'}</b>${info.packs.pdfs.cached} of ${info.packs.pdfs.total} PDFs saved<br>${formatBytes(info.all.cachedBytes)} of ${formatBytes(info.all.totalBytes)}${dlJob ? `<div class="pbar"><div id="dl-bar" style="width:${pct}%"></div></div><p class="mute" id="dl-stat">${dlJob.totalFiles ? `Downloading ${dlJob.doneFiles} of ${dlJob.totalFiles} files (${formatBytes(dlJob.doneBytes)} / ${formatBytes(dlJob.totalBytes)})…` : 'Preparing download…'}</p><button class="b" id="dl-cancel">Cancel</button>` : `<br><button class="b on full" id="dl-all">${esc(allLabel)}</button><p class="mute">Use Wi-Fi if you can. Downloads resume where they left off if interrupted.</p>`}</div>`;
+  const msgHtml = dlMsg && !dlJob ? `<div class="result ${dlMsg.kind}">${esc(dlMsg.text)}</div>` : '';
+  const coreHtml = `<section class="card pack"><div class="pack-head"><div><strong>App &amp; calculators</strong><p class="mute">${info.core.total} files · ${formatBytes(info.core.totalBytes)} · decay, field calculators, patient release, isotopes, dose, transport and event criteria</p></div>${info.core.missing === 0 ? '<span class="pack-tag">Ready</span>' : '<span class="pack-tag warn">Caching</span>'}</div></section>`;
+  const packsHtml = PACKS.map(p => {
+    const st = info.packs[p.id];
+    const btn = st.remainingBytes > 0 ? `<button class="b" data-dl="${p.id}"${dlJob ? ' disabled' : ''}>${st.missing === 0 && st.outdated > 0 ? 'Update' : 'Download'} (${formatBytes(st.remainingBytes)})</button>` : '';
+    return `<section class="card pack"><div class="pack-head"><div><strong>${esc(p.name)}</strong><p class="mute">${esc(p.desc)} · ${formatBytes(st.totalBytes)}</p></div>${packTag(st)}</div>${btn}</section>`;
+  }).join('');
+  const storageRows = [['Saved downloads', formatBytes(info.all.cachedBytes)]];
+  if (est && typeof est.usage === 'number') storageRows.push(['Browser storage used', formatBytes(est.usage) + (est.quota ? ` of ${formatBytes(est.quota)}` : '')]);
+  storageRows.push(['Storage protection', persisted ? 'Protected from routine cleanup' : 'Standard (may be cleared when low on space)']);
+  main.innerHTML = `${iosCard}${swBannerHtml()}${summaryHtml}${msgHtml}<h2>Offline packs</h2>${coreHtml}${packsHtml}
+  <h2>Storage &amp; app updates</h2><table class="kv">${storageRows.map(([k, v]) => `<tr><th>${k}</th><td>${esc(v)}</td></tr>`).join('')}</table>
+  <p class="mute">Any regulation or PDF you open while online is saved automatically. On iPhone and iPad, iOS can reclaim web storage if the device runs very low on space—check this page before heading to a site without service.</p>
+  <button class="b full" id="sw-check">Check for app update</button><p class="mute" id="swstat" aria-live="polite"></p>
+  ${info.all.cached > 0 && !dlJob ? `<button class="b full" id="dl-clear">${clearArm ? `Tap again to clear ${formatBytes(info.all.cachedBytes)}` : 'Clear offline downloads'}</button>` : ''}`;
+  if ($('#sw-reload')) $('#sw-reload').onclick = applySwUpdate;
+  if ($('#sw-check')) $('#sw-check').onclick = e => checkAppUpdate(e.currentTarget);
+  if ($('#dl-all')) $('#dl-all').onclick = () => startDownload('all', manifest);
+  if ($('#dl-cancel')) $('#dl-cancel').onclick = () => { dlJob?.abort.abort(); };
+  if ($('#dl-clear')) $('#dl-clear').onclick = async () => {
+    if (!clearArm) { clearArm = true; return offlinePage(); }
+    clearArm = false; dlMsg = null;
+    await clearOfflineData({ cacheStorage: caches, cacheName: DATA_CACHE, saveHashes: h => store.set(HASH_KEY, h) });
+    store.set('pwa-all-ready', false);
+    offlinePage();
+  };
+  main.querySelectorAll('[data-dl]').forEach(b => { b.onclick = () => startDownload(b.dataset.dl, manifest); });
+}
 
 /* Update check */
 const WEEK = 7 * 864e5, day = t => new Date(t).toLocaleDateString([], { dateStyle: 'medium' }), cday = d => day(d + 'T12:00');
@@ -877,9 +1035,29 @@ function runCheck() {
   } finally { running = null; progress = ''; } })();
 }
 const partKey = c => `${c.title || 10} CFR Part ${c.part}`, uCount = u => u ? u.docs.length + new Set(u.cfr.map(partKey)).size : 0;
-const uBanner = async () => { const u = await updates(), n = uCount(u); return n ? `<p class="result warn"><a href="#/updates">${n} update${n > 1 ? 's' : ''} available from the NRC or eCFR</a></p>` : `<p class="mute"><a href="#/updates">Check for updates</a>${u ? `, last checked ${day(u.at)}` : ''}</p>`; };
+const uBanner = async () => {
+  if (!ENV.hasNet) {
+    return store.get('pwa-all-ready', false)
+      ? '<p class="mute">Saved for offline use · <a href="#/offline">Offline storage</a></p>'
+      : '<p class="mute"><a href="#/offline">Offline storage</a> · download regulations and PDFs for use without service</p>';
+  }
+  const u = await updates(), n = uCount(u);
+  return n ? `<p class="result warn"><a href="#/updates">${n} update${n > 1 ? 's' : ''} available from the NRC or eCFR</a></p>` : `<p class="mute"><a href="#/updates">Check for updates</a>${u ? `, last checked ${day(u.at)}` : ''}</p>`;
+};
 async function updatesPage(msg = '') {
-  const tk = route.tok; title('Updates', 1); const u = await updates(), I = await json('data/docs/index.json'), C = await json('data/cfr/index.json'), C49 = await json('data/cfr49/index.json'), n = uCount(u), parts = u ? [...new Set(u.cfr.map(partKey))] : [];
+  const tk = route.tok; title('Updates', 1); const I = await json('data/docs/index.json'), C = await json('data/cfr/index.json'), C49 = await json('data/cfr49/index.json');
+  if (tk !== route.tok) return;
+  if (!ENV.hasNet) {
+    main.innerHTML = `<p>This app holds NRC documents collected ${cday(I.date)}, 10 CFR text current as of ${cday(C.date)}, and 49 CFR text current as of ${cday(C49.date)}.</p>
+    ${swBannerHtml()}
+    <button class="b on full" id="sw-check">Check for app update</button><p class="mute" id="swstat" aria-live="polite"></p>
+    <p class="mute">When you open the web app with service, new app releases and bundled data updates download in the background. Live checks against nrc.gov and ecfr.gov run only in the Android app, because browsers block direct cross-site requests to those servers.</p>
+    <div class="links"><a href="#/offline">Offline storage</a><a href="https://www.ecfr.gov/current/title-10">10 CFR on eCFR</a><a href="https://www.ecfr.gov/current/title-49">49 CFR on eCFR</a><a href="https://www.nrc.gov">nrc.gov</a></div>`;
+    if ($('#sw-reload')) $('#sw-reload').onclick = applySwUpdate;
+    $('#sw-check').onclick = e => checkAppUpdate(e.currentTarget);
+    return;
+  }
+  const u = await updates(), n = uCount(u), parts = u ? [...new Set(u.cfr.map(partKey))] : [];
   if (tk !== route.tok) return; main.innerHTML = `<p>This app holds NRC documents collected ${cday(I.date)}, 10 CFR text current as of ${cday(C.date)}, and 49 CFR text current as of ${cday(C49.date)}.</p>
   <button class="b on full" id="go"${running ? ' disabled' : ''}>Check now</button> <span id="ustat" class="mute" aria-live="polite">${esc(progress || msg || (u ? 'Last checked ' + day(u.at) : 'Not checked yet'))}</span>
   <label class="tick"><input type="checkbox" id="auto"${store.get('auto', true) ? ' checked' : ''}> Check weekly when I open the app and have service</label>
@@ -892,7 +1070,7 @@ async function updatesPage(msg = '') {
   const tok = route.tok, wait = () => { $('#go').disabled = true; $('#ustat').textContent = progress || 'Checking'; runCheck().then(r => { if (tok === route.tok) updatesPage(r.offline ? 'No connection. Try again when you have service.' : ''); }, e => { if (tok === route.tok) updatesPage('The check failed: ' + e.message); }); };
   $('#go').onclick = wait; if (running) wait();
 }
-setTimeout(async () => { const u = await updates().catch(() => null); if (store.get('auto', true) && !(u && Date.now() - u.at < WEEK)) runCheck().then(r => { if (!r.offline && /^#\/(docs|cfr|dot|updates)$/.test(location.hash)) route(); }, () => {}); }, 4000);
+if (ENV.hasNet) setTimeout(async () => { const u = await updates().catch(() => null); if (store.get('auto', true) && !(u && Date.now() - u.at < WEEK)) runCheck().then(r => { if (!r.offline && /^#\/(docs|cfr|dot|updates)$/.test(location.hash)) route(); }, () => {}); }, 4000);
 
 /* Search across everything */
 const HINT = { all:'Finds every word, in any order. "Add" also finds "adds" and "added".', exact:'Finds these words together, exactly as typed.', part:'Finds parts of words. "Licens" finds license, licensee and licensing.' };
@@ -955,16 +1133,25 @@ async function about() {
 let cleanup = null; window.appReady = true;
 const shade = () => document.body.classList.toggle('under', main.scrollTop > 4);   // the header is clear until something scrolls under it
 // Hide the tab bar while the on-screen keyboard is open, so it does not cover the field being typed in.
-const tall = {}; const fit = () => { const w = innerWidth; tall[w] = Math.max(tall[w] || 0, innerHeight); document.body.classList.toggle('kb', innerHeight < tall[w] - 150); };
-fit(); addEventListener('resize', fit);
+const tall = {}; const fit = () => { const vv = window.visualViewport, h = vv && (!vv.scale || vv.scale < 1.05) ? vv.height : innerHeight, w = innerWidth; tall[w] = Math.max(tall[w] || 0, h); document.body.classList.toggle('kb', h < tall[w] - 150); };
+fit(); addEventListener('resize', fit); window.visualViewport?.addEventListener('resize', fit);
 const TOP_TABS = new Set(['decay','isotopes','cfr','dot','docs','events','search']);
 async function route() {
   route.tok = Symbol(); const tok = route.tok; closeMenu(); cleanup?.(); cleanup = null; main.onscroll = shade; main.scrollTop = 0; shade();
   const dec = x => { try { return decodeURIComponent(x); } catch { return x; } };
   const [, a = 'decay', b, c, d, e] = location.hash.split('/').map(dec);
   setPage(null, TOP_TABS.has(a));
-  const tab = { isotope:'isotopes', about:'docs', updates:'docs', doc:'docs', toolbox:'docs', event:'events', dose:'decay', field:'decay', release:'decay', dot:'cfr' }[a] || a; main.className = a === 'doc' ? 'doc' : ''; document.querySelectorAll('nav a').forEach(x => { const on = x.hash === '#/' + tab; x.classList.toggle('on', on); if (on) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
-  try { await ({ decay: () => decay(b), field: () => b ? fieldTool(b, c) : fieldHub(), release: () => releasePage(b), saved: () => savedPage(), dose: () => dose(b), isotopes, isotope: () => isotope(b), cfr: () => c ? cfrSec(b, c, d, e) : b ? cfrPart(b) : cfr(), dot: () => c ? cfrSec(b, c, d, e, 49) : b ? cfrPart(b, 49) : cfr(49), transport: () => transport(b), ship: () => ship(b), docs, doc: () => docPage(b, +c), toolbox: () => toolbox(b), search: () => search(b), events, event: () => eventPage(b), contacts, updates: () => updatesPage(), about }[a] || (() => decay()))(); }
-  catch (e) { if (tok === route.tok) main.innerHTML = `<div class="result err">This could not be opened: ${esc(e.message)}</div>`; console.error(e); }
+  const tab = { isotope:'isotopes', about:'docs', updates:'docs', offline:'docs', doc:'docs', toolbox:'docs', event:'events', dose:'decay', field:'decay', release:'decay', dot:'cfr' }[a] || a; main.className = a === 'doc' ? 'doc' : ''; document.querySelectorAll('nav a').forEach(x => { const on = x.hash === '#/' + tab; x.classList.toggle('on', on); if (on) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
+  try { await ({ decay: () => decay(b), field: () => b ? fieldTool(b, c) : fieldHub(), release: () => releasePage(b), saved: () => savedPage(), dose: () => dose(b), isotopes, isotope: () => isotope(b), cfr: () => c ? cfrSec(b, c, d, e) : b ? cfrPart(b) : cfr(), dot: () => c ? cfrSec(b, c, d, e, 49) : b ? cfrPart(b, 49) : cfr(49), transport: () => transport(b), ship: () => ship(b), docs, doc: () => docPage(b, +c), toolbox: () => toolbox(b), search: () => search(b), events, event: () => eventPage(b), contacts, offline: () => offlinePage(), updates: () => updatesPage(), about }[a] || (() => decay()))(); }
+  catch (e) {
+    if (tok === route.tok) {
+      if (ENV.isWeb && (!navigator.onLine || /failed to fetch|load failed|networkerror|missing file|could not load/i.test(e.message))) {
+        main.innerHTML = '<div class="result warn"><strong>Not saved for offline use</strong><br>This page is not saved for offline use yet. Connect to the internet to open it, or download everything ahead of time in Offline storage.<br><a class="b on" href="#/offline">Open Offline storage</a></div>';
+      } else {
+        main.innerHTML = `<div class="result err">This could not be opened: ${esc(e.message)}</div>`;
+      }
+    }
+    console.error(e);
+  }
 }
-$('#back').onclick = () => history.back(); addEventListener('hashchange', route); route();
+$('#back').onclick = () => { if (history.length > 1) history.back(); else location.hash = '#/decay'; }; addEventListener('hashchange', route); route();

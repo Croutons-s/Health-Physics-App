@@ -88,7 +88,8 @@ jobs:
             tools/test_transport.mjs \
             tools/test_field.mjs \
             tools/test_release.mjs \
-            tools/test_saved.mjs; do
+            tools/test_saved.mjs \
+            tools/test_offline.mjs; do
             echo "=== $f ==="
             node "$f" www/data
           done
