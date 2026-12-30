@@ -1,0 +1,1387 @@
+nuclide	cfr_name	footnotes	class	ali_oral	ali_inhal	dac	air	water	sewer	oral_organ	oral_organ_ali	inhal_organ	inhal_organ_ali
+H-3	Hydrogen-3		Water, DAC includes skin absorption	8E+4	8E+4	2E-5	1E-7	1E-3	1E-2				
+Be-7	Beryllium-7		W, all compounds except those given for Y	4E+4	2E+4	9E-6	3E-8	6E-4	6E-3				
+Be-7	Beryllium-7		Y, oxides, halides, and nitrates		2E+4	8E-6	3E-8						
+Be-10	Beryllium-10		W, see ⁷Be	1E+3	2E+2	6E-8	2E-10	2E-5	2E-4	LLI wall	1E+3		
+Be-10	Beryllium-10		Y, see ⁷Be		1E+1	6E-9	2E-11						
+C-11	Carbon-11	2	Monoxide		1E+6	5E-4	2E-6						
+C-11	Carbon-11	2	Dioxide		6E+5	3E-4	9E-7						
+C-11	Carbon-11	2	Compounds	4E+5	4E+5	2E-4	6E-7	6E-3	6E-2				
+C-14	Carbon-14		Monoxide		2E+6	7E-4	2E-6						
+C-14	Carbon-14		Dioxide		2E+5	9E-5	3E-7						
+C-14	Carbon-14		Compounds	2E+3	2E+3	1E-6	3E-9	3E-5	3E-4				
+N-13	Nitrogen-13	2	Submersion			4E-6	2E-8						
+O-15	Oxygen-15	2	Submersion			4E-6	2E-8						
+F-18	Fluorine-18	2	D, fluorides of H, Li, Na, K, Rb, Cs, and Fr	5E+4	7E+4	3E-5	1E-7	7E-4	7E-3	St. wall	5E+4		
+F-18	Fluorine-18	2	W, fluorides of Be, Mg, Ca, Sr, Ba, Ra, Al, Ga, In, Tl, As, Sb, Bi, Fe, Ru, Os, Co, Ni, Pd, Pt, Cu, Ag, Au, Zn, Cd, Hg, Sc, Y, Ti, Zr, V, Nb, Ta, Mn, Tc, and Re		9E+4	4E-5	1E-7						
+F-18	Fluorine-18	2	Y, lanthanum fluoride		8E+4	3E-5	1E-7						
+Na-22	Sodium-22		D, all compounds	4E+2	6E+2	3E-7	9E-10	6E-6	6E-5				
+Na-24	Sodium-24		D, all compounds	4E+3	5E+3	2E-6	7E-9	5E-5	5E-4				
+Mg-28	Magnesium-28		D, all compounds except those given for W	7E+2	2E+3	7E-7	2E-9	9E-6	9E-5				
+Mg-28	Magnesium-28		W, oxides, hydroxides, carbides, halides, and nitrates		1E+3	5E-7	2E-9						
+Al-26	Aluminum-26		D, all compounds except those given for W	4E+2	6E+1	3E-8	9E-11	6E-6	6E-5				
+Al-26	Aluminum-26		W, oxides, hydroxides, carbides, halides, and nitrates		9E+1	4E-8	1E-10						
+Si-31	Silicon-31		D, all compounds except those given for W and Y	9E+3	3E+4	1E-5	4E-8	1E-4	1E-3				
+Si-31	Silicon-31		W, oxides, hydroxides, carbides, and nitrates		3E+4	1E-5	5E-8						
+Si-31	Silicon-31		Y, aluminosilicate glass		3E+4	1E-5	4E-8						
+Si-32	Silicon-32		D, see ³¹Si	2E+3	2E+2	1E-7	3E-10	4E-5	4E-4	LLI wall	3E+3		
+Si-32	Silicon-32		W, see ³¹Si		1E+2	5E-8	2E-10						
+Si-32	Silicon-32		Y, see ³¹Si		5E+0	2E-9	7E-12						
+P-32	Phosphorus-32		D, all compounds except phosphates given for W	6E+2	9E+2	4E-7	1E-9	9E-6	9E-5				
+P-32	Phosphorus-32		W, phosphates of Zn²⁺, S³⁺, Mg²⁺, Fe³⁺, Bi³⁺, and lanthanides		4E+2	2E-7	5E-10						
+P-33	Phosphorus-33		D, see ³²P	6E+3	8E+3	4E-6	1E-8	8E-5	8E-4				
+P-33	Phosphorus-33		W, see ³²P		3E+3	1E-6	4E-9						
+S-35	Sulfur-35		Vapor		1E+4	6E-6	2E-8						
+S-35	Sulfur-35		D, sulfides and sulfates except those given for W	1E+4	2E+4	7E-6	2E-8	1E-4	1E-3	LLI wall	8E+3		
+S-35	Sulfur-35		W, elemental sulfur, sulfides of Sr, Ba, Ge, Sn, Pb, As, Sb, Bi, Cu, Ag, Au, Zn, Cd, Hg, W, and Mo. Sulfates of Ca, Sr, Ba, Ra, As, Sb, and Bi	6E+3	2E+3	9E-7	3E-9						
+Cl-36	Chlorine-36		D, chlorides of H, Li, Na, K, Rb, Cs, and Fr	2E+3	2E+3	1E-6	3E-9	2E-5	2E-4				
+Cl-36	Chlorine-36		W, chlorides of lanthanides, Be, Mg, Ca, Sr, Ba, Ra, Al, Ga, In, Tl, Ge, Sn, Pb, As, Sb, Bi, Fe, Ru, Os, Co, Rh, Ir, Ni, Pd, Pt, Cu, Ag, Au, Zn, Cd, Hg, Sc, Y, Ti, Zr, Hf, V, Nb, Ta, Cr, Mo, W, Mn, Tc, and Re		2E+2	1E-7	3E-10						
+Cl-38	Chlorine-38	2	D, see ³⁶Cl	2E+4	4E+4	2E-5	6E-8	3E-4	3E-3	St. wall	3E+4		
+Cl-38	Chlorine-38	2	W, see ³⁶Cl		5E+4	2E-5	6E-8						
+Cl-39	Chlorine-39	2	D, see ³⁶Cl	2E+4	5E+4	2E-5	7E-8	5E-4	5E-3	St. wall	4E+4		
+Cl-39	Chlorine-39	2	W, see ³⁶Cl		6E+4	2E-5	8E-8						
+Ar-37	Argon-37		Submersion			1E+0	6E-3						
+Ar-39	Argon-39		Submersion			2E-4	8E-7						
+Ar-41	Argon-41		Submersion			3E-6	1E-8						
+K-40	Potassium-40		D, all compounds	3E+2	4E+2	2E-7	6E-10	4E-6	4E-5				
+K-42	Potassium-42		D, all compounds	5E+3	5E+3	2E-6	7E-9	6E-5	6E-4				
+K-43	Potassium-43		D, all compounds	6E+3	9E+3	4E-6	1E-8	9E-5	9E-4				
+K-44	Potassium-44	2	D, all compounds	2E+4	7E+4	3E-5	9E-8	5E-4	5E-3	St. wall	4E+4		
+K-45	Potassium-45	2	D, all compounds	3E+4	1E+5	5E-5	2E-7	7E-4	7E-3	St. wall	5E+4		
+Ca-41	Calcium-41		W, all compounds	3E+3	4E+3	2E-6	5E-9	6E-5	6E-4	Bone surf	4E+3	Bone surf	4E+3
+Ca-45	Calcium-45		W, all compounds	2E+3	8E+2	4E-7	1E-9	2E-5	2E-4				
+Ca-47	Calcium-47		W, all compounds	8E+2	9E+2	4E-7	1E-9	1E-5	1E-4				
+Sc-43	Scandium-43		Y, all compounds	7E+3	2E+4	9E-6	3E-8	1E-4	1E-3				
+Sc-44	Scandium-44		Y, all compounds	4E+3	1E+4	5E-6	2E-8	5E-5	5E-4				
+Sc-44m	Scandium-44m		Y, all compounds	5E+2	7E+2	3E-7	1E-9	7E-6	7E-5				
+Sc-46	Scandium-46		Y, all compounds	9E+2	2E+2	1E-7	3E-10	1E-5	1E-4				
+Sc-47	Scandium-47		Y, all compounds	2E+3	3E+3	1E-6	4E-9	4E-5	4E-4	LLI wall	3E+3		
+Sc-48	Scandium-48		Y, all compounds	8E+2	1E+3	6E-7	2E-9	1E-5	1E-4				
+Sc-49	Scandium-49	2	Y, all compounds	2E+4	5E+4	2E-5	8E-8	3E-4	3E-3				
+Ti-44	Titanium-44		D, all compounds except those given for W and Y	3E+2	1E+1	5E-9	2E-11	4E-6	4E-5				
+Ti-44	Titanium-44		W, oxides, hydroxides, carbides, halides, and nitrates		3E+1	1E-8	4E-11						
+Ti-44	Titanium-44		Y, SrTiO3		6E+0	2E-9	8E-12						
+Ti-45	Titanium-45		D, see ⁴⁴Ti	9E+3	3E+4	1E-5	3E-8	1E-4	1E-3				
+Ti-45	Titanium-45		W, see ⁴⁴Ti		4E+4	1E-5	5E-8						
+Ti-45	Titanium-45		Y, see ⁴⁴Ti		3E+4	1E-5	4E-8						
+V-47	Vanadium-47	2	D, all compounds except those given for W	3E+4	8E+4	3E-5	1E-7	4E-4	4E-3	St. wall	3E+4		
+V-47	Vanadium-47	2	W, oxides, hydroxides, carbides, and halides		1E+5	4E-5	1E-7						
+V-48	Vanadium-48		D, see ⁴⁷V	6E+2	1E+3	5E-7	2E-9	9E-6	9E-5				
+V-48	Vanadium-48		W, see ⁴⁷V		6E+2	3E-7	9E-10						
+V-49	Vanadium-49		D, see ⁴⁷V	7E+4	3E+4	1E-5	5E-8	1E-3	1E-2	LLI wall	9E+4	Bone surf	3E+4
+V-49	Vanadium-49		W, see ⁴⁷V		2E+4	8E-6	2E-8						
+Cr-48	Chromium-48		D, all compounds except those given for W and Y	6E+3	1E+4	5E-6	2E-8	8E-5	8E-4				
+Cr-48	Chromium-48		W, halides and nitrates		7E+3	3E-6	1E-8						
+Cr-48	Chromium-48		Y, oxides and hydroxides		7E+3	3E-6	1E-8						
+Cr-49	Chromium-49	2	D, see ⁴⁸Cr	3E+4	8E+4	4E-5	1E-7	4E-4	4E-3				
+Cr-49	Chromium-49	2	W, see ⁴⁸Cr		1E+5	4E-5	1E-7						
+Cr-49	Chromium-49	2	Y, see ⁴⁸Cr		9E+4	4E-5	1E-7						
+Cr-51	Chromium-51		D, see ⁴⁸Cr	4E+4	5E+4	2E-5	6E-8	5E-4	5E-3				
+Cr-51	Chromium-51		W, see ⁴⁸Cr		2E+4	1E-5	3E-8						
+Cr-51	Chromium-51		Y, see ⁴⁸Cr		2E+4	8E-6	3E-8						
+Mn-51	Manganese-51	2	D, all compounds except those given for W	2E+4	5E+4	2E-5	7E-8	3E-4	3E-3				
+Mn-51	Manganese-51	2	W, oxides, hydroxides, halides, and nitrates		6E+4	3E-5	8E-8						
+Mn-52	Manganese-52		D, see ⁵¹Mn	7E+2	1E+3	5E-7	2E-9	1E-5	1E-4				
+Mn-52	Manganese-52		W, see ⁵¹Mn		9E+2	4E-7	1E-9						
+Mn-52m	Manganese-52m	2	D, see ⁵¹Mn	3E+4	9E+4	4E-5	1E-7	5E-4	5E-3	St. wall	4E+4		
+Mn-52m	Manganese-52m	2	W, see ⁵¹Mn		1E+5	4E-5	1E-7						
+Mn-53	Manganese-53		D, see ⁵¹Mn	5E+4	1E+4	5E-6	3E-8	7E-4	7E-3			Bone surf	2E+4
+Mn-53	Manganese-53		W, see ⁵¹Mn		1E+4	5E-6	2E-8						
+Mn-54	Manganese-54		D, see ⁵¹Mn	2E+3	9E+2	4E-7	1E-9	3E-5	3E-4				
+Mn-54	Manganese-54		W, see ⁵¹Mn		8E+2	3E-7	1E-9						
+Mn-56	Manganese-56		D, see ⁵¹Mn	5E+3	2E+4	6E-6	2E-8	7E-5	7E-4				
+Mn-56	Manganese-56		W, see ⁵¹Mn		2E+4	9E-6	3E-8						
+Fe-52	Iron-52		D, all compounds except those given for W	9E+2	3E+3	1E-6	4E-9	1E-5	1E-4				
+Fe-52	Iron-52		W, oxides, hydroxides, and halides		2E+3	1E-6	3E-9						
+Fe-55	Iron-55		D, see ⁵²Fe	9E+3	2E+3	8E-7	3E-9	1E-4	1E-3				
+Fe-55	Iron-55		W, see ⁵²Fe		4E+3	2E-6	6E-9						
+Fe-59	Iron-59		D, see ⁵²Fe	8E+2	3E+2	1E-7	5E-10	1E-5	1E-4				
+Fe-59	Iron-59		W, see ⁵²Fe		5E+2	2E-7	7E-10						
+Fe-60	Iron-60		D, see ⁵²Fe	3E+1	6E+0	3E-9	9E-12	4E-7	4E-6				
+Fe-60	Iron-60		W, see ⁵²Fe		2E+1	8E-9	3E-11						
+Co-55	Cobalt-55		W, all compounds except those given for Y	1E+3	3E+3	1E-6	4E-9	2E-5	2E-4				
+Co-55	Cobalt-55		Y, oxides, hydroxides, halides, and nitrates		3E+3	1E-6	4E-9						
+Co-56	Cobalt-56		W, see ⁵⁵Co	5E+2	3E+2	1E-7	4E-10	6E-6	6E-5				
+Co-56	Cobalt-56		Y, see ⁵⁵Co	4E+2	2E+2	8E-8	3E-10						
+Co-57	Cobalt-57		W, see ⁵⁵Co	8E+3	3E+3	1E-6	4E-9	6E-5	6E-4				
+Co-57	Cobalt-57		Y, see ⁵⁵Co	4E+3	7E+2	3E-7	9E-10						
+Co-58	Cobalt-58		W, see ⁵⁵Co	2E+3	1E+3	5E-7	2E-9	2E-5	2E-4				
+Co-58	Cobalt-58		Y, see ⁵⁵Co	1E+3	7E+2	3E-7	1E-9						
+Co-58m	Cobalt-58m		W, see ⁵⁵Co	6E+4	9E+4	4E-5	1E-7	8E-4	8E-3				
+Co-58m	Cobalt-58m		Y, see ⁵⁵Co		6E+4	3E-5	9E-8						
+Co-60	Cobalt-60		W, see ⁵⁵Co	5E+2	2E+2	7E-8	2E-10	3E-6	3E-5				
+Co-60	Cobalt-60		Y, see ⁵⁵Co	2E+2	3E+1	1E-8	5E-11						
+Co-60m	Cobalt-60m	2	W, see ⁵⁵Co	1E+6	4E+6	2E-3	6E-6	2E-2	2E-1	St. wall	1E+6		
+Co-60m	Cobalt-60m	2	Y, see ⁵⁵Co		3E+6	1E-3	4E-6						
+Co-61	Cobalt-61	2	W, see ⁵⁵Co	2E+4	6E+4	3E-5	9E-8	3E-4	3E-3				
+Co-61	Cobalt-61	2	Y, see ⁵⁵Co	2E+4	6E+4	2E-5	8E-8						
+Co-62m	Cobalt-62m	2	W, see ⁵⁵Co	4E+4	2E+5	7E-5	2E-7	7E-4	7E-3	St. wall	5E+4		
+Co-62m	Cobalt-62m	2	Y, see ⁵⁵Co		2E+5	6E-5	2E-7						
+Ni-56	Nickel-56		D, all compounds except those given for W	1E+3	2E+3	8E-7	3E-9	2E-5	2E-4				
+Ni-56	Nickel-56		W, oxides, hydroxides, and carbides		1E+3	5E-7	2E-9						
+Ni-56	Nickel-56		Vapor		1E+3	5E-7	2E-9						
+Ni-57	Nickel-57		D, see ⁵⁶Ni	2E+3	5E+3	2E-6	7E-9	2E-5	2E-4				
+Ni-57	Nickel-57		W, see ⁵⁶Ni		3E+3	1E-6	4E-9						
+Ni-57	Nickel-57		Vapor		6E+3	3E-6	9E-9						
+Ni-59	Nickel-59		D, see ⁵⁶Ni	2E+4	4E+3	2E-6	5E-9	3E-4	3E-3				
+Ni-59	Nickel-59		W, see ⁵⁶Ni		7E+3	3E-6	1E-8						
+Ni-59	Nickel-59		Vapor		2E+3	8E-7	3E-9						
+Ni-63	Nickel-63		D, see ⁵⁶Ni	9E+3	2E+3	7E-7	2E-9	1E-4	1E-3				
+Ni-63	Nickel-63		W, see ⁵⁶Ni		3E+3	1E-6	4E-9						
+Ni-63	Nickel-63		Vapor		8E+2	3E-7	1E-9						
+Ni-65	Nickel-65		D, see ⁵⁶Ni	8E+3	2E+4	1E-5	3E-8	1E-4	1E-3				
+Ni-65	Nickel-65		W, see ⁵⁶Ni		3E+4	1E-5	4E-8						
+Ni-65	Nickel-65		Vapor		2E+4	7E-6	2E-8						
+Ni-66	Nickel-66		D, see ⁵⁶Ni	4E+2	2E+3	7E-7	2E-9	6E-6	6E-5	LLI wall	5E+2		
+Ni-66	Nickel-66		W, see ⁵⁶Ni		6E+2	3E-7	9E-10						
+Ni-66	Nickel-66		Vapor		3E+3	1E-6	4E-9						
+Cu-60	Copper-60	2	D, all compounds except those given for W and Y	3E+4	9E+4	4E-5	1E-7	4E-4	4E-3	St. wall	3E+4		
+Cu-60	Copper-60	2	W, sulfides, halides, and nitrates		1E+5	5E-5	2E-7						
+Cu-60	Copper-60	2	Y, oxides and hydroxides		1E+5	4E-5	1E-7						
+Cu-61	Copper-61		D, see ⁶⁰Cu	1E+4	3E+4	1E-5	4E-8	2E-4	2E-3				
+Cu-61	Copper-61		W, see ⁶⁰Cu		4E+4	2E-5	6E-8						
+Cu-61	Copper-61		Y, see ⁶⁰Cu		4E+4	1E-5	5E-8						
+Cu-64	Copper-64		D, see ⁶⁰Cu	1E+4	3E+4	1E-5	4E-8	2E-4	2E-3				
+Cu-64	Copper-64		W, see ⁶⁰Cu		2E+4	1E-5	3E-8						
+Cu-64	Copper-64		Y, see ⁶⁰Cu		2E+4	9E-6	3E-8						
+Cu-67	Copper-67		D, see ⁶⁰Cu	5E+3	8E+3	3E-6	1E-8	6E-5	6E-4				
+Cu-67	Copper-67		W, see ⁶⁰Cu		5E+3	2E-6	7E-9						
+Cu-67	Copper-67		Y, see ⁶⁰Cu		5E+3	2E-6	6E-9						
+Zn-62	Zinc-62		Y, all compounds	1E+3	3E+3	1E-6	4E-9	2E-5	2E-4				
+Zn-63	Zinc-63	2	Y, all compounds	2E+4	7E+4	3E-5	9E-8	3E-4	3E-3	St. wall	3E+4		
+Zn-65	Zinc-65		Y, all compounds	4E+2	3E+2	1E-7	4E-10	5E-6	5E-5				
+Zn-69	Zinc-69	2	Y, all compounds	6E+4	1E+5	6E-5	2E-7	8E-4	8E-3				
+Zn-69m	Zinc-69m		Y, all compounds	4E+3	7E+3	3E-6	1E-8	6E-5	6E-4				
+Zn-71m	Zinc-71m		Y, all compounds	6E+3	2E+4	7E-6	2E-8	8E-5	8E-4				
+Zn-72	Zinc-72		Y, all compounds	1E+3	1E+3	5E-7	2E-9	1E-5	1E-4				
+Ga-65	Gallium-65	2	D, all compounds except those given for W	5E+4	2E+5	7E-5	2E-7	9E-4	9E-3	St. wall	6E+4		
+Ga-65	Gallium-65	2	W, oxides, hydroxides, carbides, halides, and nitrates		2E+5	8E-5	3E-7						
+Ga-66	Gallium-66		D, see ⁶⁵Ga	1E+3	4E+3	1E-6	5E-9	1E-5	1E-4				
+Ga-66	Gallium-66		W, see ⁶⁵Ga		3E+3	1E-6	4E-9						
+Ga-67	Gallium-67		D, see ⁶⁵Ga	7E+3	1E+4	6E-6	2E-8	1E-4	1E-3				
+Ga-67	Gallium-67		W, see ⁶⁵Ga		1E+4	4E-6	1E-8						
+Ga-68	Gallium-68	2	D, see ⁶⁵Ga	2E+4	4E+4	2E-5	6E-8	2E-4	2E-3				
+Ga-68	Gallium-68	2	W, see ⁶⁵Ga		5E+4	2E-5	7E-8						
+Ga-70	Gallium-70	2	D, see ⁶⁵Ga	5E+4	2E+5	7E-5	2E-7	1E-3	1E-2	St. wall	7E+4		
+Ga-70	Gallium-70	2	W, see ⁶⁵Ga		2E+5	8E-5	3E-7						
+Ga-72	Gallium-72		D, see ⁶⁵Ga	1E+3	4E+3	1E-6	5E-9	2E-5	2E-4				
+Ga-72	Gallium-72		W, see ⁶⁵Ga		3E+3	1E-6	4E-9						
+Ga-73	Gallium-73		D, see ⁶⁵Ga	5E+3	2E+4	6E-6	2E-8	7E-5	7E-4				
+Ga-73	Gallium-73		W, see ⁶⁵Ga		2E+4	6E-6	2E-8						
+Ge-66	Germanium-66		D, all compounds except those given for W	2E+4	3E+4	1E-5	4E-8	3E-4	3E-3				
+Ge-66	Germanium-66		W, oxides, sulfides, and halides		2E+4	8E-6	3E-8						
+Ge-67	Germanium-67	2	D, see ⁶⁶Ge	3E+4	9E+4	4E-5	1E-7	6E-4	6E-3	St. wall	4E+4		
+Ge-67	Germanium-67	2	W, see ⁶⁶Ge		1E+5	4E-5	1E-7						
+Ge-68	Germanium-68		D, see ⁶⁶Ge	5E+3	4E+3	2E-6	5E-9	6E-5	6E-4				
+Ge-68	Germanium-68		W, see ⁶⁶Ge		1E+2	4E-8	1E-10						
+Ge-69	Germanium-69		D, see ⁶⁶Ge	1E+4	2E+4	6E-6	2E-8	2E-4	2E-3				
+Ge-69	Germanium-69		W, see ⁶⁶Ge		8E+3	3E-6	1E-8						
+Ge-71	Germanium-71		D, see ⁶⁶Ge	5E+5	4E+5	2E-4	6E-7	7E-3	7E-2				
+Ge-71	Germanium-71		W, see ⁶⁶Ge		4E+4	2E-5	6E-8						
+Ge-75	Germanium-75	2	D, see ⁶⁶Ge	4E+4	8E+4	3E-5	1E-7	9E-4	9E-3	St. wall	7E+4		
+Ge-75	Germanium-75	2	W, see ⁶⁶Ge		8E+4	4E-5	1E-7						
+Ge-77	Germanium-77		D, see ⁶⁶Ge	9E+3	1E+4	4E-6	1E-8	1E-4	1E-3				
+Ge-77	Germanium-77		W, see ⁶⁶Ge		6E+3	2E-6	8E-9						
+Ge-78	Germanium-78	2	D, see ⁶⁶Ge	2E+4	2E+4	9E-6	3E-8	3E-4	3E-3	St. wall	2E+4		
+Ge-78	Germanium-78	2	W, see ⁶⁶Ge		2E+4	9E-6	3E-8						
+As-69	Arsenic-69	2	W, all compounds	3E+4	1E+5	5E-5	2E-7	6E-4	6E-3	St. wall	4E+4		
+As-70	Arsenic-70	2	W, all compounds	1E+4	5E+4	2E-5	7E-8	2E-4	2E-3				
+As-71	Arsenic-71		W, all compounds	4E+3	5E+3	2E-6	6E-9	5E-5	5E-4				
+As-72	Arsenic-72		W, all compounds	9E+2	1E+3	6E-7	2E-9	1E-5	1E-4				
+As-73	Arsenic-73		W, all compounds	8E+3	2E+3	7E-7	2E-9	1E-4	1E-3				
+As-74	Arsenic-74		W, all compounds	1E+3	8E+2	3E-7	1E-9	2E-5	2E-4				
+As-76	Arsenic-76		W, all compounds	1E+3	1E+3	6E-7	2E-9	1E-5	1E-4				
+As-77	Arsenic-77		W, all compounds	4E+3	5E+3	2E-6	7E-9	6E-5	6E-4	LLI wall	5E+3		
+As-78	Arsenic-78	2	W, all compounds	8E+3	2E+4	9E-6	3E-8	1E-4	1E-3				
+Se-70	Selenium-70	2	D, all compounds except those given for W	2E+4	4E+4	2E-5	5E-8	1E-4	1E-3				
+Se-70	Selenium-70	2	W, oxides, hydroxides, carbides, and elemental Se	1E+4	4E+4	2E-5	6E-8						
+Se-73	Selenium-73		D, see ⁷⁰Se	3E+3	1E+4	5E-6	2E-8	4E-5	4E-4				
+Se-73	Selenium-73		W, see ⁷⁰Se		2E+4	7E-6	2E-8						
+Se-73m	Selenium-73m	2	D, see ⁷⁰Se	6E+4	2E+5	6E-5	2E-7	4E-4	4E-3				
+Se-73m	Selenium-73m	2	W, see ⁷⁰Se	3E+4	1E+5	6E-5	2E-7						
+Se-75	Selenium-75		D, see ⁷⁰Se	5E+2	7E+2	3E-7	1E-9	7E-6	7E-5				
+Se-75	Selenium-75		W, see ⁷⁰Se		6E+2	3E-7	8E-10						
+Se-79	Selenium-79		D, see ⁷⁰Se	6E+2	8E+2	3E-7	1E-9	8E-6	8E-5				
+Se-79	Selenium-79		W, see ⁷⁰Se		6E+2	2E-7	8E-10						
+Se-81	Selenium-81	2	D, see ⁷⁰Se	6E+4	2E+5	9E-5	3E-7	1E-3	1E-2	St. wall	8E+4		
+Se-81	Selenium-81	2	W, see ⁷⁰Se		2E+5	1E-4	3E-7						
+Se-81m	Selenium-81m	2	D, see ⁷⁰Se	4E+4	7E+4	3E-5	9E-8	3E-4	3E-3				
+Se-81m	Selenium-81m	2	W, see ⁷⁰Se	2E+4	7E+4	3E-5	1E-7						
+Se-83	Selenium-83	2	D, see ⁷⁰Se	4E+4	1E+5	5E-5	2E-7	4E-4	4E-3				
+Se-83	Selenium-83	2	W, see ⁷⁰Se	3E+4	1E+5	5E-5	2E-7						
+Br-74	Bromine-74	2	D, see ⁷⁴ᵐBr	2E+4	7E+4	3E-5	1E-7	5E-4	5E-3	St. wall	4E+4		
+Br-74	Bromine-74	2	W, see ⁷⁴ᵐBr		8E+4	4E-5	1E-7						
+Br-74m	Bromine-74m	2	D, bromides of H, Li, Na, K, Rb, Cs, and Fr	1E+4	4E+4	2E-5	5E-8	3E-4	3E-3	St. wall	2E+4		
+Br-74m	Bromine-74m	2	W, bromides of lanthanides, Be, Mg, Ca, Sr, Ba, Ra, Al, Ga, In, Tl, Ge, Sn, Pb, As, Sb, Bi, Fe, Ru, Os, Co, Rh, Ir, Ni, Pd, Pt, Cu, Ag, Au, Zn, Cd, Hg, Sc, Y, Ti, Zr, Hf, V, Nb, Ta, Mn, Tc, and Re		4E+4	2E-5	6E-8						
+Br-75	Bromine-75	2	D, see ⁷⁴ᵐBr	3E+4	5E+4	2E-5	7E-8	5E-4	5E-3	St. wall	4E+4		
+Br-75	Bromine-75	2	W, see ⁷⁴ᵐBr		5E+4	2E-5	7E-8						
+Br-76	Bromine-76		D, see ⁷⁴ᵐBr	4E+3	5E+3	2E-6	7E-9	5E-5	5E-4				
+Br-76	Bromine-76		W, see ⁷⁴ᵐBr		4E+3	2E-6	6E-9						
+Br-77	Bromine-77		D, see ⁷⁴ᵐBr	2E+4	2E+4	1E-5	3E-8	2E-4	2E-3				
+Br-77	Bromine-77		W, see ⁷⁴ᵐBr		2E+4	8E-6	3E-8						
+Br-80	Bromine-80	2	D, see ⁷⁴ᵐBr	5E+4	2E+5	8E-5	3E-7	1E-3	1E-2	St. wall	9E+4		
+Br-80	Bromine-80	2	W, see ⁷⁴ᵐBr		2E+5	9E-5	3E-7						
+Br-80m	Bromine-80m		D, see ⁷⁴ᵐBr	2E+4	2E+4	7E-6	2E-8	3E-4	3E-3				
+Br-80m	Bromine-80m		W, see ⁷⁴ᵐBr		1E+4	6E-6	2E-8						
+Br-82	Bromine-82		D, see ⁷⁴ᵐBr	3E+3	4E+3	2E-6	6E-9	4E-5	4E-4				
+Br-82	Bromine-82		W, see ⁷⁴ᵐBr		4E+3	2E-6	5E-9						
+Br-83	Bromine-83		D, see ⁷⁴ᵐBr	5E+4	6E+4	3E-5	9E-8	9E-4	9E-3	St. wall	7E+4		
+Br-83	Bromine-83		W, see ⁷⁴ᵐBr		6E+4	3E-5	9E-8						
+Br-84	Bromine-84	2	D, see ⁷⁴ᵐBr	2E+4	6E+4	2E-5	8E-8	4E-4	4E-3	St. wall	3E+4		
+Br-84	Bromine-84	2	W, see ⁷⁴ᵐBr		6E+4	3E-5	9E-8						
+Kr-74	Krypton-74	2	Submersion			3E-6	1E-8						
+Kr-76	Krypton-76		Submersion			9E-6	4E-8						
+Kr-77	Krypton-77	2	Submersion			4E-6	2E-8						
+Kr-79	Krypton-79		Submersion			2E-5	7E-8						
+Kr-81	Krypton-81		Submersion			7E-4	3E-6						
+Kr-83m	Krypton-83m	2	Submersion			1E-2	5E-5						
+Kr-85	Krypton-85		Submersion			1E-4	7E-7						
+Kr-85m	Krypton-85m		Submersion			2E-5	1E-7						
+Kr-87	Krypton-87	2	Submersion			5E-6	2E-8						
+Kr-88	Krypton-88		Submersion			2E-6	9E-9						
+Rb-79	Rubidium-79	2	D, all compounds	4E+4	1E+5	5E-5	2E-7	8E-4	8E-3	St. wall	6E+4		
+Rb-81	Rubidium-81		D, all compounds	4E+4	5E+4	2E-5	7E-8	5E-4	5E-3				
+Rb-81m	Rubidium-81m	2	D, all compounds	2E+5	3E+5	1E-4	5E-7	4E-3	4E-2	St. wall	3E+5		
+Rb-82m	Rubidium-82m		D, all compounds	1E+4	2E+4	7E-6	2E-8	2E-4	2E-3				
+Rb-83	Rubidium-83		D, all compounds	6E+2	1E+3	4E-7	1E-9	9E-6	9E-5				
+Rb-84	Rubidium-84		D, all compounds	5E+2	8E+2	3E-7	1E-9	7E-6	7E-5				
+Rb-86	Rubidium-86		D, all compounds	5E+2	8E+2	3E-7	1E-9	7E-6	7E-5				
+Rb-87	Rubidium-87		D, all compounds	1E+3	2E+3	6E-7	2E-9	1E-5	1E-4				
+Rb-88	Rubidium-88	2	D, all compounds	2E+4	6E+4	3E-5	9E-8	4E-4	4E-3	St. wall	3E+4		
+Rb-89	Rubidium-89	2	D, all compounds	4E+4	1E+5	6E-5	2E-7	9E-4	9E-3	St. wall	6E+4		
+Sr-80	Strontium-80	2	D, all soluble compounds except SrTiO3	4E+3	1E+4	5E-6	2E-8	6E-5	6E-4				
+Sr-80	Strontium-80	2	Y, all insoluble compounds and SrTiO3		1E+4	5E-6	2E-8						
+Sr-81	Strontium-81	2	D, see ⁸⁰Sr	3E+4	8E+4	3E-5	1E-7	3E-4	3E-3				
+Sr-81	Strontium-81	2	Y, see ⁸⁰Sr	2E+4	8E+4	3E-5	1E-7						
+Sr-82	Strontium-82		D, see ⁸⁰Sr	3E+2	4E+2	2E-7	6E-10	3E-6	3E-5	LLI wall	2E+2		
+Sr-82	Strontium-82		Y, see ⁸⁰Sr	2E+2	9E+1	4E-8	1E-10						
+Sr-83	Strontium-83		D, see ⁸⁰Sr	3E+3	7E+3	3E-6	1E-8	3E-5	3E-4				
+Sr-83	Strontium-83		Y, see ⁸⁰Sr	2E+3	4E+3	1E-6	5E-9						
+Sr-85	Strontium-85		D, see ⁸⁰Sr	3E+3	3E+3	1E-6	4E-9	4E-5	4E-4				
+Sr-85	Strontium-85		Y, see ⁸⁰Sr		2E+3	6E-7	2E-9						
+Sr-85m	Strontium-85m	2	D, see ⁸⁰Sr	2E+5	6E+5	3E-4	9E-7	3E-3	3E-2				
+Sr-85m	Strontium-85m	2	Y, see ⁸⁰Sr		8E+5	4E-4	1E-6						
+Sr-87m	Strontium-87m		D, see ⁸⁰Sr	5E+4	1E+5	5E-5	2E-7	6E-4	6E-3				
+Sr-87m	Strontium-87m		Y, see ⁸⁰Sr	4E+4	2E+5	6E-5	2E-7						
+Sr-89	Strontium-89		D, see ⁸⁰Sr	6E+2	8E+2	4E-7	1E-9	8E-6	8E-5	LLI wall	6E+2		
+Sr-89	Strontium-89		Y, see ⁸⁰Sr	5E+2	1E+2	6E-8	2E-10						
+Sr-90	Strontium-90		D, see ⁸⁰Sr	3E+1	2E+1	8E-9	3E-11	5E-7	5E-6	Bone surf	4E+1	Bone surf	2E+1
+Sr-90	Strontium-90		Y, see ⁸⁰Sr		4E+0	2E-9	6E-12						
+Sr-91	Strontium-91		D, see ⁸⁰Sr	2E+3	6E+3	2E-6	8E-9	2E-5	2E-4				
+Sr-91	Strontium-91		Y, see ⁸⁰Sr		4E+3	1E-6	5E-9						
+Sr-92	Strontium-92		D, see ⁸⁰Sr	3E+3	9E+3	4E-6	1E-8	4E-5	4E-4				
+Sr-92	Strontium-92		Y, see ⁸⁰Sr		7E+3	3E-6	9E-9						
+Y-86	Yttrium-86		W, see ⁸⁶ᵐY	1E+3	3E+3	1E-6	5E-9	2E-5	2E-4				
+Y-86	Yttrium-86		Y, see ⁸⁶ᵐY		3E+3	1E-6	5E-9						
+Y-86m	Yttrium-86m	2	W, all compounds except those given for Y	2E+4	6E+4	2E-5	8E-8	3E-4	3E-3				
+Y-86m	Yttrium-86m	2	Y, oxides and hydroxides		5E+4	2E-5	8E-8						
+Y-87	Yttrium-87		W, see ⁸⁶ᵐY	2E+3	3E+3	1E-6	5E-9	3E-5	3E-4				
+Y-87	Yttrium-87		Y, see ⁸⁶ᵐY		3E+3	1E-6	5E-9						
+Y-88	Yttrium-88		W, see ⁸⁶ᵐY	1E+3	3E+2	1E-7	3E-10	1E-5	1E-4				
+Y-88	Yttrium-88		Y, see ⁸⁶ᵐY		2E+2	1E-7	3E-10						
+Y-90	Yttrium-90		W, see ⁸⁶ᵐY	4E+2	7E+2	3E-7	9E-10	7E-6	7E-5	LLI wall	5E+2		
+Y-90	Yttrium-90		Y, see ⁸⁶ᵐY		6E+2	3E-7	9E-10						
+Y-90m	Yttrium-90m		W, see ⁸⁶ᵐY	8E+3	1E+4	5E-6	2E-8	1E-4	1E-3				
+Y-90m	Yttrium-90m		Y, see ⁸⁶ᵐY		1E+4	5E-6	2E-8						
+Y-91	Yttrium-91		W, see ⁸⁶ᵐY	5E+2	2E+2	7E-8	2E-10	8E-6	8E-5	LLI wall	6E+2		
+Y-91	Yttrium-91		Y, see ⁸⁶ᵐY		1E+2	5E-8	2E-10						
+Y-91m	Yttrium-91m	2	W, see ⁸⁶ᵐY	1E+5	2E+5	1E-4	3E-7	2E-3	2E-2				
+Y-91m	Yttrium-91m	2	Y, see ⁸⁶ᵐY		2E+5	7E-5	2E-7						
+Y-92	Yttrium-92		W, see ⁸⁶ᵐY	3E+3	9E+3	4E-6	1E-8	4E-5	4E-4				
+Y-92	Yttrium-92		Y, see ⁸⁶ᵐY		8E+3	3E-6	1E-8						
+Y-93	Yttrium-93		W, see ⁸⁶ᵐY	1E+3	3E+3	1E-6	4E-9	2E-5	2E-4				
+Y-93	Yttrium-93		Y, see ⁸⁶ᵐY		2E+3	1E-6	3E-9						
+Y-94	Yttrium-94	2	W, see ⁸⁶ᵐY	2E+4	8E+4	3E-5	1E-7	4E-4	4E-3	St. wall	3E+4		
+Y-94	Yttrium-94	2	Y, see ⁸⁶ᵐY		8E+4	3E-5	1E-7						
+Y-95	Yttrium-95	2	W, see ⁸⁶ᵐY	4E+4	2E+5	6E-5	2E-7	7E-4	7E-3	St. wall	5E+4		
+Y-95	Yttrium-95	2	Y, see ⁸⁶ᵐY		1E+5	6E-5	2E-7						
+Zr-86	Zirconium-86		D, all compounds except those given for W and Y	1E+3	4E+3	2E-6	6E-9	2E-5	2E-4				
+Zr-86	Zirconium-86		W, oxides, hydroxides, halides, and nitrates		3E+3	1E-6	4E-9						
+Zr-86	Zirconium-86		Y, carbide		2E+3	1E-6	3E-9						
+Zr-88	Zirconium-88		D, see ⁸⁶Zr	4E+3	2E+2	9E-8	3E-10	5E-5	5E-4				
+Zr-88	Zirconium-88		W, see ⁸⁶Zr		5E+2	2E-7	7E-10						
+Zr-88	Zirconium-88		Y, see ⁸⁶Zr		3E+2	1E-7	4E-10						
+Zr-89	Zirconium-89		D, see ⁸⁶Zr	2E+3	4E+3	1E-6	5E-9	2E-5	2E-4				
+Zr-89	Zirconium-89		W, see ⁸⁶Zr		2E+3	1E-6	3E-9						
+Zr-89	Zirconium-89		Y, see ⁸⁶Zr		2E+3	1E-6	3E-9						
+Zr-93	Zirconium-93		D, see ⁸⁶Zr	1E+3	6E+0	3E-9	2E-11	4E-5	4E-4	Bone surf	3E+3	Bone surf	2E+1
+Zr-93	Zirconium-93		W, see ⁸⁶Zr		2E+1	1E-8	9E-11					Bone surf	6E+1
+Zr-93	Zirconium-93		Y, see ⁸⁶Zr		6E+1	2E-8	9E-11					Bone surf	7E+1
+Zr-95	Zirconium-95		D, see ⁸⁶Zr	1E+3	1E+2	5E-8	4E-10	2E-5	2E-4			Bone surf	3E+2
+Zr-95	Zirconium-95		W, see ⁸⁶Zr		4E+2	2E-7	5E-10						
+Zr-95	Zirconium-95		Y, see ⁸⁶Zr		3E+2	1E-7	4E-10						
+Zr-97	Zirconium-97		D, see ⁸⁶Zr	6E+2	2E+3	8E-7	3E-9	9E-6	9E-5				
+Zr-97	Zirconium-97		W, see ⁸⁶Zr		1E+3	6E-7	2E-9						
+Zr-97	Zirconium-97		Y, see ⁸⁶Zr		1E+3	5E-7	2E-9						
+Nb-88	Niobium-88	2	W, all compounds except those given for Y	5E+4	2E+5	9E-5	3E-7	1E-3	1E-2	St. wall	7E+4		
+Nb-88	Niobium-88	2	Y, oxides and hydroxides		2E+5	9E-5	3E-7						
+Nb-89	Niobium-89 (122 min)		W, see ⁸⁸Nb	5E+3	2E+4	8E-6	3E-8	7E-5	7E-4				
+Nb-89	Niobium-89 (122 min)		Y, see ⁸⁸Nb		2E+4	6E-6	2E-8						
+Nb-89m	Niobium-89m (66 min)	2	W, see ⁸⁸Nb	1E+4	4E+4	2E-5	6E-8	1E-4	1E-3				
+Nb-89m	Niobium-89m (66 min)	2	Y, see ⁸⁸Nb		4E+4	2E-5	5E-8						
+Nb-90	Niobium-90		W, see ⁸⁸Nb	1E+3	3E+3	1E-6	4E-9	1E-5	1E-4				
+Nb-90	Niobium-90		Y, see ⁸⁸Nb		2E+3	1E-6	3E-9						
+Nb-93m	Niobium-93m		W, see ⁸⁸Nb	9E+3	2E+3	8E-7	3E-9	2E-4	2E-3	LLI wall	1E+4		
+Nb-93m	Niobium-93m		Y, see ⁸⁸Nb		2E+2	7E-8	2E-10						
+Nb-94	Niobium-94		W, see ⁸⁸Nb	9E+2	2E+2	8E-8	3E-10	1E-5	1E-4				
+Nb-94	Niobium-94		Y, see ⁸⁸Nb		2E+1	6E-9	2E-11						
+Nb-95	Niobium-95		W, see ⁸⁸Nb	2E+3	1E+3	5E-7	2E-9	3E-5	3E-4				
+Nb-95	Niobium-95		Y, see ⁸⁸Nb		1E+3	5E-7	2E-9						
+Nb-95m	Niobium-95m		W, see ⁸⁸Nb	2E+3	3E+3	1E-6	4E-9	3E-5	3E-4	LLI wall	2E+3		
+Nb-95m	Niobium-95m		Y, see ⁸⁸Nb		2E+3	9E-7	3E-9						
+Nb-96	Niobium-96		W, see ⁸⁸Nb	1E+3	3E+3	1E-6	4E-9	2E-5	2E-4				
+Nb-96	Niobium-96		Y, see ⁸⁸Nb		2E+3	1E-6	3E-9						
+Nb-97	Niobium-97	2	W, see ⁸⁸Nb	2E+4	8E+4	3E-5	1E-7	3E-4	3E-3				
+Nb-97	Niobium-97	2	Y, see ⁸⁸Nb		7E+4	3E-5	1E-7						
+Nb-98m	Niobium-98	2	W, see ⁸⁸Nb	1E+4	5E+4	2E-5	8E-8	2E-4	2E-3				
+Nb-98m	Niobium-98	2	Y, see ⁸⁸Nb		5E+4	2E-5	7E-8						
+Mo-90	Molybdenum-90		D, all compounds except those given for Y	4E+3	7E+3	3E-6	1E-8	3E-5	3E-4				
+Mo-90	Molybdenum-90		Y, oxides, hydroxides, and MoS2	2E+3	5E+3	2E-6	6E-9						
+Mo-93	Molybdenum-93		D, see ⁹⁰Mo	4E+3	5E+3	2E-6	8E-9	5E-5	5E-4				
+Mo-93	Molybdenum-93		Y, see ⁹⁰Mo	2E+4	2E+2	8E-8	2E-10						
+Mo-93m	Molybdenum-93m		D, see ⁹⁰Mo	9E+3	2E+4	7E-6	2E-8	6E-5	6E-4				
+Mo-93m	Molybdenum-93m		Y, see ⁹⁰Mo	4E+3	1E+4	6E-6	2E-8						
+Mo-99	Molybdenum-99		D, see ⁹⁰Mo	2E+3	3E+3	1E-6	4E-9	2E-5	2E-4	LLI wall	1E+3		
+Mo-99	Molybdenum-99		Y, see ⁹⁰Mo	1E+3	1E+3	6E-7	2E-9						
+Mo-101	Molybdenum-101	2	D, see ⁹⁰Mo	4E+4	1E+5	6E-5	2E-7	7E-4	7E-3	St. wall	5E+4		
+Mo-101	Molybdenum-101	2	Y, see ⁹⁰Mo		1E+5	6E-5	2E-7						
+Tc-93	Technetium-93		D, see ⁹³ᵐTc	3E+4	7E+4	3E-5	1E-7	4E-4	4E-3				
+Tc-93	Technetium-93		W, see ⁹³ᵐTc		1E+5	4E-5	1E-7						
+Tc-93m	Technetium-93m	2	D, all compounds except those given for W	7E+4	2E+5	6E-5	2E-7	1E-3	1E-2				
+Tc-93m	Technetium-93m	2	W, oxides, hydroxides, halides, and nitrates		3E+5	1E-4	4E-7						
+Tc-94	Technetium-94		D, see ⁹³ᵐTc	9E+3	2E+4	8E-6	3E-8	1E-4	1E-3				
+Tc-94	Technetium-94		W, see ⁹³ᵐTc		2E+4	1E-5	3E-8						
+Tc-94m	Technetium-94m	2	D, see ⁹³ᵐTc	2E+4	4E+4	2E-5	6E-8	3E-4	3E-3				
+Tc-94m	Technetium-94m	2	W, see ⁹³ᵐTc		6E+4	2E-5	8E-8						
+Tc-95	Technetium-95		D, see ⁹³ᵐTc	1E+4	2E+4	9E-6	3E-8	1E-4	1E-3				
+Tc-95	Technetium-95		W, see ⁹³ᵐTc		2E+4	8E-6	3E-8						
+Tc-95m	Technetium-95m		D, see ⁹³ᵐTc	4E+3	5E+3	2E-6	8E-9	5E-5	5E-4				
+Tc-95m	Technetium-95m		W, see ⁹³ᵐTc		2E+3	8E-7	3E-9						
+Tc-96	Technetium-96		D, see ⁹³ᵐTc	2E+3	3E+3	1E-6	5E-9	3E-5	3E-4				
+Tc-96	Technetium-96		W, see ⁹³ᵐTc		2E+3	9E-7	3E-9						
+Tc-96m	Technetium-96m	2	D, see ⁹³ᵐTc	2E+5	3E+5	1E-4	4E-7	2E-3	2E-2				
+Tc-96m	Technetium-96m	2	W, see ⁹³ᵐTc		2E+5	1E-4	3E-7						
+Tc-97	Technetium-97		D, see ⁹³ᵐTc	4E+4	5E+4	2E-5	7E-8	5E-4	5E-3				
+Tc-97	Technetium-97		W, see ⁹³ᵐTc		6E+3	2E-6	8E-9						
+Tc-97m	Technetium-97m		D, see ⁹³ᵐTc	5E+3	7E+3	3E-6	1E-8	6E-5	6E-4			St. wall	7E+3
+Tc-97m	Technetium-97m		W, see ⁹³ᵐTc		1E+3	5E-7	2E-9						
+Tc-98	Technetium-98		D, see ⁹³ᵐTc	1E+3	2E+3	7E-7	2E-9	1E-5	1E-4				
+Tc-98	Technetium-98		W, see ⁹³ᵐTc		3E+2	1E-7	4E-10						
+Tc-99	Technetium-99		D, see ⁹³ᵐTc	4E+3	5E+3	2E-6	8E-9	6E-5	6E-4			St. wall	6E+3
+Tc-99	Technetium-99		W, see ⁹³ᵐTc		7E+2	3E-7	9E-10						
+Tc-99m	Technetium-99m		D, see ⁹³ᵐTc	8E+4	2E+5	6E-5	2E-7	1E-3	1E-2				
+Tc-99m	Technetium-99m		W, see ⁹³ᵐTc		2E+5	1E-4	3E-7						
+Tc-101	Technetium-101	2	D, see ⁹³ᵐTc	9E+4	3E+5	1E-4	5E-7	2E-3	2E-2	St. wall	1E+5		
+Tc-101	Technetium-101	2	W, see ⁹³ᵐTc		4E+5	2E-4	5E-7						
+Tc-104	Technetium-104	2	D, see ⁹³ᵐTc	2E+4	7E+4	3E-5	1E-7	4E-4	4E-3	St. wall	3E+4		
+Tc-104	Technetium-104	2	W, see ⁹³ᵐTc		9E+4	4E-5	1E-7						
+Ru-94	Ruthenium-94	2	D, all compounds except those given for W and Y	2E+4	4E+4	2E-5	6E-8	2E-4	2E-3				
+Ru-94	Ruthenium-94	2	W, halides		6E+4	3E-5	9E-8						
+Ru-94	Ruthenium-94	2	Y, oxides and hydroxides		6E+4	2E-5	8E-8						
+Ru-97	Ruthenium-97		D, see ⁹⁴Ru	8E+3	2E+4	8E-6	3E-8	1E-4	1E-3				
+Ru-97	Ruthenium-97		W, see ⁹⁴Ru		1E+4	5E-6	2E-8						
+Ru-97	Ruthenium-97		Y, see ⁹⁴Ru		1E+4	5E-6	2E-8						
+Ru-103	Ruthenium-103		D, see ⁹⁴Ru	2E+3	2E+3	7E-7	2E-9	3E-5	3E-4				
+Ru-103	Ruthenium-103		W, see ⁹⁴Ru		1E+3	4E-7	1E-9						
+Ru-103	Ruthenium-103		Y, see ⁹⁴Ru		6E+2	3E-7	9E-10						
+Ru-105	Ruthenium-105		D, see ⁹⁴Ru	5E+3	1E+4	6E-6	2E-8	7E-5	7E-4				
+Ru-105	Ruthenium-105		W, see ⁹⁴Ru		1E+4	6E-6	2E-8						
+Ru-105	Ruthenium-105		Y, see ⁹⁴Ru		1E+4	5E-6	2E-8						
+Ru-106	Ruthenium-106		D, see ⁹⁴Ru	2E+2	9E+1	4E-8	1E-10	3E-6	3E-5	LLI wall	2E+2		
+Ru-106	Ruthenium-106		W, see ⁹⁴Ru		5E+1	2E-8	8E-11						
+Ru-106	Ruthenium-106		Y, see ⁹⁴Ru		1E+1	5E-9	2E-11						
+Rh-99	Rhodium-99		D, see ⁹⁹ᵐRh	2E+3	3E+3	1E-6	4E-9	3E-5	3E-4				
+Rh-99	Rhodium-99		W, see ⁹⁹ᵐRh		2E+3	9E-7	3E-9						
+Rh-99	Rhodium-99		Y, see ⁹⁹ᵐRh		2E+3	8E-7	3E-9						
+Rh-99m	Rhodium-99m		D, all compounds except those given for W and Y	2E+4	6E+4	2E-5	8E-8	2E-4	2E-3				
+Rh-99m	Rhodium-99m		W, halides		8E+4	3E-5	1E-7						
+Rh-99m	Rhodium-99m		Y, oxides and hydroxides		7E+4	3E-5	9E-8						
+Rh-100	Rhodium-100		D, see ⁹⁹ᵐRh	2E+3	5E+3	2E-6	7E-9	2E-5	2E-4				
+Rh-100	Rhodium-100		W, see ⁹⁹ᵐRh		4E+3	2E-6	6E-9						
+Rh-100	Rhodium-100		Y, see ⁹⁹ᵐRh		4E+3	2E-6	5E-9						
+Rh-101	Rhodium-101		D, see ⁹⁹ᵐRh	2E+3	5E+2	2E-7	7E-10	3E-5	3E-4				
+Rh-101	Rhodium-101		W, see ⁹⁹ᵐRh		8E+2	3E-7	1E-9						
+Rh-101	Rhodium-101		Y, see ⁹⁹ᵐRh		2E+2	6E-8	2E-10						
+Rh-101m	Rhodium-101m		D, see ⁹⁹ᵐRh	6E+3	1E+4	5E-6	2E-8	8E-5	8E-4				
+Rh-101m	Rhodium-101m		W, see ⁹⁹ᵐRh		8E+3	4E-6	1E-8						
+Rh-101m	Rhodium-101m		Y, see ⁹⁹ᵐRh		8E+3	3E-6	1E-8						
+Rh-102	Rhodium-102		D, see ⁹⁹ᵐRh	6E+2	9E+1	4E-8	1E-10	8E-6	8E-5				
+Rh-102	Rhodium-102		W, see ⁹⁹ᵐRh		2E+2	7E-8	2E-10						
+Rh-102	Rhodium-102		Y, see ⁹⁹ᵐRh		6E+1	2E-8	8E-11						
+Rh-102m	Rhodium-102m		D, see ⁹⁹ᵐRh	1E+3	5E+2	2E-7	7E-10	2E-5	2E-4	LLI wall	1E+3		
+Rh-102m	Rhodium-102m		W, see ⁹⁹ᵐRh		4E+2	2E-7	5E-10						
+Rh-102m	Rhodium-102m		Y, see ⁹⁹ᵐRh		1E+2	5E-8	2E-10						
+Rh-103m	Rhodium-103m	2	D, see ⁹⁹ᵐRh	4E+5	1E+6	5E-4	2E-6	6E-3	6E-2				
+Rh-103m	Rhodium-103m	2	W, see ⁹⁹ᵐRh		1E+6	5E-4	2E-6						
+Rh-103m	Rhodium-103m	2	Y, see ⁹⁹ᵐRh		1E+6	5E-4	2E-6						
+Rh-105	Rhodium-105		D, see ⁹⁹ᵐRh	4E+3	1E+4	5E-6	2E-8	5E-5	5E-4	LLI wall	4E+3		
+Rh-105	Rhodium-105		W, see ⁹⁹ᵐRh		6E+3	3E-6	9E-9						
+Rh-105	Rhodium-105		Y, see ⁹⁹ᵐRh		6E+3	2E-6	8E-9						
+Rh-106m	Rhodium-106m		D, see ⁹⁹ᵐRh	8E+3	3E+4	1E-5	4E-8	1E-4	1E-3				
+Rh-106m	Rhodium-106m		W, see ⁹⁹ᵐRh		4E+4	2E-5	5E-8						
+Rh-106m	Rhodium-106m		Y, see ⁹⁹ᵐRh		4E+4	1E-5	5E-8						
+Rh-107	Rhodium-107	2	D, see ⁹⁹ᵐRh	7E+4	2E+5	1E-4	3E-7	1E-3	1E-2	St. wall	9E+4		
+Rh-107	Rhodium-107	2	W, see ⁹⁹ᵐRh		3E+5	1E-4	4E-7						
+Rh-107	Rhodium-107	2	Y, see ⁹⁹ᵐRh		3E+5	1E-4	3E-7						
+Pd-100	Palladium-100		D, all compounds except those given for W and Y	1E+3	1E+3	6E-7	2E-9	2E-5	2E-4				
+Pd-100	Palladium-100		W, nitrates		1E+3	5E-7	2E-9						
+Pd-100	Palladium-100		Y, oxides and hydroxides		1E+3	6E-7	2E-9						
+Pd-101	Palladium-101		D, see ¹⁰⁰Pd	1E+4	3E+4	1E-5	5E-8	2E-4	2E-3				
+Pd-101	Palladium-101		W, see ¹⁰⁰Pd		3E+4	1E-5	5E-8						
+Pd-101	Palladium-101		Y, see ¹⁰⁰Pd		3E+4	1E-5	4E-8						
+Pd-103	Palladium-103		D, see ¹⁰⁰Pd	6E+3	6E+3	3E-6	9E-9	1E-4	1E-3	LLI wall	7E+3		
+Pd-103	Palladium-103		W, see ¹⁰⁰Pd		4E+3	2E-6	6E-9						
+Pd-103	Palladium-103		Y, see ¹⁰⁰Pd		4E+3	1E-6	5E-9						
+Pd-107	Palladium-107		D, see ¹⁰⁰Pd	3E+4	2E+4	9E-6	3E-8	5E-4	5E-3	LLI wall	4E+4	Kidneys	2E+4
+Pd-107	Palladium-107		W, see ¹⁰⁰Pd		7E+3	3E-6	1E-8						
+Pd-107	Palladium-107		Y, see ¹⁰⁰Pd		4E+2	2E-7	6E-10						
+Pd-109	Palladium-109		D, see ¹⁰⁰Pd	2E+3	6E+3	3E-6	9E-9	3E-5	3E-4				
+Pd-109	Palladium-109		W, see ¹⁰⁰Pd		5E+3	2E-6	8E-9						
+Pd-109	Palladium-109		Y, see ¹⁰⁰Pd		5E+3	2E-6	6E-9						
+Ag-102	Silver-102	2	D, all compounds except those given for W and Y	5E+4	2E+5	8E-5	2E-7	9E-4	9E-3	St. wall	6E+4		
+Ag-102	Silver-102	2	W, nitrates and sulfides		2E+5	9E-5	3E-7						
+Ag-102	Silver-102	2	Y, oxides and hydroxides		2E+5	8E-5	3E-7						
+Ag-103	Silver-103	2	D, see ¹⁰²Ag	4E+4	1E+5	4E-5	1E-7	5E-4	5E-3				
+Ag-103	Silver-103	2	W, see ¹⁰²Ag		1E+5	5E-5	2E-7						
+Ag-103	Silver-103	2	Y, see ¹⁰²Ag		1E+5	5E-5	2E-7						
+Ag-104	Silver-104	2	D, see ¹⁰²Ag	2E+4	7E+4	3E-5	1E-7	3E-4	3E-3				
+Ag-104	Silver-104	2	W, see ¹⁰²Ag		1E+5	6E-5	2E-7						
+Ag-104	Silver-104	2	Y, see ¹⁰²Ag		1E+5	6E-5	2E-7						
+Ag-104m	Silver-104m	2	D, see ¹⁰²Ag	3E+4	9E+4	4E-5	1E-7	4E-4	4E-3				
+Ag-104m	Silver-104m	2	W, see ¹⁰²Ag		1E+5	5E-5	2E-7						
+Ag-104m	Silver-104m	2	Y, see ¹⁰²Ag		1E+5	5E-5	2E-7						
+Ag-105	Silver-105		D, see ¹⁰²Ag	3E+3	1E+3	4E-7	1E-9	4E-5	4E-4				
+Ag-105	Silver-105		W, see ¹⁰²Ag		2E+3	7E-7	2E-9						
+Ag-105	Silver-105		Y, see ¹⁰²Ag		2E+3	7E-7	2E-9						
+Ag-106	Silver-106	2	D, see ¹⁰²Ag	6E+4	2E+5	8E-5	3E-7	9E-4	9E-3	St. wall	6E+4		
+Ag-106	Silver-106	2	W, see ¹⁰²Ag		2E+5	9E-5	3E-7						
+Ag-106	Silver-106	2	Y, see ¹⁰²Ag		2E+5	8E-5	3E-7						
+Ag-106m	Silver-106m		D, see ¹⁰²Ag	8E+2	7E+2	3E-7	1E-9	1E-5	1E-4				
+Ag-106m	Silver-106m		W, see ¹⁰²Ag		9E+2	4E-7	1E-9						
+Ag-106m	Silver-106m		Y, see ¹⁰²Ag		9E+2	4E-7	1E-9						
+Ag-108m	Silver-108m		D, see ¹⁰²Ag	6E+2	2E+2	8E-8	3E-10	9E-6	9E-5				
+Ag-108m	Silver-108m		W, see ¹⁰²Ag		3E+2	1E-7	4E-10						
+Ag-108m	Silver-108m		Y, see ¹⁰²Ag		2E+1	1E-8	3E-11						
+Ag-110m	Silver-110m		D, see ¹⁰²Ag	5E+2	1E+2	5E-8	2E-10	6E-6	6E-5				
+Ag-110m	Silver-110m		W, see ¹⁰²Ag		2E+2	8E-8	3E-10						
+Ag-110m	Silver-110m		Y, see ¹⁰²Ag		9E+1	4E-8	1E-10						
+Ag-111	Silver-111		D, see ¹⁰²Ag	9E+2	2E+3	6E-7	2E-9	2E-5	2E-4	LLI wall	1E+3	Liver	2E+3
+Ag-111	Silver-111		W, see ¹⁰²Ag		9E+2	4E-7	1E-9						
+Ag-111	Silver-111		Y, see ¹⁰²Ag		9E+2	4E-7	1E-9						
+Ag-112	Silver-112		D, see ¹⁰²Ag	3E+3	8E+3	3E-6	1E-8	4E-5	4E-4				
+Ag-112	Silver-112		W, see ¹⁰²Ag		1E+4	4E-6	1E-8						
+Ag-112	Silver-112		Y, see ¹⁰²Ag		9E+3	4E-6	1E-8						
+Ag-115	Silver-115	2	D, see ¹⁰²Ag	3E+4	9E+4	4E-5	1E-7	4E-4	4E-3	St. wall	3E+4		
+Ag-115	Silver-115	2	W, see ¹⁰²Ag		9E+4	4E-5	1E-7						
+Ag-115	Silver-115	2	Y, see ¹⁰²Ag		8E+4	3E-5	1E-7						
+Cd-104	Cadmium-104	2	D, all compounds except those given for W and Y	2E+4	7E+4	3E-5	9E-8	3E-4	3E-3				
+Cd-104	Cadmium-104	2	W, sulfides, halides, and nitrates		1E+5	5E-5	2E-7						
+Cd-104	Cadmium-104	2	Y, oxides and hydroxides		1E+5	5E-5	2E-7						
+Cd-107	Cadmium-107		D, see ¹⁰⁴Cd	2E+4	5E+4	2E-5	8E-8	3E-4	3E-3				
+Cd-107	Cadmium-107		W, see ¹⁰⁴Cd		6E+4	2E-5	8E-8						
+Cd-107	Cadmium-107		Y, see ¹⁰⁴Cd		5E+4	2E-5	7E-8						
+Cd-109	Cadmium-109		D, see ¹⁰⁴Cd	3E+2	4E+1	1E-8	7E-11	6E-6	6E-5	Kidneys	4E+2	Kidneys	5E+1
+Cd-109	Cadmium-109		W, see ¹⁰⁴Cd		1E+2	5E-8	2E-10					Kidneys	1E+2
+Cd-109	Cadmium-109		Y, see ¹⁰⁴Cd		1E+2	5E-8	2E-10						
+Cd-113	Cadmium-113		D, see ¹⁰⁴Cd	2E+1	2E+0	9E-10	5E-12	4E-7	4E-6	Kidneys	3E+1	Kidneys	3E+0
+Cd-113	Cadmium-113		W, see ¹⁰⁴Cd		8E+0	3E-9	2E-11					Kidneys	1E+1
+Cd-113	Cadmium-113		Y, see ¹⁰⁴Cd		1E+1	6E-9	2E-11						
+Cd-113m	Cadmium-113m		D, see ¹⁰⁴Cd	2E+1	2E+0	1E-9	5E-12	5E-7	5E-6	Kidneys	4E+1	Kidneys	4E+0
+Cd-113m	Cadmium-113m		W, see ¹⁰⁴Cd		8E+0	4E-9	2E-11					Kidneys	1E+1
+Cd-113m	Cadmium-113m		Y, see ¹⁰⁴Cd		1E+1	5E-9	2E-11						
+Cd-115	Cadmium-115		D, see ¹⁰⁴Cd	9E+2	1E+3	6E-7	2E-9	1E-5	1E-4	LLI wall	1E+3		
+Cd-115	Cadmium-115		W, see ¹⁰⁴Cd		1E+3	5E-7	2E-9						
+Cd-115	Cadmium-115		Y, see ¹⁰⁴Cd		1E+3	6E-7	2E-9						
+Cd-115m	Cadmium-115m		D, see ¹⁰⁴Cd	3E+2	5E+1	2E-8	1E-10	4E-6	4E-5			Kidneys	8E+1
+Cd-115m	Cadmium-115m		W, see ¹⁰⁴Cd		1E+2	5E-8	2E-10						
+Cd-115m	Cadmium-115m		Y, see ¹⁰⁴Cd		1E+2	6E-8	2E-10						
+Cd-117	Cadmium-117		D, see ¹⁰⁴Cd	5E+3	1E+4	5E-6	2E-8	6E-5	6E-4				
+Cd-117	Cadmium-117		W, see ¹⁰⁴Cd		2E+4	7E-6	2E-8						
+Cd-117	Cadmium-117		Y, see ¹⁰⁴Cd		1E+4	6E-6	2E-8						
+Cd-117m	Cadmium-117m		D, see ¹⁰⁴Cd	5E+3	1E+4	5E-6	2E-8	6E-5	6E-4				
+Cd-117m	Cadmium-117m		W, see ¹⁰⁴Cd		2E+4	7E-6	2E-8						
+Cd-117m	Cadmium-117m		Y, see ¹⁰⁴Cd		1E+4	6E-6	2E-8						
+In-109	Indium-109		D, all compounds except those given for W	2E+4	4E+4	2E-5	6E-8	3E-4	3E-3				
+In-109	Indium-109		W, oxides, hydroxides, halides, and nitrates		6E+4	3E-5	9E-8						
+In-110	Indium-110 (4.9 h)		D, see ¹⁰⁹In	5E+3	2E+4	7E-6	2E-8	7E-5	7E-4				
+In-110	Indium-110 (4.9 h)		W, see ¹⁰⁹In		2E+4	8E-6	3E-8						
+In-110m	Indium-110 (69.1 min)	2	D, see ¹⁰⁹In	2E+4	4E+4	2E-5	6E-8	2E-4	2E-3				
+In-110m	Indium-110 (69.1 min)	2	W, see ¹⁰⁹In		6E+4	2E-5	8E-8						
+In-111	Indium-111		D, see ¹⁰⁹In	4E+3	6E+3	3E-6	9E-9	6E-5	6E-4				
+In-111	Indium-111		W, see ¹⁰⁹In		6E+3	3E-6	9E-9						
+In-112	Indium-112	2	D, see ¹⁰⁹In	2E+5	6E+5	3E-4	9E-7	2E-3	2E-2				
+In-112	Indium-112	2	W, see ¹⁰⁹In		7E+5	3E-4	1E-6						
+In-113m	Indium-113m	2	D, see ¹⁰⁹In	5E+4	1E+5	6E-5	2E-7	7E-4	7E-3				
+In-113m	Indium-113m	2	W, see ¹⁰⁹In		2E+5	8E-5	3E-7						
+In-114m	Indium-114m		D, see ¹⁰⁹In	3E+2	6E+1	3E-8	9E-11	5E-6	5E-5	LLI wall	4E+2		
+In-114m	Indium-114m		W, see ¹⁰⁹In		1E+2	4E-8	1E-10						
+In-115	Indium-115		D, see ¹⁰⁹In	4E+1	1E+0	6E-10	2E-12	5E-7	5E-6				
+In-115	Indium-115		W, see ¹⁰⁹In		5E+0	2E-9	8E-12						
+In-115m	Indium-115m		D, see ¹⁰⁹In	1E+4	4E+4	2E-5	6E-8	2E-4	2E-3				
+In-115m	Indium-115m		W, see ¹⁰⁹In		5E+4	2E-5	7E-8						
+In-116m	Indium-116m	2	D, see ¹⁰⁹In	2E+4	8E+4	3E-5	1E-7	3E-4	3E-3				
+In-116m	Indium-116m	2	W, see ¹⁰⁹In		1E+5	5E-5	2E-7						
+In-117	Indium-117	2	D, see ¹⁰⁹In	6E+4	2E+5	7E-5	2E-7	8E-4	8E-3				
+In-117	Indium-117	2	W, see ¹⁰⁹In		2E+5	9E-5	3E-7						
+In-117m	Indium-117m	2	D, see ¹⁰⁹In	1E+4	3E+4	1E-5	5E-8	2E-4	2E-3				
+In-117m	Indium-117m	2	W, see ¹⁰⁹In		4E+4	2E-5	6E-8						
+In-119m	Indium-119m	2	D, see ¹⁰⁹In	4E+4	1E+5	5E-5	2E-7	7E-4	7E-3	St. wall	5E+4		
+In-119m	Indium-119m	2	W, see ¹⁰⁹In		1E+5	6E-5	2E-7						
+Sn-110	Tin-110		D, all compounds except those given for W	4E+3	1E+4	5E-6	2E-8	5E-5	5E-4				
+Sn-110	Tin-110		W, sulfides, oxides, hydroxides, halides, nitrates, and stannic phosphate		1E+4	5E-6	2E-8						
+Sn-111	Tin-111	2	D, see ¹¹⁰Sn	7E+4	2E+5	9E-5	3E-7	1E-3	1E-2				
+Sn-111	Tin-111	2	W, see ¹¹⁰Sn		3E+5	1E-4	4E-7						
+Sn-113	Tin-113		D, see ¹¹⁰Sn	2E+3	1E+3	5E-7	2E-9	3E-5	3E-4	LLI wall	2E+3		
+Sn-113	Tin-113		W, see ¹¹⁰Sn		5E+2	2E-7	8E-10						
+Sn-117m	Tin-117m		D, see ¹¹⁰Sn	2E+3	1E+3	5E-7	3E-9	3E-5	3E-4	LLI wall	2E+3	Bone surf	2E+3
+Sn-117m	Tin-117m		W, see ¹¹⁰Sn		1E+3	6E-7	2E-9						
+Sn-119m	Tin-119m		D, see ¹¹⁰Sn	3E+3	2E+3	1E-6	3E-9	6E-5	6E-4	LLI wall	4E+3		
+Sn-119m	Tin-119m		W, see ¹¹⁰Sn		1E+3	4E-7	1E-9						
+Sn-121	Tin-121		D, see ¹¹⁰Sn	6E+3	2E+4	6E-6	2E-8	8E-5	8E-4	LLI wall	6E+3		
+Sn-121	Tin-121		W, see ¹¹⁰Sn		1E+4	5E-6	2E-8						
+Sn-121m	Tin-121m		D, see ¹¹⁰Sn	3E+3	9E+2	4E-7	1E-9	5E-5	5E-4	LLI wall	4E+3		
+Sn-121m	Tin-121m		W, see ¹¹⁰Sn		5E+2	2E-7	8E-10						
+Sn-123	Tin-123		D, see ¹¹⁰Sn	5E+2	6E+2	3E-7	9E-10	9E-6	9E-5	LLI wall	6E+2		
+Sn-123	Tin-123		W, see ¹¹⁰Sn		2E+2	7E-8	2E-10						
+Sn-123m	Tin-123m	2	D, see ¹¹⁰Sn	5E+4	1E+5	5E-5	2E-7	7E-4	7E-3				
+Sn-123m	Tin-123m	2	W, see ¹¹⁰Sn		1E+5	6E-5	2E-7						
+Sn-125	Tin-125		D, see ¹¹⁰Sn	4E+2	9E+2	4E-7	1E-9	6E-6	6E-5	LLI wall	5E+2		
+Sn-125	Tin-125		W, see ¹¹⁰Sn		4E+2	1E-7	5E-10						
+Sn-126	Tin-126		D, see ¹¹⁰Sn	3E+2	6E+1	2E-8	8E-11	4E-6	4E-5				
+Sn-126	Tin-126		W, see ¹¹⁰Sn		7E+1	3E-8	9E-11						
+Sn-127	Tin-127		D, see ¹¹⁰Sn	7E+3	2E+4	8E-6	3E-8	9E-5	9E-4				
+Sn-127	Tin-127		W, see ¹¹⁰Sn		2E+4	8E-6	3E-8						
+Sn-128	Tin-128	2	D, see ¹¹⁰Sn	9E+3	3E+4	1E-5	4E-8	1E-4	1E-3				
+Sn-128	Tin-128	2	W, see ¹¹⁰Sn		4E+4	1E-5	5E-8						
+Sb-115	Antimony-115	2	D, all compounds except those given for W	8E+4	2E+5	1E-4	3E-7	1E-3	1E-2				
+Sb-115	Antimony-115	2	W, oxides, hydroxides, halides, sulfides, sulfates, and nitrates		3E+5	1E-4	4E-7						
+Sb-116	Antimony-116	2	D, see ¹¹⁵Sb	7E+4	3E+5	1E-4	4E-7	1E-3	1E-2	St. wall	9E+4		
+Sb-116	Antimony-116	2	W, see ¹¹⁵Sb		3E+5	1E-4	5E-7						
+Sb-116m	Antimony-116m	2	D, see ¹¹⁵Sb	2E+4	7E+4	3E-5	1E-7	3E-4	3E-3				
+Sb-116m	Antimony-116m	2	W, see ¹¹⁵Sb		1E+5	6E-5	2E-7						
+Sb-117	Antimony-117		D, see ¹¹⁵Sb	7E+4	2E+5	9E-5	3E-7	9E-4	9E-3				
+Sb-117	Antimony-117		W, see ¹¹⁵Sb		3E+5	1E-4	4E-7						
+Sb-118m	Antimony-118m		D, see ¹¹⁵Sb	6E+3	2E+4	8E-6	3E-8	7E-5	7E-4				
+Sb-118m	Antimony-118m		W, see ¹¹⁵Sb	5E+3	2E+4	9E-6	3E-8						
+Sb-119	Antimony-119		D, see ¹¹⁵Sb	2E+4	5E+4	2E-5	6E-8	2E-4	2E-3				
+Sb-119	Antimony-119		W, see ¹¹⁵Sb	2E+4	3E+4	1E-5	4E-8						
+Sb-120	Antimony-120 (16 min)		D, see ¹¹⁵Sb	1E+5	4E+5	2E-4	6E-7	2E-3	2E-2	St. wall	2E+5		
+Sb-120	Antimony-120 (16 min)		W, see ¹¹⁵Sb		5E+5	2E-4	7E-7						
+Sb-120m	Antimony-120 (5.76 d)		D, see ¹¹⁵Sb	1E+3	2E+3	9E-7	3E-9	1E-5	1E-4				
+Sb-120m	Antimony-120 (5.76 d)		W, see ¹¹⁵Sb	9E+2	1E+3	5E-7	2E-9						
+Sb-122	Antimony-122		D, see ¹¹⁵Sb	8E+2	2E+3	1E-6	3E-9	1E-5	1E-4	LLI wall	8E+2		
+Sb-122	Antimony-122		W, see ¹¹⁵Sb	7E+2	1E+3	4E-7	2E-9						
+Sb-124	Antimony-124		D, see ¹¹⁵Sb	6E+2	9E+2	4E-7	1E-9	7E-6	7E-5				
+Sb-124	Antimony-124		W, see ¹¹⁵Sb	5E+2	2E+2	1E-7	3E-10						
+Sb-124m	Antimony-124m	2	D, see ¹¹⁵Sb	3E+5	8E+5	4E-4	1E-6	3E-3	3E-2				
+Sb-124m	Antimony-124m	2	W, see ¹¹⁵Sb	2E+5	6E+5	2E-4	8E-7						
+Sb-125	Antimony-125		D, see ¹¹⁵Sb	2E+3	2E+3	1E-6	3E-9	3E-5	3E-4				
+Sb-125	Antimony-125		W, see ¹¹⁵Sb		5E+2	2E-7	7E-10						
+Sb-126	Antimony-126		D, see ¹¹⁵Sb	6E+2	1E+3	5E-7	2E-9	7E-6	7E-5				
+Sb-126	Antimony-126		W, see ¹¹⁵Sb	5E+2	5E+2	2E-7	7E-10						
+Sb-126m	Antimony-126m	2	D, see ¹¹⁵Sb	5E+4	2E+5	8E-5	3E-7	9E-4	9E-3	St. wall	7E+4		
+Sb-126m	Antimony-126m	2	W, see ¹¹⁵Sb		2E+5	8E-5	3E-7						
+Sb-127	Antimony-127		D, see ¹¹⁵Sb	8E+2	2E+3	9E-7	3E-9	1E-5	1E-4	LLI wall	8E+2		
+Sb-127	Antimony-127		W, see ¹¹⁵Sb	7E+2	9E+2	4E-7	1E-9						
+Sb-128	Antimony-128 (9.01 h)		D, see ¹¹⁵Sb	1E+3	4E+3	2E-6	6E-9	2E-5	2E-4				
+Sb-128	Antimony-128 (9.01 h)		W, see ¹¹⁵Sb		3E+3	1E-6	5E-9						
+Sb-128m	Antimony-128 (10.4 min)	2	D, see ¹¹⁵Sb	8E+4	4E+5	2E-4	5E-7	1E-3	1E-2	St. wall	1E+5		
+Sb-128m	Antimony-128 (10.4 min)	2	W, see ¹¹⁵Sb		4E+5	2E-4	6E-7						
+Sb-129	Antimony-129		D, see ¹¹⁵Sb	3E+3	9E+3	4E-6	1E-8	4E-5	4E-4				
+Sb-129	Antimony-129		W, see ¹¹⁵Sb		9E+3	4E-6	1E-8						
+Sb-130	Antimony-130	2	D, see ¹¹⁵Sb	2E+4	6E+4	3E-5	9E-8	3E-4	3E-3				
+Sb-130	Antimony-130	2	W, see ¹¹⁵Sb		8E+4	3E-5	1E-7						
+Sb-131	Antimony-131	2	D, see ¹¹⁵Sb	1E+4	2E+4	1E-5	6E-8	2E-4	2E-3	Thyroid	2E+4	Thyroid	4E+4
+Sb-131	Antimony-131	2	W, see ¹¹⁵Sb		2E+4	1E-5	6E-8					Thyroid	4E+4
+Te-116	Tellurium-116		D, all compounds except those given for W	8E+3	2E+4	9E-6	3E-8	1E-4	1E-3				
+Te-116	Tellurium-116		W, oxides, hydroxides, and nitrates		3E+4	1E-5	4E-8						
+Te-121	Tellurium-121		D, see ¹¹⁶Te	3E+3	4E+3	2E-6	6E-9	4E-5	4E-4				
+Te-121	Tellurium-121		W, see ¹¹⁶Te		3E+3	1E-6	4E-9						
+Te-121m	Tellurium-121m		D, see ¹¹⁶Te	5E+2	2E+2	8E-8	5E-10	1E-5	1E-4	Bone surf	7E+2	Bone surf	4E+2
+Te-121m	Tellurium-121m		W, see ¹¹⁶Te		4E+2	2E-7	6E-10						
+Te-123	Tellurium-123		D, see ¹¹⁶Te	5E+2	2E+2	8E-8	7E-10	2E-5	2E-4	Bone surf	1E+3	Bone surf	5E+2
+Te-123	Tellurium-123		W, see ¹¹⁶Te		4E+2	2E-7	2E-9					Bone surf	1E+3
+Te-123m	Tellurium-123m		D, see ¹¹⁶Te	6E+2	2E+2	9E-8	8E-10	1E-5	1E-4	Bone surf	1E+3	Bone surf	5E+2
+Te-123m	Tellurium-123m		W, see ¹¹⁶Te		5E+2	2E-7	8E-10						
+Te-125m	Tellurium-125m		D, see ¹¹⁶Te	1E+3	4E+2	2E-7	1E-9	2E-5	2E-4	Bone surf	1E+3	Bone surf	1E+3
+Te-125m	Tellurium-125m		W, see ¹¹⁶Te		7E+2	3E-7	1E-9						
+Te-127	Tellurium-127		D, see ¹¹⁶Te	7E+3	2E+4	9E-6	3E-8	1E-4	1E-3				
+Te-127	Tellurium-127		W, see ¹¹⁶Te		2E+4	7E-6	2E-8						
+Te-127m	Tellurium-127m		D, see ¹¹⁶Te	6E+2	3E+2	1E-7	6E-10	9E-6	9E-5			Bone surf	4E+2
+Te-127m	Tellurium-127m		W, see ¹¹⁶Te		3E+2	1E-7	4E-10						
+Te-129	Tellurium-129	2	D, see ¹¹⁶Te	3E+4	6E+4	3E-5	9E-8	4E-4	4E-3				
+Te-129	Tellurium-129	2	W, see ¹¹⁶Te		7E+4	3E-5	1E-7						
+Te-129m	Tellurium-129m		D, see ¹¹⁶Te	5E+2	6E+2	3E-7	9E-10	7E-6	7E-5				
+Te-129m	Tellurium-129m		W, see ¹¹⁶Te		2E+2	1E-7	3E-10						
+Te-131	Tellurium-131	2	D, see ¹¹⁶Te	3E+3	5E+3	2E-6	2E-8	8E-5	8E-4	Thyroid	6E+3	Thyroid	1E+4
+Te-131	Tellurium-131	2	W, see ¹¹⁶Te		5E+3	2E-6	2E-8					Thyroid	1E+4
+Te-131m	Tellurium-131m		D, see ¹¹⁶Te	3E+2	4E+2	2E-7	2E-9	8E-6	8E-5	Thyroid	6E+2	Thyroid	1E+3
+Te-131m	Tellurium-131m		W, see ¹¹⁶Te		4E+2	2E-7	1E-9					Thyroid	9E+2
+Te-132	Tellurium-132		D, see ¹¹⁶Te	2E+2	2E+2	9E-8	1E-9	9E-6	9E-5	Thyroid	7E+2	Thyroid	8E+2
+Te-132	Tellurium-132		W, see ¹¹⁶Te		2E+2	9E-8	9E-10					Thyroid	6E+2
+Te-133	Tellurium-133	2	D, see ¹¹⁶Te	1E+4	2E+4	9E-6	8E-8	4E-4	4E-3	Thyroid	3E+4	Thyroid	6E+4
+Te-133	Tellurium-133	2	W, see ¹¹⁶Te		2E+4	9E-6	8E-8					Thyroid	6E+4
+Te-133m	Tellurium-133m	2	D, see ¹¹⁶Te	3E+3	5E+3	2E-6	2E-8	9E-5	9E-4	Thyroid	6E+3	Thyroid	1E+4
+Te-133m	Tellurium-133m	2	W, see ¹¹⁶Te		5E+3	2E-6	2E-8					Thyroid	1E+4
+Te-134	Tellurium-134	2	D, see ¹¹⁶Te	2E+4	2E+4	1E-5	7E-8	3E-4	3E-3	Thyroid	2E+4	Thyroid	5E+4
+Te-134	Tellurium-134	2	W, see ¹¹⁶Te		2E+4	1E-5	7E-8					Thyroid	5E+4
+I-120	Iodine-120	2	D, all compounds	4E+3	9E+3	4E-6	2E-8	1E-4	1E-3	Thyroid	8E+3	Thyroid	1E+4
+I-120m	Iodine-120m	2	D, all compounds	1E+4	2E+4	9E-6	3E-8	2E-4	2E-3	Thyroid	1E+4		
+I-121	Iodine-121		D, all compounds	1E+4	2E+4	8E-6	7E-8	4E-4	4E-3	Thyroid	3E+4	Thyroid	5E+4
+I-123	Iodine-123		D, all compounds	3E+3	6E+3	3E-6	2E-8	1E-4	1E-3	Thyroid	1E+4	Thyroid	2E+4
+I-124	Iodine-124		D, all compounds	5E+1	8E+1	3E-8	4E-10	2E-6	2E-5	Thyroid	2E+2	Thyroid	3E+2
+I-125	Iodine-125		D, all compounds	4E+1	6E+1	3E-8	3E-10	2E-6	2E-5	Thyroid	1E+2	Thyroid	2E+2
+I-126	Iodine-126		D, all compounds	2E+1	4E+1	1E-8	2E-10	1E-6	1E-5	Thyroid	7E+1	Thyroid	1E+2
+I-128	Iodine-128	2	D, all compounds	4E+4	1E+5	5E-5	2E-7	8E-4	8E-3	St. wall	6E+4		
+I-129	Iodine-129		D, all compounds	5E+0	9E+0	4E-9	4E-11	2E-7	2E-6	Thyroid	2E+1	Thyroid	3E+1
+I-130	Iodine-130		D, all compounds	4E+2	7E+2	3E-7	3E-9	2E-5	2E-4	Thyroid	1E+3	Thyroid	2E+3
+I-131	Iodine-131		D, all compounds	3E+1	5E+1	2E-8	2E-10	1E-6	1E-5	Thyroid	9E+1	Thyroid	2E+2
+I-132	Iodine-132		D, all compounds	4E+3	8E+3	3E-6	2E-8	1E-4	1E-3	Thyroid	9E+3	Thyroid	1E+4
+I-132m	Iodine-132m	2	D, all compounds	4E+3	8E+3	4E-6	3E-8	1E-4	1E-3	Thyroid	1E+4	Thyroid	2E+4
+I-133	Iodine-133		D, all compounds	1E+2	3E+2	1E-7	1E-9	7E-6	7E-5	Thyroid	5E+2	Thyroid	9E+2
+I-134	Iodine-134	2	D, all compounds	2E+4	5E+4	2E-5	6E-8	4E-4	4E-3	Thyroid	3E+4		
+I-135	Iodine-135		D, all compounds	8E+2	2E+3	7E-7	6E-9	3E-5	3E-4	Thyroid	3E+3	Thyroid	4E+3
+Xe-120	Xenon-120	2	Submersion			1E-5	4E-8						
+Xe-121	Xenon-121	2	Submersion			2E-6	1E-8						
+Xe-122	Xenon-122		Submersion			7E-5	3E-7						
+Xe-123	Xenon-123		Submersion			6E-6	3E-8						
+Xe-125	Xenon-125		Submersion			2E-5	7E-8						
+Xe-127	Xenon-127		Submersion			1E-5	6E-8						
+Xe-129m	Xenon-129m		Submersion			2E-4	9E-7						
+Xe-131m	Xenon-131m		Submersion			4E-4	2E-6						
+Xe-133	Xenon-133		Submersion			1E-4	5E-7						
+Xe-133m	Xenon-133m		Submersion			1E-4	6E-7						
+Xe-135	Xenon-135		Submersion			1E-5	7E-8						
+Xe-135m	Xenon-135m	2	Submersion			9E-6	4E-8						
+Xe-138	Xenon-138	2	Submersion			4E-6	2E-8						
+Cs-125	Cesium-125	2	D, all compounds	5E+4	1E+5	6E-5	2E-7	1E-3	1E-2	St. wall	9E+4		
+Cs-127	Cesium-127		D, all compounds	6E+4	9E+4	4E-5	1E-7	9E-4	9E-3				
+Cs-129	Cesium-129		D, all compounds	2E+4	3E+4	1E-5	5E-8	3E-4	3E-3				
+Cs-130	Cesium-130	2	D, all compounds	6E+4	2E+5	8E-5	3E-7	1E-3	1E-2	St. wall	1E+5		
+Cs-131	Cesium-131		D, all compounds	2E+4	3E+4	1E-5	4E-8	3E-4	3E-3				
+Cs-132	Cesium-132		D, all compounds	3E+3	4E+3	2E-6	6E-9	4E-5	4E-4				
+Cs-134	Cesium-134		D, all compounds	7E+1	1E+2	4E-8	2E-10	9E-7	9E-6				
+Cs-134m	Cesium-134m		D, all compounds	1E+5	1E+5	6E-5	2E-7	2E-3	2E-2	St. wall	1E+5		
+Cs-135	Cesium-135		D, all compounds	7E+2	1E+3	5E-7	2E-9	1E-5	1E-4				
+Cs-135m	Cesium-135m	2	D, all compounds	1E+5	2E+5	8E-5	3E-7	1E-3	1E-2				
+Cs-136	Cesium-136		D, all compounds	4E+2	7E+2	3E-7	9E-10	6E-6	6E-5				
+Cs-137	Cesium-137		D, all compounds	1E+2	2E+2	6E-8	2E-10	1E-6	1E-5				
+Cs-138	Cesium-138	2	D, all compounds	2E+4	6E+4	2E-5	8E-8	4E-4	4E-3	St. wall	3E+4		
+Ba-126	Barium-126	2	D, all compounds	6E+3	2E+4	6E-6	2E-8	8E-5	8E-4				
+Ba-128	Barium-128		D, all compounds	5E+2	2E+3	7E-7	2E-9	7E-6	7E-5				
+Ba-131	Barium-131		D, all compounds	3E+3	8E+3	3E-6	1E-8	4E-5	4E-4				
+Ba-131m	Barium-131m	2	D, all compounds	4E+5	1E+6	6E-4	2E-6	7E-3	7E-2	St. wall	5E+5		
+Ba-133	Barium-133		D, all compounds	2E+3	7E+2	3E-7	9E-10	2E-5	2E-4				
+Ba-133m	Barium-133m		D, all compounds	2E+3	9E+3	4E-6	1E-8	4E-5	4E-4	LLI wall	3E+3		
+Ba-135m	Barium-135m		D, all compounds	3E+3	1E+4	5E-6	2E-8	4E-5	4E-4				
+Ba-139	Barium-139	2	D, all compounds	1E+4	3E+4	1E-5	4E-8	2E-4	2E-3				
+Ba-140	Barium-140		D, all compounds	5E+2	1E+3	6E-7	2E-9	8E-6	8E-5	LLI wall	6E+2		
+Ba-141	Barium-141	2	D, all compounds	2E+4	7E+4	3E-5	1E-7	3E-4	3E-3				
+Ba-142	Barium-142	2	D, all compounds	5E+4	1E+5	6E-5	2E-7	7E-4	7E-3				
+La-131	Lanthanum-131	2	D, all compounds except those given for W	5E+4	1E+5	5E-5	2E-7	6E-4	6E-3				
+La-131	Lanthanum-131	2	W, oxides and hydroxides		2E+5	7E-5	2E-7						
+La-132	Lanthanum-132		D, see ¹³¹La	3E+3	1E+4	4E-6	1E-8	4E-5	4E-4				
+La-132	Lanthanum-132		W, see ¹³¹La		1E+4	5E-6	2E-8						
+La-135	Lanthanum-135		D, see ¹³¹La	4E+4	1E+5	4E-5	1E-7	5E-4	5E-3				
+La-135	Lanthanum-135		W, see ¹³¹La		9E+4	4E-5	1E-7						
+La-137	Lanthanum-137		D, see ¹³¹La	1E+4	6E+1	3E-8	1E-10	2E-4	2E-3			Liver	7E+1
+La-137	Lanthanum-137		W, see ¹³¹La		3E+2	1E-7	4E-10					Liver	3E+2
+La-138	Lanthanum-138		D, see ¹³¹La	9E+2	4E+0	1E-9	5E-12	1E-5	1E-4				
+La-138	Lanthanum-138		W, see ¹³¹La		1E+1	6E-9	2E-11						
+La-140	Lanthanum-140		D, see ¹³¹La	6E+2	1E+3	6E-7	2E-9	9E-6	9E-5				
+La-140	Lanthanum-140		W, see ¹³¹La		1E+3	5E-7	2E-9						
+La-141	Lanthanum-141		D, see ¹³¹La	4E+3	9E+3	4E-6	1E-8	5E-5	5E-4				
+La-141	Lanthanum-141		W, see ¹³¹La		1E+4	5E-6	2E-8						
+La-142	Lanthanum-142	2	D, see ¹³¹La	8E+3	2E+4	9E-6	3E-8	1E-4	1E-3				
+La-142	Lanthanum-142	2	W, see ¹³¹La		3E+4	1E-5	5E-8						
+La-143	Lanthanum-143	2	D, see ¹³¹La	4E+4	1E+5	4E-5	1E-7	5E-4	5E-3	St. wall	4E+4		
+La-143	Lanthanum-143	2	W, see ¹³¹La		9E+4	4E-5	1E-7						
+Ce-134	Cerium-134		W, all compounds except those given for Y	5E+2	7E+2	3E-7	1E-9	8E-6	8E-5	LLI wall	6E+2		
+Ce-134	Cerium-134		Y, oxides, hydroxides, and fluorides		7E+2	3E-7	9E-10						
+Ce-135	Cerium-135		W, see ¹³⁴Ce	2E+3	4E+3	2E-6	5E-9	2E-5	2E-4				
+Ce-135	Cerium-135		Y, see ¹³⁴Ce		4E+3	1E-6	5E-9						
+Ce-137	Cerium-137		W, see ¹³⁴Ce	5E+4	1E+5	6E-5	2E-7	7E-4	7E-3				
+Ce-137	Cerium-137		Y, see ¹³⁴Ce		1E+5	5E-5	2E-7						
+Ce-137m	Cerium-137m		W, see ¹³⁴Ce	2E+3	4E+3	2E-6	6E-9	3E-5	3E-4	LLI wall	2E+3		
+Ce-137m	Cerium-137m		Y, see ¹³⁴Ce		4E+3	2E-6	5E-9						
+Ce-139	Cerium-139		W, see ¹³⁴Ce	5E+3	8E+2	3E-7	1E-9	7E-5	7E-4				
+Ce-139	Cerium-139		Y, see ¹³⁴Ce		7E+2	3E-7	9E-10						
+Ce-141	Cerium-141		W, see ¹³⁴Ce	2E+3	7E+2	3E-7	1E-9	3E-5	3E-4	LLI wall	2E+3		
+Ce-141	Cerium-141		Y, see ¹³⁴Ce		6E+2	2E-7	8E-10						
+Ce-143	Cerium-143		W, see ¹³⁴Ce	1E+3	2E+3	8E-7	3E-9	2E-5	2E-4	LLI wall	1E+3		
+Ce-143	Cerium-143		Y, see ¹³⁴Ce		2E+3	7E-7	2E-9						
+Ce-144	Cerium-144		W, see ¹³⁴Ce	2E+2	3E+1	1E-8	4E-11	3E-6	3E-5	LLI wall	3E+2		
+Ce-144	Cerium-144		Y, see ¹³⁴Ce		1E+1	6E-9	2E-11						
+Pr-136	Praseodymium-136	2	W, all compounds except those given for Y	5E+4	2E+5	1E-4	3E-7	1E-3	1E-2	St. wall	7E+4		
+Pr-136	Praseodymium-136	2	Y, oxides, hydroxides, carbides, and fluorides		2E+5	9E-5	3E-7						
+Pr-137	Praseodymium-137	2	W, see ¹³⁶Pr	4E+4	2E+5	6E-5	2E-7	5E-4	5E-3				
+Pr-137	Praseodymium-137	2	Y, see ¹³⁶Pr		1E+5	6E-5	2E-7						
+Pr-138m	Praseodymium-138m		W, see ¹³⁶Pr	1E+4	5E+4	2E-5	8E-8	1E-4	1E-3				
+Pr-138m	Praseodymium-138m		Y, see ¹³⁶Pr		4E+4	2E-5	6E-8						
+Pr-139	Praseodymium-139		W, see ¹³⁶Pr	4E+4	1E+5	5E-5	2E-7	6E-4	6E-3				
+Pr-139	Praseodymium-139		Y, see ¹³⁶Pr		1E+5	5E-5	2E-7						
+Pr-142	Praseodymium-142		W, see ¹³⁶Pr	1E+3	2E+3	9E-7	3E-9	1E-5	1E-4				
+Pr-142	Praseodymium-142		Y, see ¹³⁶Pr		2E+3	8E-7	3E-9						
+Pr-142m	Praseodymium-142m	2	W, see ¹³⁶Pr	8E+4	2E+5	7E-5	2E-7	1E-3	1E-2				
+Pr-142m	Praseodymium-142m	2	Y, see ¹³⁶Pr		1E+5	6E-5	2E-7						
+Pr-143	Praseodymium-143		W, see ¹³⁶Pr	9E+2	8E+2	3E-7	1E-9	2E-5	2E-4	LLI wall	1E+3		
+Pr-143	Praseodymium-143		Y, see ¹³⁶Pr		7E+2	3E-7	9E-10						
+Pr-144	Praseodymium-144	2	W, see ¹³⁶Pr	3E+4	1E+5	5E-5	2E-7	6E-4	6E-3	St. wall	4E+4		
+Pr-144	Praseodymium-144	2	Y, see ¹³⁶Pr		1E+5	5E-5	2E-7						
+Pr-145	Praseodymium-145		W, see ¹³⁶Pr	3E+3	9E+3	4E-6	1E-8	4E-5	4E-4				
+Pr-145	Praseodymium-145		Y, see ¹³⁶Pr		8E+3	3E-6	1E-8						
+Pr-147	Praseodymium-147	2	W, see ¹³⁶Pr	5E+4	2E+5	8E-5	3E-7	1E-3	1E-2	St. wall	8E+4		
+Pr-147	Praseodymium-147	2	Y, see ¹³⁶Pr		2E+5	8E-5	3E-7						
+Nd-136	Neodymium-136	2	W, all compounds except those given for Y	1E+4	6E+4	2E-5	8E-8	2E-4	2E-3				
+Nd-136	Neodymium-136	2	Y, oxides, hydroxides, carbides, and fluorides		5E+4	2E-5	8E-8						
+Nd-138	Neodymium-138		W, see ¹³⁶Nd	2E+3	6E+3	3E-6	9E-9	3E-5	3E-4				
+Nd-138	Neodymium-138		Y, see ¹³⁶Nd		5E+3	2E-6	7E-9						
+Nd-139	Neodymium-139	2	W, see ¹³⁶Nd	9E+4	3E+5	1E-4	5E-7	1E-3	1E-2				
+Nd-139	Neodymium-139	2	Y, see ¹³⁶Nd		3E+5	1E-4	4E-7						
+Nd-139m	Neodymium-139m		W, see ¹³⁶Nd	5E+3	2E+4	7E-6	2E-8	7E-5	7E-4				
+Nd-139m	Neodymium-139m		Y, see ¹³⁶Nd		1E+4	6E-6	2E-8						
+Nd-141	Neodymium-141		W, see ¹³⁶Nd	2E+5	7E+5	3E-4	1E-6	2E-3	2E-2				
+Nd-141	Neodymium-141		Y, see ¹³⁶Nd		6E+5	3E-4	9E-7						
+Nd-147	Neodymium-147		W, see ¹³⁶Nd	1E+3	9E+2	4E-7	1E-9	2E-5	2E-4	LLI wall	1E+3		
+Nd-147	Neodymium-147		Y, see ¹³⁶Nd		8E+2	4E-7	1E-9						
+Nd-149	Neodymium-149	2	W, see ¹³⁶Nd	1E+4	3E+4	1E-5	4E-8	1E-4	1E-3				
+Nd-149	Neodymium-149	2	Y, see ¹³⁶Nd		2E+4	1E-5	3E-8						
+Nd-151	Neodymium-151	2	W, see ¹³⁶Nd	7E+4	2E+5	8E-5	3E-7	9E-4	9E-3				
+Nd-151	Neodymium-151	2	Y, see ¹³⁶Nd		2E+5	8E-5	3E-7						
+Pm-141	Promethium-141	2	W, all compounds except those given for Y	5E+4	2E+5	8E-5	3E-7	8E-4	8E-3	St. wall	6E+4		
+Pm-141	Promethium-141	2	Y, oxides, hydroxides, carbides, and fluorides		2E+5	7E-5	2E-7						
+Pm-143	Promethium-143		W, see ¹⁴¹Pm	5E+3	6E+2	2E-7	8E-10	7E-5	7E-4				
+Pm-143	Promethium-143		Y, see ¹⁴¹Pm		7E+2	3E-7	1E-9						
+Pm-144	Promethium-144		W, see ¹⁴¹Pm	1E+3	1E+2	5E-8	2E-10	2E-5	2E-4				
+Pm-144	Promethium-144		Y, see ¹⁴¹Pm		1E+2	5E-8	2E-10						
+Pm-145	Promethium-145		W, see ¹⁴¹Pm	1E+4	2E+2	7E-8	3E-10	1E-4	1E-3			Bone surf	2E+2
+Pm-145	Promethium-145		Y, see ¹⁴¹Pm		2E+2	8E-8	3E-10						
+Pm-146	Promethium-146		W, see ¹⁴¹Pm	2E+3	5E+1	2E-8	7E-11	2E-5	2E-4				
+Pm-146	Promethium-146		Y, see ¹⁴¹Pm		4E+1	2E-8	6E-11						
+Pm-147	Promethium-147		W, see ¹⁴¹Pm	4E+3	1E+2	5E-8	3E-10	7E-5	7E-4	LLI wall	5E+3	Bone surf	2E+2
+Pm-147	Promethium-147		Y, see ¹⁴¹Pm		1E+2	6E-8	2E-10						
+Pm-148	Promethium-148		W, see ¹⁴¹Pm	4E+2	5E+2	2E-7	8E-10	7E-6	7E-5	LLI wall	5E+2		
+Pm-148	Promethium-148		Y, see ¹⁴¹Pm		5E+2	2E-7	7E-10						
+Pm-148m	Promethium-148m		W, see ¹⁴¹Pm	7E+2	3E+2	1E-7	4E-10	1E-5	1E-4				
+Pm-148m	Promethium-148m		Y, see ¹⁴¹Pm		3E+2	1E-7	5E-10						
+Pm-149	Promethium-149		W, see ¹⁴¹Pm	1E+3	2E+3	8E-7	3E-9	2E-5	2E-4	LLI wall	1E+3		
+Pm-149	Promethium-149		Y, see ¹⁴¹Pm		2E+3	8E-7	2E-9						
+Pm-150	Promethium-150		W, see ¹⁴¹Pm	5E+3	2E+4	8E-6	3E-8	7E-5	7E-4				
+Pm-150	Promethium-150		Y, see ¹⁴¹Pm		2E+4	7E-6	2E-8						
+Pm-151	Promethium-151		W, see ¹⁴¹Pm	2E+3	4E+3	1E-6	5E-9	2E-5	2E-4				
+Pm-151	Promethium-151		Y, see ¹⁴¹Pm		3E+3	1E-6	4E-9						
+Sm-141	Samarium-141	2	W, all compounds	5E+4	2E+5	8E-5	2E-7	8E-4	8E-3	St. wall	6E+4		
+Sm-141m	Samarium-141m	2	W, all compounds	3E+4	1E+5	4E-5	1E-7	4E-4	4E-3				
+Sm-142	Samarium-142	2	W, all compounds	8E+3	3E+4	1E-5	4E-8	1E-4	1E-3				
+Sm-145	Samarium-145		W, all compounds	6E+3	5E+2	2E-7	7E-10	8E-5	8E-4				
+Sm-146	Samarium-146		W, all compounds	1E+1	4E-2	1E-11	9E-14	3E-7	3E-6	Bone surf	3E+1	Bone surf	6E-2
+Sm-147	Samarium-147		W, all compounds	2E+1	4E-2	2E-11	1E-13	4E-7	4E-6	Bone surf	3E+1	Bone surf	7E-2
+Sm-151	Samarium-151		W, all compounds	1E+4	1E+2	4E-8	2E-10	2E-4	2E-3	LLI wall	1E+4	Bone surf	2E+2
+Sm-153	Samarium-153		W, all compounds	2E+3	3E+3	1E-6	4E-9	3E-5	3E-4	LLI wall	2E+3		
+Sm-155	Samarium-155	2	W, all compounds	6E+4	2E+5	9E-5	3E-7	1E-3	1E-2	St. wall	8E+4		
+Sm-156	Samarium-156		W, all compounds	5E+3	9E+3	4E-6	1E-8	7E-5	7E-4				
+Eu-145	Europium-145		W, all compounds	2E+3	2E+3	8E-7	3E-9	2E-5	2E-4				
+Eu-146	Europium-146		W, all compounds	1E+3	1E+3	5E-7	2E-9	1E-5	1E-4				
+Eu-147	Europium-147		W, all compounds	3E+3	2E+3	7E-7	2E-9	4E-5	4E-4				
+Eu-148	Europium-148		W, all compounds	1E+3	4E+2	1E-7	5E-10	1E-5	1E-4				
+Eu-149	Europium-149		W, all compounds	1E+4	3E+3	1E-6	4E-9	2E-4	2E-3				
+Eu-150	Europium-150 (34.2 y)		W, all compounds	8E+2	2E+1	8E-9	3E-11	1E-5	1E-4				
+Eu-150m	Europium-150 (12.62 h)		W, all compounds	3E+3	8E+3	4E-6	1E-8	4E-5	4E-4				
+Eu-152	Europium-152		W, all compounds	8E+2	2E+1	1E-8	3E-11	1E-5	1E-4				
+Eu-152m	Europium-152m		W, all compounds	3E+3	6E+3	3E-6	9E-9	4E-5	4E-4				
+Eu-154	Europium-154		W, all compounds	5E+2	2E+1	8E-9	3E-11	7E-6	7E-5				
+Eu-155	Europium-155		W, all compounds	4E+3	9E+1	4E-8	2E-10	5E-5	5E-4			Bone surf	1E+2
+Eu-156	Europium-156		W, all compounds	6E+2	5E+2	2E-7	6E-10	8E-6	8E-5				
+Eu-157	Europium-157		W, all compounds	2E+3	5E+3	2E-6	7E-9	3E-5	3E-4				
+Eu-158	Europium-158	2	W, all compounds	2E+4	6E+4	2E-5	8E-8	3E-4	3E-3				
+Gd-145	Gadolinium-145	2	D, all compounds except those given for W	5E+4	2E+5	6E-5	2E-7	6E-4	6E-3	St. wall	5E+4		
+Gd-145	Gadolinium-145	2	W, oxides, hydroxides, and fluorides		2E+5	7E-5	2E-7						
+Gd-146	Gadolinium-146		D, see ¹⁴⁵Gd	1E+3	1E+2	5E-8	2E-10	2E-5	2E-4				
+Gd-146	Gadolinium-146		W, see ¹⁴⁵Gd		3E+2	1E-7	4E-10						
+Gd-147	Gadolinium-147		D, see ¹⁴⁵Gd	2E+3	4E+3	2E-6	6E-9	3E-5	3E-4				
+Gd-147	Gadolinium-147		W, see ¹⁴⁵Gd		4E+3	1E-6	5E-9						
+Gd-148	Gadolinium-148		D, see ¹⁴⁵Gd	1E+1	8E-3	3E-12	2E-14	3E-7	3E-6	Bone surf	2E+1	Bone surf	2E-2
+Gd-148	Gadolinium-148		W, see ¹⁴⁵Gd		3E-2	1E-11	8E-14					Bone surf	6E-2
+Gd-149	Gadolinium-149		D, see ¹⁴⁵Gd	3E+3	2E+3	9E-7	3E-9	4E-5	4E-4				
+Gd-149	Gadolinium-149		W, see ¹⁴⁵Gd		2E+3	1E-6	3E-9						
+Gd-151	Gadolinium-151		D, see ¹⁴⁵Gd	6E+3	4E+2	2E-7	9E-10	9E-5	9E-4			Bone surf	6E+2
+Gd-151	Gadolinium-151		W, see ¹⁴⁵Gd		1E+3	5E-7	2E-9						
+Gd-152	Gadolinium-152		D, see ¹⁴⁵Gd	2E+1	1E-2	4E-12	3E-14	4E-7	4E-6	Bone surf	3E+1	Bone surf	2E-2
+Gd-152	Gadolinium-152		W, see ¹⁴⁵Gd		4E-2	2E-11	1E-13					Bone surf	8E-2
+Gd-153	Gadolinium-153		D, see ¹⁴⁵Gd	5E+3	1E+2	6E-8	3E-10	6E-5	6E-4			Bone surf	2E+2
+Gd-153	Gadolinium-153		W, see ¹⁴⁵Gd		6E+2	2E-7	8E-10						
+Gd-159	Gadolinium-159		D, see ¹⁴⁵Gd	3E+3	8E+3	3E-6	1E-8	4E-5	4E-4				
+Gd-159	Gadolinium-159		W, see ¹⁴⁵Gd		6E+3	2E-6	8E-9						
+Tb-147	Terbium-147	2	W, all compounds	9E+3	3E+4	1E-5	5E-8	1E-4	1E-3				
+Tb-149	Terbium-149		W, all compounds	5E+3	7E+2	3E-7	1E-9	7E-5	7E-4				
+Tb-150	Terbium-150		W, all compounds	5E+3	2E+4	9E-6	3E-8	7E-5	7E-4				
+Tb-151	Terbium-151		W, all compounds	4E+3	9E+3	4E-6	1E-8	5E-5	5E-4				
+Tb-153	Terbium-153		W, all compounds	5E+3	7E+3	3E-6	1E-8	7E-5	7E-4				
+Tb-154	Terbium-154		W, all compounds	2E+3	4E+3	2E-6	6E-9	2E-5	2E-4				
+Tb-155	Terbium-155		W, all compounds	6E+3	8E+3	3E-6	1E-8	8E-5	8E-4				
+Tb-156	Terbium-156		W, all compounds	1E+3	1E+3	6E-7	2E-9	1E-5	1E-4				
+Tb-156m	Terbium-156m (24.4 h)		W, all compounds	7E+3	8E+3	3E-6	1E-8	1E-4	1E-3				
+Tb-156n	Terbium-156m (5.0 h)		W, all compounds	2E+4	3E+4	1E-5	4E-8	2E-4	2E-3				
+Tb-157	Terbium-157		W, all compounds	5E+4	3E+2	1E-7	8E-10	7E-4	7E-3	LLI wall	5E+4	Bone surf	6E+2
+Tb-158	Terbium-158		W, all compounds	1E+3	2E+1	8E-9	3E-11	2E-5	2E-4				
+Tb-160	Terbium-160		W, all compounds	8E+2	2E+2	9E-8	3E-10	1E-5	1E-4				
+Tb-161	Terbium-161		W, all compounds	2E+3	2E+3	7E-7	2E-9	3E-5	3E-4	LLI wall	2E+3		
+Dy-155	Dysprosium-155		W, all compounds	9E+3	3E+4	1E-5	4E-8	1E-4	1E-3				
+Dy-157	Dysprosium-157		W, all compounds	2E+4	6E+4	3E-5	9E-8	3E-4	3E-3				
+Dy-159	Dysprosium-159		W, all compounds	1E+4	2E+3	1E-6	3E-9	2E-4	2E-3				
+Dy-165	Dysprosium-165		W, all compounds	1E+4	5E+4	2E-5	6E-8	2E-4	2E-3				
+Dy-166	Dysprosium-166		W, all compounds	6E+2	7E+2	3E-7	1E-9	1E-5	1E-4	LLI wall	8E+2		
+Ho-155	Holmium-155	2	W, all compounds	4E+4	2E+5	6E-5	2E-7	6E-4	6E-3				
+Ho-157	Holmium-157	2	W, all compounds	3E+5	1E+6	6E-4	2E-6	4E-3	4E-2				
+Ho-159	Holmium-159	2	W, all compounds	2E+5	1E+6	4E-4	1E-6	3E-3	3E-2				
+Ho-161	Holmium-161		W, all compounds	1E+5	4E+5	2E-4	6E-7	1E-3	1E-2				
+Ho-162	Holmium-162	2	W, all compounds	5E+5	2E+6	1E-3	3E-6	1E-2	1E-1	St. wall	8E+5		
+Ho-162m	Holmium-162m	2	W, all compounds	5E+4	3E+5	1E-4	4E-7	7E-4	7E-3				
+Ho-164	Holmium-164	2	W, all compounds	2E+5	6E+5	3E-4	9E-7	3E-3	3E-2	St. wall	2E+5		
+Ho-164m	Holmium-164m	2	W, all compounds	1E+5	3E+5	1E-4	4E-7	1E-3	1E-2				
+Ho-166	Holmium-166		W, all compounds	9E+2	2E+3	7E-7	2E-9	1E-5	1E-4	LLI wall	9E+2		
+Ho-166m	Holmium-166m		W, all compounds	6E+2	7E+0	3E-9	9E-12	9E-6	9E-5				
+Ho-167	Holmium-167		W, all compounds	2E+4	6E+4	2E-5	8E-8	2E-4	2E-3				
+Er-161	Erbium-161		W, all compounds	2E+4	6E+4	3E-5	9E-8	2E-4	2E-3				
+Er-165	Erbium-165		W, all compounds	6E+4	2E+5	8E-5	3E-7	9E-4	9E-3				
+Er-169	Erbium-169		W, all compounds	3E+3	3E+3	1E-6	4E-9	5E-5	5E-4	LLI wall	4E+3		
+Er-171	Erbium-171		W, all compounds	4E+3	1E+4	4E-6	1E-8	5E-5	5E-4				
+Er-172	Erbium-172		W, all compounds	1E+3	1E+3	6E-7	2E-9	2E-5	2E-4	LLI wall	1E+3		
+Tm-162	Thulium-162	2	W, all compounds	7E+4	3E+5	1E-4	4E-7	1E-3	1E-2	St. wall	7E+4		
+Tm-166	Thulium-166		W, all compounds	4E+3	1E+4	6E-6	2E-8	6E-5	6E-4				
+Tm-167	Thulium-167		W, all compounds	2E+3	2E+3	8E-7	3E-9	3E-5	3E-4	LLI wall	2E+3		
+Tm-170	Thulium-170		W, all compounds	8E+2	2E+2	9E-8	3E-10	1E-5	1E-4	LLI wall	1E+3		
+Tm-171	Thulium-171		W, all compounds	1E+4	3E+2	1E-7	8E-10	2E-4	2E-3	LLI wall	1E+4	Bone surf	6E+2
+Tm-172	Thulium-172		W, all compounds	7E+2	1E+3	5E-7	2E-9	1E-5	1E-4	LLI wall	8E+2		
+Tm-173	Thulium-173		W, all compounds	4E+3	1E+4	5E-6	2E-8	6E-5	6E-4				
+Tm-175	Thulium-175	2	W, all compounds	7E+4	3E+5	1E-4	4E-7	1E-3	1E-2	St. wall	9E+4		
+Yb-162	Ytterbium-162	2	W, all compounds except those given for Y	7E+4	3E+5	1E-4	4E-7	1E-3	1E-2				
+Yb-162	Ytterbium-162	2	Y, oxides, hydroxides, and fluorides		3E+5	1E-4	4E-7						
+Yb-166	Ytterbium-166		W, see ¹⁶²Yb	1E+3	2E+3	8E-7	3E-9	2E-5	2E-4				
+Yb-166	Ytterbium-166		Y, see ¹⁶²Yb		2E+3	8E-7	3E-9						
+Yb-167	Ytterbium-167	2	W, see ¹⁶²Yb	3E+5	8E+5	3E-4	1E-6	4E-3	4E-2				
+Yb-167	Ytterbium-167	2	Y, see ¹⁶²Yb		7E+5	3E-4	1E-6						
+Yb-169	Ytterbium-169		W, see ¹⁶²Yb	2E+3	8E+2	4E-7	1E-9	2E-5	2E-4				
+Yb-169	Ytterbium-169		Y, see ¹⁶²Yb		7E+2	3E-7	1E-9						
+Yb-175	Ytterbium-175		W, see ¹⁶²Yb	3E+3	4E+3	1E-6	5E-9	4E-5	4E-4	LLI wall	3E+3		
+Yb-175	Ytterbium-175		Y, see ¹⁶²Yb		3E+3	1E-6	5E-9						
+Yb-177	Ytterbium-177	2	W, see ¹⁶²Yb	2E+4	5E+4	2E-5	7E-8	2E-4	2E-3				
+Yb-177	Ytterbium-177	2	Y, see ¹⁶²Yb		5E+4	2E-5	6E-8						
+Yb-178	Ytterbium-178	2	W, see ¹⁶²Yb	1E+4	4E+4	2E-5	6E-8	2E-4	2E-3				
+Yb-178	Ytterbium-178	2	Y, see ¹⁶²Yb		4E+4	2E-5	5E-8						
+Lu-169	Lutetium-169		W, all compounds except those given for Y	3E+3	4E+3	2E-6	6E-9	3E-5	3E-4				
+Lu-169	Lutetium-169		Y, oxides, hydroxides, and fluorides		4E+3	2E-6	6E-9						
+Lu-170	Lutetium-170		W, see ¹⁶⁹Lu	1E+3	2E+3	9E-7	3E-9	2E-5	2E-4				
+Lu-170	Lutetium-170		Y, see ¹⁶⁹Lu		2E+3	8E-7	3E-9						
+Lu-171	Lutetium-171		W, see ¹⁶⁹Lu	2E+3	2E+3	8E-7	3E-9	3E-5	3E-4				
+Lu-171	Lutetium-171		Y, see ¹⁶⁹Lu		2E+3	8E-7	3E-9						
+Lu-172	Lutetium-172		W, see ¹⁶⁹Lu	1E+3	1E+3	5E-7	2E-9	1E-5	1E-4				
+Lu-172	Lutetium-172		Y, see ¹⁶⁹Lu		1E+3	5E-7	2E-9						
+Lu-173	Lutetium-173		W, see ¹⁶⁹Lu	5E+3	3E+2	1E-7	6E-10	7E-5	7E-4			Bone surf	5E+2
+Lu-173	Lutetium-173		Y, see ¹⁶⁹Lu		3E+2	1E-7	4E-10						
+Lu-174	Lutetium-174		W, see ¹⁶⁹Lu	5E+3	1E+2	5E-8	3E-10	7E-5	7E-4			Bone surf	2E+2
+Lu-174	Lutetium-174		Y, see ¹⁶⁹Lu		2E+2	6E-8	2E-10						
+Lu-174m	Lutetium-174m		W, see ¹⁶⁹Lu	2E+3	2E+2	1E-7	5E-10	4E-5	4E-4	LLI wall	3E+3	Bone surf	3E+2
+Lu-174m	Lutetium-174m		Y, see ¹⁶⁹Lu		2E+2	9E-8	3E-10						
+Lu-176	Lutetium-176		W, see ¹⁶⁹Lu	7E+2	5E+0	2E-9	2E-11	1E-5	1E-4			Bone surf	1E+1
+Lu-176	Lutetium-176		Y, see ¹⁶⁹Lu		8E+0	3E-9	1E-11						
+Lu-176m	Lutetium-176m		W, see ¹⁶⁹Lu	8E+3	3E+4	1E-5	3E-8	1E-4	1E-3				
+Lu-176m	Lutetium-176m		Y, see ¹⁶⁹Lu		2E+4	9E-6	3E-8						
+Lu-177	Lutetium-177		W, see ¹⁶⁹Lu	2E+3	2E+3	9E-7	3E-9	4E-5	4E-4	LLI wall	3E+3		
+Lu-177	Lutetium-177		Y, see ¹⁶⁹Lu		2E+3	9E-7	3E-9						
+Lu-177m	Lutetium-177m		W, see ¹⁶⁹Lu	7E+2	1E+2	5E-8	2E-10	1E-5	1E-4			Bone surf	1E+2
+Lu-177m	Lutetium-177m		Y, see ¹⁶⁹Lu		8E+1	3E-8	1E-10						
+Lu-178	Lutetium-178	2	W, see ¹⁶⁹Lu	4E+4	1E+5	5E-5	2E-7	6E-4	6E-3	St. wall	4E+4		
+Lu-178	Lutetium-178	2	Y, see ¹⁶⁹Lu		1E+5	5E-5	2E-7						
+Lu-178m	Lutetium-178m	2	W, see ¹⁶⁹Lu	5E+4	2E+5	8E-5	3E-7	8E-4	8E-3	St. wall	6E+4		
+Lu-178m	Lutetium-178m	2	Y, see ¹⁶⁹Lu		2E+5	7E-5	2E-7						
+Lu-179	Lutetium-179		W, see ¹⁶⁹Lu	6E+3	2E+4	8E-6	3E-8	9E-5	9E-4				
+Lu-179	Lutetium-179		Y, see ¹⁶⁹Lu		2E+4	6E-6	3E-8						
+Hf-170	Hafnium-170		D, all compounds except those given for W	3E+3	6E+3	2E-6	8E-9	4E-5	4E-4				
+Hf-170	Hafnium-170		W, oxides, hydroxides, carbides, and nitrates		5E+3	2E-6	6E-9						
+Hf-172	Hafnium-172		D, see ¹⁷⁰Hf	1E+3	9E+0	4E-9	3E-11	2E-5	2E-4			Bone surf	2E+1
+Hf-172	Hafnium-172		W, see ¹⁷⁰Hf		4E+1	2E-8	8E-11					Bone surf	6E+1
+Hf-173	Hafnium-173		D, see ¹⁷⁰Hf	5E+3	1E+4	5E-6	2E-8	7E-5	7E-4				
+Hf-173	Hafnium-173		W, see ¹⁷⁰Hf		1E+4	5E-6	2E-8						
+Hf-175	Hafnium-175		D, see ¹⁷⁰Hf	3E+3	9E+2	4E-7	1E-9	4E-5	4E-4			Bone surf	1E+3
+Hf-175	Hafnium-175		W, see ¹⁷⁰Hf		1E+3	5E-7	2E-9						
+Hf-177m	Hafnium-177m	2	D, see ¹⁷⁰Hf	2E+4	6E+4	2E-5	8E-8	3E-4	3E-3				
+Hf-177m	Hafnium-177m	2	W, see ¹⁷⁰Hf		9E+4	4E-5	1E-7						
+Hf-178m	Hafnium-178m		D, see ¹⁷⁰Hf	3E+2	1E+0	5E-10	3E-12	3E-6	3E-5			Bone surf	2E+0
+Hf-178m	Hafnium-178m		W, see ¹⁷⁰Hf		5E+0	2E-9	1E-11					Bone surf	9E+0
+Hf-179m	Hafnium-179m		D, see ¹⁷⁰Hf	1E+3	3E+2	1E-7	8E-10	1E-5	1E-4			Bone surf	6E+2
+Hf-179m	Hafnium-179m		W, see ¹⁷⁰Hf		6E+2	3E-7	8E-10						
+Hf-180m	Hafnium-180m		D, see ¹⁷⁰Hf	7E+3	2E+4	9E-6	3E-8	1E-4	1E-3				
+Hf-180m	Hafnium-180m		W, see ¹⁷⁰Hf		3E+4	1E-5	4E-8						
+Hf-181	Hafnium-181		D, see ¹⁷⁰Hf	1E+3	2E+2	7E-8	6E-10	2E-5	2E-4			Bone surf	4E+2
+Hf-181	Hafnium-181		W, see ¹⁷⁰Hf		4E+2	2E-7	6E-10						
+Hf-182	Hafnium-182		D, see ¹⁷⁰Hf	2E+2	8E-1	3E-10	2E-12	5E-6	5E-5	Bone surf	4E+2	Bone surf	2E+0
+Hf-182	Hafnium-182		W, see ¹⁷⁰Hf		3E+0	1E-9	1E-11					Bone surf	7E+0
+Hf-182m	Hafnium-182m	2	D, see ¹⁷⁰Hf	4E+4	9E+4	4E-5	1E-7	5E-4	5E-3				
+Hf-182m	Hafnium-182m	2	W, see ¹⁷⁰Hf		1E+5	6E-5	2E-7						
+Hf-183	Hafnium-183	2	D, see ¹⁷⁰Hf	2E+4	5E+4	2E-5	6E-8	3E-4	3E-3				
+Hf-183	Hafnium-183	2	W, see ¹⁷⁰Hf		6E+4	2E-5	8E-8						
+Hf-184	Hafnium-184		D, see ¹⁷⁰Hf	2E+3	8E+3	3E-6	1E-8	3E-5	3E-4				
+Hf-184	Hafnium-184		W, see ¹⁷⁰Hf		6E+3	3E-6	9E-9						
+Ta-172	Tantalum-172	2	W, all compounds except those given for Y	4E+4	1E+5	5E-5	2E-7	5E-4	5E-3				
+Ta-172	Tantalum-172	2	Y, elemental Ta, oxides, hydroxides, halides, carbides, nitrates, and nitrides		1E+5	4E-5	1E-7						
+Ta-173	Tantalum-173		W, see ¹⁷²Ta	7E+3	2E+4	8E-6	3E-8	9E-5	9E-4				
+Ta-173	Tantalum-173		Y, see ¹⁷²Ta		2E+4	7E-6	2E-8						
+Ta-174	Tantalum-174	2	W, see ¹⁷²Ta	3E+4	1E+5	4E-5	1E-7	4E-4	4E-3				
+Ta-174	Tantalum-174	2	Y, see ¹⁷²Ta		9E+4	4E-5	1E-7						
+Ta-175	Tantalum-175		W, see ¹⁷²Ta	6E+3	2E+4	7E-6	2E-8	8E-5	8E-4				
+Ta-175	Tantalum-175		Y, see ¹⁷²Ta		1E+4	6E-6	2E-8						
+Ta-176	Tantalum-176		W, see ¹⁷²Ta	4E+3	1E+4	5E-6	2E-8	5E-5	5E-4				
+Ta-176	Tantalum-176		Y, see ¹⁷²Ta		1E+4	5E-6	2E-8						
+Ta-177	Tantalum-177		W, see ¹⁷²Ta	1E+4	2E+4	8E-6	3E-8	2E-4	2E-3				
+Ta-177	Tantalum-177		Y, see ¹⁷²Ta		2E+4	7E-6	2E-8						
+Ta-178m	Tantalum-178		W, see ¹⁷²Ta	2E+4	9E+4	4E-5	1E-7	2E-4	2E-3				
+Ta-178m	Tantalum-178		Y, see ¹⁷²Ta		7E+4	3E-5	1E-7						
+Ta-179	Tantalum-179		W, see ¹⁷²Ta	2E+4	5E+3	2E-6	8E-9	3E-4	3E-3				
+Ta-179	Tantalum-179		Y, see ¹⁷²Ta		9E+2	4E-7	1E-9						
+Ta-180	Tantalum-180		W, see ¹⁷²Ta	1E+3	4E+2	2E-7	6E-10	2E-5	2E-4				
+Ta-180	Tantalum-180		Y, see ¹⁷²Ta		2E+1	1E-8	3E-11						
+Ta-180m	Tantalum-180m		W, see ¹⁷²Ta	2E+4	7E+4	3E-5	9E-8	3E-4	3E-3				
+Ta-180m	Tantalum-180m		Y, see ¹⁷²Ta		6E+4	2E-5	8E-8						
+Ta-182	Tantalum-182		W, see ¹⁷²Ta	8E+2	3E+2	1E-7	5E-10	1E-5	1E-4				
+Ta-182	Tantalum-182		Y, see ¹⁷²Ta		1E+2	6E-8	2E-10						
+Ta-182m	Tantalum-182m	2	W, see ¹⁷²Ta	2E+5	5E+5	2E-4	8E-7	3E-3	3E-2	St. wall	2E+5		
+Ta-182m	Tantalum-182m	2	Y, see ¹⁷²Ta		4E+5	2E-4	6E-7						
+Ta-183	Tantalum-183		W, see ¹⁷²Ta	9E+2	1E+3	5E-7	2E-9	2E-5	2E-4	LLI wall	1E+3		
+Ta-183	Tantalum-183		Y, see ¹⁷²Ta		1E+3	4E-7	1E-9						
+Ta-184	Tantalum-184		W, see ¹⁷²Ta	2E+3	5E+3	2E-6	8E-9	3E-5	3E-4				
+Ta-184	Tantalum-184		Y, see ¹⁷²Ta		5E+3	2E-6	7E-9						
+Ta-185	Tantalum-185	2	W, see ¹⁷²Ta	3E+4	7E+4	3E-5	1E-7	4E-4	4E-3				
+Ta-185	Tantalum-185	2	Y, see ¹⁷²Ta		6E+4	3E-5	9E-8						
+Ta-186	Tantalum-186	2	W, see ¹⁷²Ta	5E+4	2E+5	1E-4	3E-7	1E-3	1E-2	St. wall	7E+4		
+Ta-186	Tantalum-186	2	Y, see ¹⁷²Ta		2E+5	9E-5	3E-7						
+W-176	Tungsten-176		D, all compounds	1E+4	5E+4	2E-5	7E-8	1E-4	1E-3				
+W-177	Tungsten-177		D, all compounds	2E+4	9E+4	4E-5	1E-7	3E-4	3E-3				
+W-178	Tungsten-178		D, all compounds	5E+3	2E+4	8E-6	3E-8	7E-5	7E-4				
+W-179	Tungsten-179	2	D, all compounds	5E+5	2E+6	7E-4	2E-6	7E-3	7E-2				
+W-181	Tungsten-181		D, all compounds	2E+4	3E+4	1E-5	5E-8	2E-4	2E-3				
+W-185	Tungsten-185		D, all compounds	2E+3	7E+3	3E-6	9E-9	4E-5	4E-4	LLI wall	3E+3		
+W-187	Tungsten-187		D, all compounds	2E+3	9E+3	4E-6	1E-8	3E-5	3E-4				
+W-188	Tungsten-188		D, all compounds	4E+2	1E+3	5E-7	2E-9	7E-6	7E-5	LLI wall	5E+2		
+Re-177	Rhenium-177	2	D, all compounds except those given for W	9E+4	3E+5	1E-4	4E-7	2E-3	2E-2	St. wall	1E+5		
+Re-177	Rhenium-177	2	W, oxides, hydroxides, and nitrates		4E+5	1E-4	5E-7						
+Re-178	Rhenium-178	2	D, see ¹⁷⁷Re	7E+4	3E+5	1E-4	4E-7	1E-3	1E-2	St. wall	1E+5		
+Re-178	Rhenium-178	2	W, see ¹⁷⁷Re		3E+5	1E-4	4E-7						
+Re-181	Rhenium-181		D, see ¹⁷⁷Re	5E+3	9E+3	4E-6	1E-8	7E-5	7E-4				
+Re-181	Rhenium-181		W, see ¹⁷⁷Re		9E+3	4E-6	1E-8						
+Re-182	Rhenium-182 (64.0 h)		D, see ¹⁷⁷Re	1E+3	2E+3	1E-6	3E-9	2E-5	2E-4				
+Re-182	Rhenium-182 (64.0 h)		W, see ¹⁷⁷Re		2E+3	9E-7	3E-9						
+Re-182m	Rhenium-182 (12.7 h)		D, see ¹⁷⁷Re	7E+3	1E+4	5E-6	2E-8	9E-5	9E-4				
+Re-182m	Rhenium-182 (12.7 h)		W, see ¹⁷⁷Re		2E+4	6E-6	2E-8						
+Re-184	Rhenium-184		D, see ¹⁷⁷Re	2E+3	4E+3	1E-6	5E-9	3E-5	3E-4				
+Re-184	Rhenium-184		W, see ¹⁷⁷Re		1E+3	6E-7	2E-9						
+Re-184m	Rhenium-184m		D, see ¹⁷⁷Re	2E+3	3E+3	1E-6	4E-9	3E-5	3E-4				
+Re-184m	Rhenium-184m		W, see ¹⁷⁷Re		4E+2	2E-7	6E-10						
+Re-186	Rhenium-186		D, see ¹⁷⁷Re	2E+3	3E+3	1E-6	4E-9	3E-5	3E-4				
+Re-186	Rhenium-186		W, see ¹⁷⁷Re		2E+3	7E-7	2E-9						
+Re-186m	Rhenium-186m		D, see ¹⁷⁷Re	1E+3	2E+3	7E-7	3E-9	2E-5	2E-4	St. wall	2E+3	St. wall	2E+3
+Re-186m	Rhenium-186m		W, see ¹⁷⁷Re		2E+2	6E-8	2E-10						
+Re-187	Rhenium-187		D, see ¹⁷⁷Re	6E+5	8E+5	4E-4	1E-6	8E-3	8E-2			St. wall	9E+5
+Re-187	Rhenium-187		W, see ¹⁷⁷Re		1E+5	4E-5	1E-7						
+Re-188	Rhenium-188		D, see ¹⁷⁷Re	2E+3	3E+3	1E-6	4E-9	2E-5	2E-4				
+Re-188	Rhenium-188		W, see ¹⁷⁷Re		3E+3	1E-6	4E-9						
+Re-188m	Rhenium-188m	2	D, see ¹⁷⁷Re	8E+4	1E+5	6E-5	2E-7	1E-3	1E-2				
+Re-188m	Rhenium-188m	2	W, see ¹⁷⁷Re		1E+5	6E-5	2E-7						
+Re-189	Rhenium-189		D, see ¹⁷⁷Re	3E+3	5E+3	2E-6	7E-9	4E-5	4E-4				
+Re-189	Rhenium-189		W, see ¹⁷⁷Re		4E+3	2E-6	6E-9						
+Os-180	Osmium-180	2	D, all compounds except those given for W and Y	1E+5	4E+5	2E-4	5E-7	1E-3	1E-2				
+Os-180	Osmium-180	2	W, halides and nitrates		5E+5	2E-4	7E-7						
+Os-180	Osmium-180	2	Y, oxides and hydroxides		5E+5	2E-4	6E-7						
+Os-181	Osmium-181	2	D, see ¹⁸⁰Os	1E+4	4E+4	2E-5	6E-8	2E-4	2E-3				
+Os-181	Osmium-181	2	W, see ¹⁸⁰Os		5E+4	2E-5	6E-8						
+Os-181	Osmium-181	2	Y, see ¹⁸⁰Os		4E+4	2E-5	6E-8						
+Os-182	Osmium-182		D, see ¹⁸⁰Os	2E+3	6E+3	2E-6	8E-9	3E-5	3E-4				
+Os-182	Osmium-182		W, see ¹⁸⁰Os		4E+3	2E-6	6E-9						
+Os-182	Osmium-182		Y, see ¹⁸⁰Os		4E+3	2E-6	6E-9						
+Os-185	Osmium-185		D, see ¹⁸⁰Os	2E+3	5E+2	2E-7	7E-10	3E-5	3E-4				
+Os-185	Osmium-185		W, see ¹⁸⁰Os		8E+2	3E-7	1E-9						
+Os-185	Osmium-185		Y, see ¹⁸⁰Os		8E+2	3E-7	1E-9						
+Os-189m	Osmium-189m		D, see ¹⁸⁰Os	8E+4	2E+5	1E-4	3E-7	1E-3	1E-2				
+Os-189m	Osmium-189m		W, see ¹⁸⁰Os		2E+5	9E-5	3E-7						
+Os-189m	Osmium-189m		Y, see ¹⁸⁰Os		2E+5	7E-5	2E-7						
+Os-191	Osmium-191		D, see ¹⁸⁰Os	2E+3	2E+3	9E-7	3E-9	3E-5	3E-4	LLI wall	3E+3		
+Os-191	Osmium-191		W, see ¹⁸⁰Os		2E+3	7E-7	2E-9						
+Os-191	Osmium-191		Y, see ¹⁸⁰Os		1E+3	6E-7	2E-9						
+Os-191m	Osmium-191m		D, see ¹⁸⁰Os	1E+4	3E+4	1E-5	4E-8	2E-4	2E-3				
+Os-191m	Osmium-191m		W, see ¹⁸⁰Os		2E+4	8E-6	3E-8						
+Os-191m	Osmium-191m		Y, see ¹⁸⁰Os		2E+4	7E-6	2E-8						
+Os-193	Osmium-193		D, see ¹⁸⁰Os	2E+3	5E+3	2E-6	6E-9	2E-5	2E-4	LLI wall	2E+3		
+Os-193	Osmium-193		W, see ¹⁸⁰Os		3E+3	1E-6	4E-9						
+Os-193	Osmium-193		Y, see ¹⁸⁰Os		3E+3	1E-6	4E-9						
+Os-194	Osmium-194		D, see ¹⁸⁰Os	4E+2	4E+1	2E-8	6E-11	8E-6	8E-5	LLI wall	6E+2		
+Os-194	Osmium-194		W, see ¹⁸⁰Os		6E+1	2E-8	8E-11						
+Os-194	Osmium-194		Y, see ¹⁸⁰Os		8E+0	3E-9	1E-11						
+Ir-182	Iridium-182	2	D, all compounds except those given for W and Y	4E+4	1E+5	6E-5	2E-7	6E-4	6E-3	St. wall	4E+4		
+Ir-182	Iridium-182	2	W, halides, nitrates, and metallic iridium		2E+5	6E-5	2E-7						
+Ir-182	Iridium-182	2	Y, oxides and hydroxides		1E+5	5E-5	2E-7						
+Ir-184	Iridium-184		D, see ¹⁸²Ir	8E+3	2E+4	1E-5	3E-8	1E-4	1E-3				
+Ir-184	Iridium-184		W, see ¹⁸²Ir		3E+4	1E-5	5E-8						
+Ir-184	Iridium-184		Y, see ¹⁸²Ir		3E+4	1E-5	4E-8						
+Ir-185	Iridium-185		D, see ¹⁸²Ir	5E+3	1E+4	5E-6	2E-8	7E-5	7E-4				
+Ir-185	Iridium-185		W, see ¹⁸²Ir		1E+4	5E-6	2E-8						
+Ir-185	Iridium-185		Y, see ¹⁸²Ir		1E+4	4E-6	1E-8						
+Ir-186	Iridium-186		D, see ¹⁸²Ir	2E+3	8E+3	3E-6	1E-8	3E-5	3E-4				
+Ir-186	Iridium-186		W, see ¹⁸²Ir		6E+3	3E-6	9E-9						
+Ir-186	Iridium-186		Y, see ¹⁸²Ir		6E+3	2E-6	8E-9						
+Ir-187	Iridium-187		D, see ¹⁸²Ir	1E+4	3E+4	1E-5	5E-8	1E-4	1E-3				
+Ir-187	Iridium-187		W, see ¹⁸²Ir		3E+4	1E-5	4E-8						
+Ir-187	Iridium-187		Y, see ¹⁸²Ir		3E+4	1E-5	4E-8						
+Ir-188	Iridium-188		D, see ¹⁸²Ir	2E+3	5E+3	2E-6	6E-9	3E-5	3E-4				
+Ir-188	Iridium-188		W, see ¹⁸²Ir		4E+3	1E-6	5E-9						
+Ir-188	Iridium-188		Y, see ¹⁸²Ir		3E+3	1E-6	5E-9						
+Ir-189	Iridium-189		D, see ¹⁸²Ir	5E+3	5E+3	2E-6	7E-9	7E-5	7E-4	LLI wall	5E+3		
+Ir-189	Iridium-189		W, see ¹⁸²Ir		4E+3	2E-6	5E-9						
+Ir-189	Iridium-189		Y, see ¹⁸²Ir		4E+3	1E-6	5E-9						
+Ir-190	Iridium-190		D, see ¹⁸²Ir	1E+3	9E+2	4E-7	1E-9	1E-5	1E-4				
+Ir-190	Iridium-190		W, see ¹⁸²Ir		1E+3	4E-7	1E-9						
+Ir-190	Iridium-190		Y, see ¹⁸²Ir		9E+2	4E-7	1E-9						
+Ir-190m	Iridium-190m	2	D, see ¹⁸²Ir	2E+5	2E+5	8E-5	3E-7	2E-3	2E-2				
+Ir-190m	Iridium-190m	2	W, see ¹⁸²Ir		2E+5	9E-5	3E-7						
+Ir-190m	Iridium-190m	2	Y, see ¹⁸²Ir		2E+5	8E-5	3E-7						
+Ir-192	Iridium-192		D, see ¹⁸²Ir	9E+2	3E+2	1E-7	4E-10	1E-5	1E-4				
+Ir-192	Iridium-192		W, see ¹⁸²Ir		4E+2	2E-7	6E-10						
+Ir-192	Iridium-192		Y, see ¹⁸²Ir		2E+2	9E-8	3E-10						
+Ir-192n	Iridium-192m		D, see ¹⁸²Ir	3E+3	9E+1	4E-8	1E-10	4E-5	4E-4				
+Ir-192n	Iridium-192m		W, see ¹⁸²Ir		2E+2	9E-8	3E-10						
+Ir-192n	Iridium-192m		Y, see ¹⁸²Ir		2E+1	6E-9	2E-11						
+Ir-194	Iridium-194		D, see ¹⁸²Ir	1E+3	3E+3	1E-6	4E-9	1E-5	1E-4				
+Ir-194	Iridium-194		W, see ¹⁸²Ir		2E+3	9E-7	3E-9						
+Ir-194	Iridium-194		Y, see ¹⁸²Ir		2E+3	8E-7	3E-9						
+Ir-194m	Iridium-194m		D, see ¹⁸²Ir	6E+2	9E+1	4E-8	1E-10	9E-6	9E-5				
+Ir-194m	Iridium-194m		W, see ¹⁸²Ir		2E+2	7E-8	2E-10						
+Ir-194m	Iridium-194m		Y, see ¹⁸²Ir		1E+2	4E-8	1E-10						
+Ir-195	Iridium-195		D, see ¹⁸²Ir	1E+4	4E+4	2E-5	6E-8	2E-4	2E-3				
+Ir-195	Iridium-195		W, see ¹⁸²Ir		5E+4	2E-5	7E-8						
+Ir-195	Iridium-195		Y, see ¹⁸²Ir		4E+4	2E-5	6E-8						
+Ir-195m	Iridium-195m		D, see ¹⁸²Ir	8E+3	2E+4	1E-5	3E-8	1E-4	1E-3				
+Ir-195m	Iridium-195m		W, see ¹⁸²Ir		3E+4	1E-5	4E-8						
+Ir-195m	Iridium-195m		Y, see ¹⁸²Ir		2E+4	9E-6	3E-8						
+Pt-186	Platinum-186		D, all compounds	1E+4	4E+4	2E-5	5E-8	2E-4	2E-3				
+Pt-188	Platinum-188		D, all compounds	2E+3	2E+3	7E-7	2E-9	2E-5	2E-4				
+Pt-189	Platinum-189		D, all compounds	1E+4	3E+4	1E-5	4E-8	1E-4	1E-3				
+Pt-191	Platinum-191		D, all compounds	4E+3	8E+3	4E-6	1E-8	5E-5	5E-4				
+Pt-193	Platinum-193		D, all compounds	4E+4	2E+4	1E-5	3E-8	6E-4	6E-3	LLI wall	5E+4		
+Pt-193m	Platinum-193m		D, all compounds	3E+3	6E+3	3E-6	8E-9	4E-5	4E-4	LLI wall	3E+4		
+Pt-195m	Platinum-195m		D, all compounds	2E+3	4E+3	2E-6	6E-9	3E-5	3E-4	LLI wall	2E+3		
+Pt-197	Platinum-197		D, all compounds	3E+3	1E+4	4E-6	1E-8	4E-5	4E-4				
+Pt-197m	Platinum-197m	2	D, all compounds	2E+4	4E+4	2E-5	6E-8	2E-4	2E-3				
+Pt-199	Platinum-199	2	D, all compounds	5E+4	1E+5	6E-5	2E-7	7E-4	7E-3				
+Pt-200	Platinum-200		D, all compounds	1E+3	3E+3	1E-6	5E-9	2E-5	2E-4				
+Au-193	Gold-193		D, all compounds except those given for W and Y	9E+3	3E+4	1E-5	4E-8	1E-4	1E-3				
+Au-193	Gold-193		W, halides and nitrates		2E+4	9E-6	3E-8						
+Au-193	Gold-193		Y, oxides and hydroxides		2E+4	8E-6	3E-8						
+Au-194	Gold-194		D, see ¹⁹³Au	3E+3	8E+3	3E-6	1E-8	4E-5	4E-4				
+Au-194	Gold-194		W, see ¹⁹³Au		5E+3	2E-6	8E-9						
+Au-194	Gold-194		Y, see ¹⁹³Au		5E+3	2E-6	7E-9						
+Au-195	Gold-195		D, see ¹⁹³Au	5E+3	1E+4	5E-6	2E-8	7E-5	7E-4				
+Au-195	Gold-195		W, see ¹⁹³Au		1E+3	6E-7	2E-9						
+Au-195	Gold-195		Y, see ¹⁹³Au		4E+2	2E-7	6E-10						
+Au-198	Gold-198		D, see ¹⁹³Au	1E+3	4E+3	2E-6	5E-9	2E-5	2E-4				
+Au-198	Gold-198		W, see ¹⁹³Au		2E+3	8E-7	3E-9						
+Au-198	Gold-198		Y, see ¹⁹³Au		2E+3	7E-7	2E-9						
+Au-198m	Gold-198m		D, see ¹⁹³Au	1E+3	3E+3	1E-6	4E-9	1E-5	1E-4				
+Au-198m	Gold-198m		W, see ¹⁹³Au		1E+3	5E-7	2E-9						
+Au-198m	Gold-198m		Y, see ¹⁹³Au		1E+3	5E-7	2E-9						
+Au-199	Gold-199		D, see ¹⁹³Au	3E+3	9E+3	4E-6	1E-8	4E-5	4E-4	LLI wall	3E+3		
+Au-199	Gold-199		W, see ¹⁹³Au		4E+3	2E-6	6E-9						
+Au-199	Gold-199		Y, see ¹⁹³Au		4E+3	2E-6	5E-9						
+Au-200	Gold-200	2	D, see ¹⁹³Au	3E+4	6E+4	3E-5	9E-8	4E-4	4E-3				
+Au-200	Gold-200	2	W, see ¹⁹³Au		8E+4	3E-5	1E-7						
+Au-200	Gold-200	2	Y, see ¹⁹³Au		7E+4	3E-5	1E-7						
+Au-200m	Gold-200m		D, see ¹⁹³Au	1E+3	4E+3	1E-6	5E-9	2E-5	2E-4				
+Au-200m	Gold-200m		W, see ¹⁹³Au		3E+3	1E-6	4E-9						
+Au-200m	Gold-200m		Y, see ¹⁹³Au		2E+4	1E-6	3E-9						
+Au-201	Gold-201	2	D, see ¹⁹³Au	7E+4	2E+5	9E-5	3E-7	1E-3	1E-2	St. wall	9E+4		
+Au-201	Gold-201	2	W, see ¹⁹³Au		2E+5	1E-4	3E-7						
+Au-201	Gold-201	2	Y, see ¹⁹³Au		2E+5	9E-5	3E-7						
+Hg-193	Mercury-193		Vapor		3E+4	1E-5	4E-8						
+Hg-193	Mercury-193		Organic D	2E+4	6E+4	3E-5	9E-8	3E-4	3E-3				
+Hg-193	Mercury-193		D, see ¹⁹³ᵐHg	2E+4	4E+4	2E-5	6E-8	2E-4	2E-3				
+Hg-193	Mercury-193		W, see ¹⁹³ᵐHg		4E+4	2E-5	6E-8						
+Hg-193m	Mercury-193m		Vapor		8E+3	4E-6	1E-8						
+Hg-193m	Mercury-193m		Organic D	4E+3	1E+4	5E-6	2E-8	6E-5	6E-4				
+Hg-193m	Mercury-193m		D, sulfates	3E+3	9E+3	4E-6	1E-8	4E-5	4E-4				
+Hg-193m	Mercury-193m		W, oxides, hydroxides, halides, nitrates, and sulfides		8E+3	3E-6	1E-8						
+Hg-194	Mercury-194		Vapor		3E+1	1E-8	4E-11						
+Hg-194	Mercury-194		Organic D	2E+1	3E+1	1E-8	4E-11	2E-7	2E-6				
+Hg-194	Mercury-194		D, see ¹⁹³ᵐHg	8E+2	4E+1	2E-8	6E-11	1E-5	1E-4				
+Hg-194	Mercury-194		W, see ¹⁹³ᵐHg		1E+2	5E-8	2E-10						
+Hg-195	Mercury-195		Vapor		3E+4	1E-5	4E-8						
+Hg-195	Mercury-195		Organic D	2E+4	5E+4	2E-5	6E-8	2E-4	2E-3				
+Hg-195	Mercury-195		D, see ¹⁹³ᵐHg	1E+4	4E+4	1E-5	5E-8	2E-4	2E-3				
+Hg-195	Mercury-195		W, see ¹⁹³ᵐHg		3E+4	1E-5	5E-8						
+Hg-195m	Mercury-195m		Vapor		4E+3	2E-6	6E-9						
+Hg-195m	Mercury-195m		Organic D	3E+3	6E+3	3E-6	8E-9	4E-5	4E-4				
+Hg-195m	Mercury-195m		D, see ¹⁹³ᵐHg	2E+3	5E+3	2E-6	7E-9	3E-5	3E-4				
+Hg-195m	Mercury-195m		W, see ¹⁹³ᵐHg		4E+3	2E-6	5E-9						
+Hg-197	Mercury-197		Vapor		8E+3	4E-6	1E-8						
+Hg-197	Mercury-197		Organic D	7E+3	1E+4	6E-6	2E-8	9E-5	9E-4				
+Hg-197	Mercury-197		D, see ¹⁹³ᵐHg	6E+3	1E+4	5E-6	2E-8	8E-5	8E-4				
+Hg-197	Mercury-197		W, see ¹⁹³ᵐHg		9E+3	4E-6	1E-8						
+Hg-197m	Mercury-197m		Vapor		5E+3	2E-6	7E-9						
+Hg-197m	Mercury-197m		Organic D	4E+3	9E+3	4E-6	1E-8	5E-5	5E-4				
+Hg-197m	Mercury-197m		D, see ¹⁹³ᵐHg	3E+3	7E+3	3E-6	1E-8	4E-5	4E-4				
+Hg-197m	Mercury-197m		W, see ¹⁹³ᵐHg		5E+3	2E-6	7E-9						
+Hg-199m	Mercury-199m	2	Vapor		8E+4	3E-5	1E-7						
+Hg-199m	Mercury-199m	2	Organic D	6E+4	2E+5	7E-5	2E-7	1E-3	1E-2	St. wall	1E+5		
+Hg-199m	Mercury-199m	2	D, see ¹⁹³ᵐHg	6E+4	1E+5	6E-5	2E-7	8E-4	8E-3				
+Hg-199m	Mercury-199m	2	W, see ¹⁹³ᵐHg		2E+5	7E-5	2E-7						
+Hg-203	Mercury-203		Vapor		8E+2	4E-7	1E-9						
+Hg-203	Mercury-203		Organic D	5E+2	8E+2	3E-7	1E-9	7E-6	7E-5				
+Hg-203	Mercury-203		D, see ¹⁹³ᵐHg	2E+3	1E+3	5E-7	2E-9	3E-5	3E-4				
+Hg-203	Mercury-203		W, see ¹⁹³ᵐHg		1E+3	5E-7	2E-9						
+Tl-194	Thallium-194	2	D, all compounds	3E+5	6E+5	2E-4	8E-7	4E-3	4E-2	St. wall	3E+5		
+Tl-194m	Thallium-194m	2	D, all compounds	5E+4	2E+5	6E-5	2E-7	1E-3	1E-2	St. wall	7E+4		
+Tl-195	Thallium-195	2	D, all compounds	6E+4	1E+5	5E-5	2E-7	9E-4	9E-3				
+Tl-197	Thallium-197		D, all compounds	7E+4	1E+5	5E-5	2E-7	1E-3	1E-2				
+Tl-198	Thallium-198		D, all compounds	2E+4	3E+4	1E-5	5E-8	3E-4	3E-3				
+Tl-198m	Thallium-198m	2	D, all compounds	3E+4	5E+4	2E-5	8E-8	4E-4	4E-3				
+Tl-199	Thallium-199		D, all compounds	6E+4	8E+4	4E-5	1E-7	9E-4	9E-3				
+Tl-200	Thallium-200		D, all compounds	8E+3	1E+4	5E-6	2E-8	1E-4	1E-3				
+Tl-201	Thallium-201		D, all compounds	2E+4	2E+4	9E-6	3E-8	2E-4	2E-3				
+Tl-202	Thallium-202		D, all compounds	4E+3	5E+3	2E-6	7E-9	5E-5	5E-4				
+Tl-204	Thallium-204		D, all compounds	2E+3	2E+3	9E-7	3E-9	2E-5	2E-4				
+Pb-195m	Lead-195m	2	D, all compounds	6E+4	2E+5	8E-5	3E-7	8E-4	8E-3				
+Pb-198	Lead-198		D, all compounds	3E+4	6E+4	3E-5	9E-8	4E-4	4E-3				
+Pb-199	Lead-199	2	D, all compounds	2E+4	7E+4	3E-5	1E-7	3E-4	3E-3				
+Pb-200	Lead-200		D, all compounds	3E+3	6E+3	3E-6	9E-9	4E-5	4E-4				
+Pb-201	Lead-201		D, all compounds	7E+3	2E+4	8E-6	3E-8	1E-4	1E-3				
+Pb-202	Lead-202		D, all compounds	1E+2	5E+1	2E-8	7E-11	2E-6	2E-5				
+Pb-202m	Lead-202m		D, all compounds	9E+3	3E+4	1E-5	4E-8	1E-4	1E-3				
+Pb-203	Lead-203		D, all compounds	5E+3	9E+3	4E-6	1E-8	7E-5	7E-4				
+Pb-205	Lead-205		D, all compounds	4E+3	1E+3	6E-7	2E-9	5E-5	5E-4				
+Pb-209	Lead-209		D, all compounds	2E+4	6E+4	2E-5	8E-8	3E-4	3E-3				
+Pb-210	Lead-210		D, all compounds	6E-1	2E-1	1E-10	6E-13	1E-8	1E-7	Bone surf	1E+0	Bone surf	4E-1
+Pb-211	Lead-211	2	D, all compounds	1E+4	6E+2	3E-7	9E-10	2E-4	2E-3				
+Pb-212	Lead-212		D, all compounds	8E+1	3E+1	1E-8	5E-11	2E-6	2E-5	Bone surf	1E+2		
+Pb-214	Lead-214	2	D, all compounds	9E+3	8E+2	3E-7	1E-9	1E-4	1E-3				
+Bi-200	Bismuth-200	2	D, nitrates	3E+4	8E+4	4E-5	1E-7	4E-4	4E-3				
+Bi-200	Bismuth-200	2	W, all other compounds		1E+5	4E-5	1E-7						
+Bi-201	Bismuth-201	2	D, see ²⁰⁰Bi	1E+4	3E+4	1E-5	4E-8	2E-4	2E-3				
+Bi-201	Bismuth-201	2	W, see ²⁰⁰Bi		4E+4	2E-5	5E-8						
+Bi-202	Bismuth-202	2	D, see ²⁰⁰Bi	1E+4	4E+4	2E-5	6E-8	2E-4	2E-3				
+Bi-202	Bismuth-202	2	W, see ²⁰⁰Bi		8E+4	3E-5	1E-7						
+Bi-203	Bismuth-203		D, see ²⁰⁰Bi	2E+3	7E+3	3E-6	9E-9	3E-5	3E-4				
+Bi-203	Bismuth-203		W, see ²⁰⁰Bi		6E+3	3E-6	9E-9						
+Bi-205	Bismuth-205		D, see ²⁰⁰Bi	1E+3	3E+3	1E-6	3E-9	2E-5	2E-4				
+Bi-205	Bismuth-205		W, see ²⁰⁰Bi		1E+3	5E-7	2E-9						
+Bi-206	Bismuth-206		D, see ²⁰⁰Bi	6E+2	1E+3	6E-7	2E-9	9E-6	9E-5				
+Bi-206	Bismuth-206		W, see ²⁰⁰Bi		9E+2	4E-7	1E-9						
+Bi-207	Bismuth-207		D, see ²⁰⁰Bi	1E+3	2E+3	7E-7	2E-9	1E-5	1E-4				
+Bi-207	Bismuth-207		W, see ²⁰⁰Bi		4E+2	1E-7	5E-10						
+Bi-210	Bismuth-210		D, see ²⁰⁰Bi	8E+2	2E+2	1E-7	5E-10	1E-5	1E-4			Kidneys	4E+2
+Bi-210	Bismuth-210		W, see ²⁰⁰Bi		3E+1	1E-8	4E-11						
+Bi-210m	Bismuth-210m		D, see ²⁰⁰Bi	4E+1	5E+0	2E-9	9E-12	8E-7	8E-6	Kidneys	6E+1	Kidneys	6E+0
+Bi-210m	Bismuth-210m		W, see ²⁰⁰Bi		7E-1	3E-10	9E-13						
+Bi-212	Bismuth-212	2	D, see ²⁰⁰Bi	5E+3	2E+2	1E-7	3E-10	7E-5	7E-4				
+Bi-212	Bismuth-212	2	W, see ²⁰⁰Bi		3E+2	1E-7	4E-10						
+Bi-213	Bismuth-213	2	D, see ²⁰⁰Bi	7E+3	3E+2	1E-7	4E-10	1E-4	1E-3				
+Bi-213	Bismuth-213	2	W, see ²⁰⁰Bi		4E+2	1E-7	5E-10						
+Bi-214	Bismuth-214	2	D, see ²⁰⁰Bi	2E+4	8E+2	3E-7	1E-9	3E-4	3E-3	St. wall	2E+4		
+Bi-214	Bismuth-214	2	W, see ²⁰⁰Bi		9E-2	4E-7	1E-9						
+Po-203	Polonium-203	2	D, all compounds except those given for W	3E+4	6E+4	3E-5	9E-8	3E-4	3E-3				
+Po-203	Polonium-203	2	W, oxides, hydroxides, and nitrates		9E+4	4E-5	1E-7						
+Po-205	Polonium-205	2	D, see ²⁰³Po	2E+4	4E+4	2E-5	5E-8	3E-4	3E-3				
+Po-205	Polonium-205	2	W, see ²⁰³Po		7E+4	3E-5	1E-7						
+Po-207	Polonium-207		D, see ²⁰³Po	8E+3	3E+4	1E-5	3E-8	1E-4	1E-3				
+Po-207	Polonium-207		W, see ²⁰³Po		3E+4	1E-5	4E-8						
+Po-210	Polonium-210		D, see ²⁰³Po	3E+0	6E-1	3E-10	9E-13	4E-8	4E-7				
+Po-210	Polonium-210		W, see ²⁰³Po		6E-1	3E-10	9E-13						
+At-207	Astatine-207	2	D, halides	6E+3	3E+3	1E-6	4E-9	8E-5	8E-4				
+At-207	Astatine-207	2	W		2E+3	9E-7	3E-9						
+At-211	Astatine-211		D, halides	1E+2	8E+1	3E-8	1E-10	2E-6	2E-5				
+At-211	Astatine-211		W		5E+1	2E-8	8E-11						
+Rn-220	Radon-220		With daughters removed		2E+4	7E-6	2E-8						
+Rn-220	Radon-220		With daughters present		2E+1	9E-9	3E-11						
+Rn-222	Radon-222		With daughters removed		1E+4	4E-6	1E-8						
+Rn-222	Radon-222		With daughters present		1E+2	3E-8	1E-10						
+Fr-222	Francium-222	2	D, all compounds	2E+3	5E+2	2E-7	6E-10	3E-5	3E-4				
+Fr-223	Francium-223	2	D, all compounds	6E+2	8E+2	3E-7	1E-9	8E-6	8E-5				
+Ra-223	Radium-223		W, all compounds	5E+0	7E-1	3E-10	9E-13	1E-7	1E-6	Bone surf	9E+0		
+Ra-224	Radium-224		W, all compounds	8E+0	2E+0	7E-10	2E-12	2E-7	2E-6	Bone surf	2E+1		
+Ra-225	Radium-225		W, all compounds	8E+0	7E-1	3E-10	9E-13	2E-7	2E-6	Bone surf	2E+1		
+Ra-226	Radium-226		W, all compounds	2E+0	6E-1	3E-10	9E-13	6E-8	6E-7	Bone surf	5E+0		
+Ra-227	Radium-227	2	W, all compounds	2E+4	1E+4	6E-6	3E-8	3E-4	3E-3	Bone surf	2E+4	Bone surf	2E+4
+Ra-228	Radium-228		W, all compounds	2E+0	1E+0	5E-10	2E-12	6E-8	6E-7	Bone surf	4E+0		
+Ac-224	Actinium-224		D, all compounds except those given for W and Y	2E+3	3E+1	1E-8	5E-11	3E-5	3E-4	LLI wall	2E+3	Bone surf	4E+1
+Ac-224	Actinium-224		W, halides and nitrates		5E+1	2E-8	7E-11						
+Ac-224	Actinium-224		Y, oxides and hydroxides		5E+1	2E-8	6E-11						
+Ac-225	Actinium-225		D, see ²²⁴Ac	5E+1	3E-1	1E-10	7E-13	7E-7	7E-6	LLI wall	5E+1	Bone surf	5E-1
+Ac-225	Actinium-225		W, see ²²⁴Ac		6E-1	3E-10	9E-13						
+Ac-225	Actinium-225		Y, see ²²⁴Ac		6E-1	3E-10	9E-13						
+Ac-226	Actinium-226		D, see ²²⁴Ac	1E+2	3E+0	1E-9	5E-12	2E-6	2E-5	LLI wall	1E+2	Bone surf	4E+0
+Ac-226	Actinium-226		W, see ²²⁴Ac		5E+0	2E-9	7E-12						
+Ac-226	Actinium-226		Y, see ²²⁴Ac		5E+0	2E-9	6E-12						
+Ac-227	Actinium-227		D, see ²²⁴Ac	2E-1	4E-4	2E-13	1E-15	5E-9	5E-8	Bone surf	4E-1	Bone surf	8E-4
+Ac-227	Actinium-227		W, see ²²⁴Ac		2E-3	7E-13	4E-15					Bone surf	3E-3
+Ac-227	Actinium-227		Y, see ²²⁴Ac		4E-3	2E-12	6E-15						
+Ac-228	Actinium-228		D, see ²²⁴Ac	2E+3	9E+0	4E-9	2E-11	3E-5	3E-4			Bone surf	2E+1
+Ac-228	Actinium-228		W, see ²²⁴Ac		4E+1	2E-8	8E-11					Bone surf	6E+1
+Ac-228	Actinium-228		Y, see ²²⁴Ac		4E+1	2E-8	6E-11						
+Th-226	Thorium-226	2	W, all compounds except those given for Y	5E+3	2E+2	6E-8	2E-10	7E-5	7E-4	St. wall	5E+3		
+Th-226	Thorium-226	2	Y, oxides and hydroxides		1E+2	6E-8	2E-10						
+Th-227	Thorium-227		W, see ²²⁶Th	1E+2	3E-1	1E-10	5E-13	2E-6	2E-5				
+Th-227	Thorium-227		Y, see ²²⁶Th		3E-1	1E-10	5E-13						
+Th-228	Thorium-228		W, see ²²⁶Th	6E+0	1E-2	4E-12	3E-14	2E-7	2E-6	Bone surf	1E+1	Bone surf	2E-2
+Th-228	Thorium-228		Y, see ²²⁶Th		2E-2	7E-12	2E-14						
+Th-229	Thorium-229		W, see ²²⁶Th	6E-1	9E-4	4E-13	3E-15	2E-8	2E-7	Bone surf	1E+0	Bone surf	2E-3
+Th-229	Thorium-229		Y, see ²²⁶Th		2E-3	1E-12	4E-15					Bone surf	3E-3
+Th-230	Thorium-230		W, see ²²⁶Th	4E+0	6E-3	3E-12	2E-14	1E-7	1E-6	Bone surf	9E+0	Bone surf	2E-2
+Th-230	Thorium-230		Y, see ²²⁶Th		2E-2	6E-12	3E-14					Bone surf	2E-2
+Th-231	Thorium-231		W, see ²²⁶Th	4E+3	6E+3	3E-6	9E-9	5E-5	5E-4				
+Th-231	Thorium-231		Y, see ²²⁶Th		6E+3	3E-6	9E-9						
+Th-232	Thorium-232		W, see ²²⁶Th	7E-1	1E-3	5E-13	4E-15	3E-8	3E-7	Bone surf	2E+0	Bone surf	3E-3
+Th-232	Thorium-232		Y, see ²²⁶Th		3E-3	1E-12	6E-15					Bone surf	4E-3
+Th-234	Thorium-234		W, see ²²⁶Th	3E+2	2E+2	8E-8	3E-10	5E-6	5E-5	LLI wall	4E+2		
+Th-234	Thorium-234		Y, see ²²⁶Th		2E+2	6E-8	2E-10						
+Pa-227	Protactinium-227	2	W, all compounds except those given for Y	4E+3	1E+2	5E-8	2E-10	5E-5	5E-4				
+Pa-227	Protactinium-227	2	Y, oxides and hydroxides		1E+2	4E-8	1E-10						
+Pa-228	Protactinium-228		W, see ²²⁷Pa	1E+3	1E+1	5E-9	3E-11	2E-5	2E-4			Bone surf	2E+1
+Pa-228	Protactinium-228		Y, see ²²⁷Pa		1E+1	5E-9	2E-11						
+Pa-230	Protactinium-230		W, see ²²⁷Pa	6E+2	5E+0	2E-9	7E-12	1E-5	1E-4	Bone surf	9E+2		
+Pa-230	Protactinium-230		Y, see ²²⁷Pa		4E+0	1E-9	5E-12						
+Pa-231	Protactinium-231		W, see ²²⁷Pa	2E-1	2E-3	6E-13	6E-15	6E-9	6E-8	Bone surf	5E-1	Bone surf	4E-3
+Pa-231	Protactinium-231		Y, see ²²⁷Pa		4E-3	2E-12	8E-15					Bone surf	6E-3
+Pa-232	Protactinium-232		W, see ²²⁷Pa	1E+3	2E+1	9E-9	8E-11	2E-5	2E-4			Bone surf	6E+1
+Pa-232	Protactinium-232		Y, see ²²⁷Pa		6E+1	2E-8	1E-10					Bone surf	7E+1
+Pa-233	Protactinium-233		W, see ²²⁷Pa	1E+3	7E+2	3E-7	1E-9	2E-5	2E-4	LLI wall	2E+3		
+Pa-233	Protactinium-233		Y, see ²²⁷Pa		6E+2	2E-7	8E-10						
+Pa-234	Protactinium-234		W, see ²²⁷Pa	2E+3	8E+3	3E-6	1E-8	3E-5	3E-4				
+Pa-234	Protactinium-234		Y, see ²²⁷Pa		7E+3	3E-6	9E-9						
+U-230	Uranium-230		D, UF6, UO2F2, UO2(NO3)2	4E+0	4E-1	2E-10	8E-13	8E-8	8E-7	Bone surf	6E+0	Bone surf	6E-1
+U-230	Uranium-230		W, UO3, UF4, UCl4		4E-1	1E-10	5E-13						
+U-230	Uranium-230		Y, UO2, U3O8		3E-1	1E-10	4E-13						
+U-231	Uranium-231		D, see ²³⁰U	5E+3	8E+3	3E-6	1E-8	6E-5	6E-4	LLI wall	4E+3		
+U-231	Uranium-231		W, see ²³⁰U		6E+3	2E-6	8E-9						
+U-231	Uranium-231		Y, see ²³⁰U		5E+3	2E-6	6E-9						
+U-232	Uranium-232		D, see ²³⁰U	2E+0	2E-1	9E-11	6E-13	6E-8	6E-7	Bone surf	4E+0	Bone surf	4E-1
+U-232	Uranium-232		W, see ²³⁰U		4E-1	2E-10	5E-13						
+U-232	Uranium-232		Y, see ²³⁰U		8E-3	3E-12	1E-14						
+U-233	Uranium-233		D, see ²³⁰U	1E+1	1E+0	5E-10	3E-12	3E-7	3E-6	Bone surf	2E+1	Bone surf	2E+0
+U-233	Uranium-233		W, see ²³⁰U		7E-1	3E-10	1E-12						
+U-233	Uranium-233		Y, see ²³⁰U		4E-2	2E-11	5E-14						
+U-234	Uranium-234	3	D, see ²³⁰U	1E+1	1E+0	5E-10	3E-12	3E-7	3E-6	Bone surf	2E+1	Bone surf	2E+0
+U-234	Uranium-234	3	W, see ²³⁰U		7E-1	3E-10	1E-12						
+U-234	Uranium-234	3	Y, see ²³⁰U		4E-2	2E-11	5E-14						
+U-235	Uranium-235	3	D, see ²³⁰U	1E+1	1E+0	6E-10	3E-12	3E-7	3E-6	Bone surf	2E+1	Bone surf	2E+0
+U-235	Uranium-235	3	W, see ²³⁰U		8E-1	3E-10	1E-12						
+U-235	Uranium-235	3	Y, see ²³⁰U		4E-2	2E-11	6E-14						
+U-236	Uranium-236		D, see ²³⁰U	1E+1	1E+0	5E-10	3E-12	3E-7	3E-6	Bone surf	2E+1	Bone surf	2E+0
+U-236	Uranium-236		W, see ²³⁰U		8E-1	3E-10	1E-12						
+U-236	Uranium-236		Y, see ²³⁰U		4E-2	2E-11	6E-14						
+U-237	Uranium-237		D, see ²³⁰U	2E+3	3E+3	1E-6	4E-9	3E-5	3E-4	LLI wall	2E+3		
+U-237	Uranium-237		W, see ²³⁰U		2E+3	7E-7	2E-9						
+U-237	Uranium-237		Y, see ²³⁰U		2E+3	6E-7	2E-9						
+U-238	Uranium-238	3	D, see ²³⁰U	1E+1	1E+0	6E-10	3E-12	3E-7	3E-6	Bone surf	2E+1	Bone surf	2E+0
+U-238	Uranium-238	3	W, see ²³⁰U		8E-1	3E-10	1E-12						
+U-238	Uranium-238	3	Y, see ²³⁰U		4E-2	2E-11	6E-14						
+U-239	Uranium-239	2	D, see ²³⁰U	7E+4	2E+5	8E-5	3E-7	9E-4	9E-3				
+U-239	Uranium-239	2	W, see ²³⁰U		2E+5	7E-5	2E-7						
+U-239	Uranium-239	2	Y, see ²³⁰U		2E+5	6E-5	2E-7						
+U-240	Uranium-240		D, see ²³⁰U	1E+3	4E+3	2E-6	5E-9	2E-5	2E-4				
+U-240	Uranium-240		W, see ²³⁰U		3E+3	1E-6	4E-9						
+U-240	Uranium-240		Y, see ²³⁰U		2E+3	1E-6	3E-9						
+U-natural	Uranium-natural	3	D, see ²³⁰U	1E+1	1E+0	5E-10	3E-12	3E-7	3E-6	Bone surf	2E+1	Bone surf	2E+0
+U-natural	Uranium-natural	3	W, see ²³⁰U		8E-1	3E-10	9E-13						
+U-natural	Uranium-natural	3	Y, see ²³⁰U		5E-2	2E-11	9E-14						
+Np-232	Neptunium-232	2	W, all compounds	1E+5	2E+3	7E-7	6E-9	2E-3	2E-2			Bone surf	5E+2
+Np-233	Neptunium-233	2	W, all compounds	8E+5	3E+6	1E-3	4E-6	1E-2	1E-1				
+Np-234	Neptunium-234		W, all compounds	2E+3	3E+3	1E-6	4E-9	3E-5	3E-4				
+Np-235	Neptunium-235		W, all compounds	2E+4	8E+2	3E-7	2E-9	3E-4	3E-3	LLI wall	2E+4	Bone surf	1E+3
+Np-236	Neptunium-236 (1.15E+5 y)		W, all compounds	3E+0	2E-2	9E-12	8E-14	9E-8	9E-7	Bone surf	6E+0	Bone surf	5E-2
+Np-236m	Neptunium-236m (22.5 h)		W, all compounds	3E+3	3E+1	1E-8	1E-10	5E-5	5E-4	Bone surf	4E+3	Bone surf	7E+1
+Np-237	Neptunium-237		W, all compounds	5E-1	4E-3	2E-12	1E-14	2E-8	2E-7	Bone surf	1E+0	Bone surf	1E-2
+Np-238	Neptunium-238		W, all compounds	1E+3	6E+1	3E-8	2E-10	2E-5	2E-4			Bone surf	2E+2
+Np-239	Neptunium-239		W, all compounds	2E+3	2E+3	9E-7	3E-9	2E-5	2E-4	LLI wall	2E+3		
+Np-240	Neptunium-240	2	W, all compounds	2E+4	8E+4	3E-5	1E-7	3E-4	3E-3				
+Pu-234	Plutonium-234		W, all compounds except PuO2	8E+3	2E+2	9E-8	3E-10	1E-4	1E-3				
+Pu-234	Plutonium-234		Y, PuO2		2E+2	8E-8	3E-10						
+Pu-235	Plutonium-235	2	W, see ²³⁴Pu	9E+5	3E+6	1E-3	4E-6	1E-2	1E-1				
+Pu-235	Plutonium-235	2	Y, see ²³⁴Pu		3E+6	1E-3	3E-6						
+Pu-236	Plutonium-236		W, see ²³⁴Pu	2E+0	2E-2	8E-12	5E-14	6E-8	6E-7	Bone surf	4E+0	Bone surf	4E-2
+Pu-236	Plutonium-236		Y, see ²³⁴Pu		4E-2	2E-11	6E-14						
+Pu-237	Plutonium-237		W, see ²³⁴Pu	1E+4	3E+3	1E-6	5E-9	2E-4	2E-3				
+Pu-237	Plutonium-237		Y, see ²³⁴Pu		3E+3	1E-6	4E-9						
+Pu-238	Plutonium-238		W, see ²³⁴Pu	9E-1	7E-3	3E-12	2E-14	2E-8	2E-7	Bone surf	2E+0	Bone surf	1E-2
+Pu-238	Plutonium-238		Y, see ²³⁴Pu		2E-2	8E-12	2E-14						
+Pu-239	Plutonium-239		W, see ²³⁴Pu	8E-1	6E-3	3E-12	2E-14	2E-8	2E-7	Bone surf	1E+0	Bone surf	1E-2
+Pu-239	Plutonium-239		Y, see ²³⁴Pu		2E-2	7E-12	2E-14					Bone surf	2E-2
+Pu-240	Plutonium-240		W, see ²³⁴Pu	8E-1	6E-3	3E-12	2E-14	2E-8	2E-7	Bone surf	1E+0	Bone surf	1E-2
+Pu-240	Plutonium-240		Y, see ²³⁴Pu		2E-2	7E-12	2E-14					Bone surf	2E-2
+Pu-241	Plutonium-241		W, see ²³⁴Pu	4E+1	3E-1	1E-10	8E-13	1E-6	1E-5	Bone surf	7E+1	Bone surf	6E-1
+Pu-241	Plutonium-241		Y, see ²³⁴Pu		8E-1	3E-10	1E-12					Bone surf	1E+0
+Pu-242	Plutonium-242		W, see ²³⁴Pu	8E-1	7E-3	3E-12	2E-14	2E-8	2E-7	Bone surf	1E+0	Bone surf	1E-2
+Pu-242	Plutonium-242		Y, see ²³⁴Pu		2E-2	7E-12	2E-14					Bone surf	2E-2
+Pu-243	Plutonium-243		W, see ²³⁴Pu	2E+4	4E+4	2E-5	5E-8	2E-4	2E-3				
+Pu-243	Plutonium-243		Y, see ²³⁴Pu		4E+4	2E-5	5E-8						
+Pu-244	Plutonium-244		W, see ²³⁴Pu	8E-1	7E-3	3E-12	2E-14	2E-8	2E-7	Bone surf	2E+0	Bone surf	1E-2
+Pu-244	Plutonium-244		Y, see ²³⁴Pu		2E-2	7E-12	2E-14					Bone surf	2E-2
+Pu-245	Plutonium-245		W, see ²³⁴Pu	2E+3	5E+3	2E-6	6E-9	3E-5	3E-4				
+Pu-245	Plutonium-245		Y, see ²³⁴Pu		4E+3	2E-6	6E-9						
+Pu-246	Plutonium-246		W, see ²³⁴Pu	4E+2	3E+2	1E-7	4E-10	6E-6	6E-5	LLI wall	4E+2		
+Pu-246	Plutonium-246		Y, see ²³⁴Pu		3E+2	1E-7	4E-10						
+Am-237	Americium-237	2	W, all compounds	8E+4	3E+5	1E-4	4E-7	1E-3	1E-2				
+Am-238	Americium-238	2	W, all compounds	4E+4	3E+3	1E-6	9E-9	5E-4	5E-3			Bone surf	6E+3
+Am-239	Americium-239		W, all compounds	5E+3	1E+4	5E-6	2E-8	7E-5	7E-4				
+Am-240	Americium-240		W, all compounds	2E+3	3E+3	1E-6	4E-9	3E-5	3E-4				
+Am-241	Americium-241		W, all compounds	8E-1	6E-3	3E-12	2E-14	2E-8	2E-7	Bone surf	1E+0	Bone surf	1E-2
+Am-242	Americium-242		W, all compounds	4E+3	8E+1	4E-8	1E-10	5E-5	5E-4			Bone surf	9E+1
+Am-242m	Americium-242m		W, all compounds	8E-1	6E-3	3E-12	2E-14	2E-8	2E-7	Bone surf	1E+0	Bone surf	1E-2
+Am-243	Americium-243		W, all compounds	8E-1	6E-3	3E-12	2E-14	2E-8	2E-7	Bone surf	1E+0	Bone surf	1E-2
+Am-244	Americium-244		W, all compounds	3E+3	2E+2	8E-8	4E-10	4E-5	4E-4			Bone surf	3E+2
+Am-244m	Americium-244m	2	W, all compounds	6E+4	4E+3	2E-6	1E-8	1E-3	1E-2	St. wall	8E+4	Bone surf	7E+3
+Am-245	Americium-245		W, all compounds	3E+4	8E+4	3E-5	1E-7	4E-4	4E-3				
+Am-246	Americium-246	2	W, all compounds	3E+4	1E+5	4E-5	1E-7	4E-4	4E-3				
+Am-246m	Americium-246m	2	W, all compounds	5E+4	2E+5	8E-5	3E-7	8E-4	8E-3	St. wall	6E+4		
+Cm-238	Curium-238		W, all compounds	2E+4	1E+3	5E-7	2E-9	2E-4	2E-3				
+Cm-240	Curium-240		W, all compounds	6E+1	6E-1	2E-10	9E-13	1E-6	1E-5	Bone surf	8E+1	Bone surf	6E-1
+Cm-241	Curium-241		W, all compounds	1E+3	3E+1	1E-8	5E-11	2E-5	2E-4			Bone surf	4E+1
+Cm-242	Curium-242		W, all compounds	3E+1	3E-1	1E-10	4E-13	7E-7	7E-6	Bone surf	5E+1	Bone surf	3E-1
+Cm-243	Curium-243		W, all compounds	1E+0	9E-3	4E-12	2E-14	3E-8	3E-7	Bone surf	2E+0	Bone surf	2E-2
+Cm-244	Curium-244		W, all compounds	1E+0	1E-2	5E-12	3E-14	3E-8	3E-7	Bone surf	3E+0	Bone surf	2E-2
+Cm-245	Curium-245		W, all compounds	7E-1	6E-3	3E-12	2E-14	2E-8	2E-7	Bone surf	1E+0	Bone surf	1E-2
+Cm-246	Curium-246		W, all compounds	7E-1	6E-3	3E-12	2E-14	2E-8	2E-7	Bone surf	1E+0	Bone surf	1E-2
+Cm-247	Curium-247		W, all compounds	8E-1	6E-3	3E-12	2E-14	2E-8	2E-7	Bone surf	1E+0	Bone surf	1E-2
+Cm-248	Curium-248		W, all compounds	2E-1	2E-3	7E-13	4E-15	5E-9	5E-8	Bone surf	4E-1	Bone surf	3E-3
+Cm-249	Curium-249	2	W, all compounds	5E+4	2E+4	7E-6	4E-8	7E-4	7E-3			Bone surf	3E+4
+Cm-250	Curium-250		W, all compounds	4E-2	3E-4	1E-13	8E-16	9E-10	9E-9	Bone surf	6E-2	Bone surf	5E-4
+Bk-245	Berkelium-245		W, all compounds	2E+3	1E+3	5E-7	2E-9	3E-5	3E-4				
+Bk-246	Berkelium-246		W, all compounds	3E+3	3E+3	1E-6	4E-9	4E-5	4E-4				
+Bk-247	Berkelium-247		W, all compounds	5E-1	4E-3	2E-12	1E-14	2E-8	2E-7	Bone surf	1E+0	Bone surf	9E-3
+Bk-249	Berkelium-249		W, all compounds	2E+2	2E+0	7E-10	5E-12	6E-6	6E-5	Bone surf	5E+2	Bone surf	4E+0
+Bk-250	Berkelium-250		W, all compounds	9E+3	3E+2	1E-7	1E-9	1E-4	1E-3			Bone surf	7E+2
+Cf-244	Californium-244	2	W, all compounds except those given for Y	3E+4	6E+2	2E-7	8E-10	4E-4	4E-3	St. wall	3E+4		
+Cf-244	Californium-244	2	Y, oxides and hydroxides		6E+2	2E-7	8E-10						
+Cf-246	Californium-246		W, see ²⁴⁴Cf	4E+2	9E+0	4E-9	1E-11	5E-6	5E-5				
+Cf-246	Californium-246		Y, see ²⁴⁴Cf		9E+0	4E-9	1E-11						
+Cf-248	Californium-248		W, see ²⁴⁴Cf	8E+0	6E-2	3E-11	2E-13	2E-7	2E-6	Bone surf	2E+1	Bone surf	1E-1
+Cf-248	Californium-248		Y, see ²⁴⁴Cf		1E-1	4E-11	1E-13						
+Cf-249	Californium-249		W, see ²⁴⁴Cf	5E-1	4E-3	2E-12	1E-14	2E-8	2E-7	Bone surf	1E+0	Bone surf	9E-3
+Cf-249	Californium-249		Y, see ²⁴⁴Cf		1E-2	4E-12	2E-14					Bone surf	1E-2
+Cf-250	Californium-250		W, see ²⁴⁴Cf	1E+0	9E-3	4E-12	3E-14	3E-8	3E-7	Bone surf	2E+0	Bone surf	2E-2
+Cf-250	Californium-250		Y, see ²⁴⁴Cf		3E-2	1E-11	4E-14						
+Cf-251	Californium-251		W, see ²⁴⁴Cf	5E-1	4E-3	2E-12	1E-14	2E-8	2E-7	Bone surf	1E+0	Bone surf	9E-3
+Cf-251	Californium-251		Y, see ²⁴⁴Cf		1E-2	4E-12	2E-14					Bone surf	1E-2
+Cf-252	Californium-252		W, see ²⁴⁴Cf	2E+0	2E-2	8E-12	5E-14	7E-8	7E-7	Bone surf	5E+0	Bone surf	4E-2
+Cf-252	Californium-252		Y, see ²⁴⁴Cf		3E-2	1E-11	5E-14						
+Cf-253	Californium-253		W, see ²⁴⁴Cf	2E+2	2E+0	8E-10	3E-12	5E-6	5E-5	Bone surf	4E+2		
+Cf-253	Californium-253		Y, see ²⁴⁴Cf		2E+0	7E-10	2E-12						
+Cf-254	Californium-254		W, see ²⁴⁴Cf	2E+0	2E-2	9E-12	3E-14	3E-8	3E-7				
+Cf-254	Californium-254		Y, see ²⁴⁴Cf		2E-2	7E-12	2E-14						
+Es-250	Einsteinium-250		W, all compounds	4E+4	5E+2	2E-7	2E-9	6E-4	6E-3			Bone surf	1E+3
+Es-251	Einsteinium-251		W, all compounds	7E+3	9E+2	4E-7	2E-9	1E-4	1E-3			Bone surf	1E+3
+Es-253	Einsteinium-253		W, all compounds	2E+2	1E+0	6E-10	2E-12	2E-6	2E-5				
+Es-254	Einsteinium-254		W, all compounds	8E+0	7E-2	3E-11	2E-13	2E-7	2E-6	Bone surf	2E+1	Bone surf	1E-1
+Es-254m	Einsteinium-254m		W, all compounds	3E+2	1E+1	4E-9	1E-11	4E-6	4E-5	LLI wall	3E+2		
+Fm-252	Fermium-252		W, all compounds	5E+2	1E+1	5E-9	2E-11	6E-6	6E-5				
+Fm-253	Fermium-253		W, all compounds	1E+3	1E+1	4E-9	1E-11	1E-5	1E-4				
+Fm-254	Fermium-254		W, all compounds	3E+3	9E+1	4E-8	1E-10	4E-5	4E-4				
+Fm-255	Fermium-255		W, all compounds	5E+2	2E+1	9E-9	3E-11	7E-6	7E-5				
+Fm-257	Fermium-257		W, all compounds	2E+1	2E-1	7E-11	3E-13	5E-7	5E-6	Bone surf	4E+1	Bone surf	2E-1
+Md-257	Mendelevium-257		W, all compounds	7E+3	8E+1	4E-8	1E-10	1E-4	1E-3			Bone surf	9E+1
+Md-258	Mendelevium-258		W, all compounds	3E+1	2E-1	1E-10	5E-13	6E-7	6E-6	Bone surf	5E+1	Bone surf	3E-1

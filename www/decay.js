@@ -49,6 +49,17 @@ export function ingrowth(byName, parent, a0, t) {
   return order.map((n, i) => ({ n, a: a0 / lam[0] * E[i][0] * lam[i] }));
 }
 
+// Decay products that keep pace with the parent: each has a half-life under 30 days and under a tenth of the parent's.
+// Returns [{n, r}], r being the product's activity over the parent's once it has grown in.
+export function inEquilibrium(byName, parent) {
+  const lp = lambda(byName.get(parent)), out = new Map();
+  (function visit(name, r) {
+    for (const [p, b] of byName.get(name).d) { const x = byName.get(p); if (!x || x.s > 30 * 86400 || lambda(x) < 10 * lp) continue;
+      const q = r * b * lambda(x) / (lambda(x) - lp); out.set(p, (out.get(p) || 0) + q); visit(p, q); }
+  })(parent, 1);
+  return [...out].map(([n, r]) => ({ n, r }));
+}
+
 const plain = s => s.trim().toLowerCase().replace(/[\s\-_]+/g, '');
 // The one nuclide this names in full ("co60", "60Co", "cobalt-60"), or undefined for a partial name such as "co".
 export function exactNuclide(list, q) {
