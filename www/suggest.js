@@ -15,7 +15,7 @@ const parts = s => s.toLowerCase().split(/[^a-z0-9.]+/).filter(Boolean);
 const starts = (w, t) => { const L = parts(t); return w.every(x => L.some(y => y.startsWith(x))); };
 
 // S: suggest.json, E: events, N: nuclides, C: cfr/index.json, I: docs/index.json. Items: { t: text, k: kind, u: page to open } or { t, k } to search for.
-export function searchFor({ S, N, C, C49 = { parts: [] }, I, E = [], P = [] }, text, scope = 'all', cased = x => x) {
+export function searchFor({ S, N, C, C49 = { parts: [] }, I, E = [], P = [], F = [] }, text, scope = 'all', cased = x => x) {
   const q = text.toLowerCase().replace(/\s+/g, ' ').replace(/^[\s§"']+/, ''), w = parts(q); if (q.trim().length < 2 || !w.length) return [];
   const num = /^\d/.test(q) || /^part \d/.test(q), all = scope === 'all', cfr = all || scope === 'cfr', bits = all ? 4095 : SCOPE[scope];
   const terms = []; const take = (a, max, lead = '') => { for (const [t, m] of S.terms) { if (terms.length >= max) return; if (!(m & bits) || !t.startsWith(a)) continue;
@@ -29,6 +29,7 @@ export function searchFor({ S, N, C, C49 = { parts: [] }, I, E = [], P = [] }, t
   const box = boxDocs(scope), B1 = all && !num ? BOXES.filter(b => starts(w, b.name)).map(b => ({ t: b.name, k: 'Toolbox', u: '#/toolbox/' + b.id })) : [];
   const D1 = cfr && !all || scope === 'dot' ? [] : I.docs.filter(d => (all || d.type === scope || box.has(d.id)) && starts(w, d.label + ' ' + d.title)).slice(0, all ? 3 : 8).map(d => ({ t: `${d.label} ${d.title}`, k: 'Document', u: '#/doc/' + d.id }));
   const E1 = all && !num ? E.filter(e => starts(w, e.t)).slice(0, 2).map(e => ({ t: e.t, k: 'Event', u: '#/event/' + e.id })) : [];
+  if (all && !num) E1.push(...F.filter(x => starts(w, x.t)).slice(0, 2).map(x => ({ t: x.t, u: x.u, k: 'Calculator' })));
   if (all && !num) E1.push(...[{ t: 'Transportation', u: '#/transport' }, { t: 'Shipment check', u: '#/ship' }, ...P.map(p => ({ t: p.t, u: '#/transport/' + p.id }))].filter(x => starts(w, x.t)).slice(0, 2).map(x => ({ ...x, k: 'Transportation' })));
   const T1 = terms.map(t => ({ t, k: 'Search' })), N1 = iso.map(n => ({ t: `${n.n} ${n.e}`, k: 'Isotope', u: '#/isotope/' + n.n }));
   return iso.length && /\d/.test(q) && exactNuclide(N, q) || /^[a-z]+[ -]?\d/.test(q) && !num ? [...N1, ...D1, ...S1, ...T1] : num ? [...S1, ...D1, ...N1, ...T1] : w.length > 1 ? [...B1, ...E1, ...T1, ...N1, ...S1, ...D1] : [...T1.slice(0, 3), ...B1, ...T1.slice(3), ...E1, ...N1, ...S1, ...D1];
