@@ -1,0 +1,1928 @@
+# NUREG/CR-6345: PDF page, nuclide, agent, condition (* = any), table name, organ, mGy per MBq, rad per mCi. Sestamibi is printed in mGy per MBq only.
+13	H-3	water			Adrenals	1.5E-02	5.7E-02
+13	H-3	water			Brain	1.5E-02	5.7E-02
+13	H-3	water			Breasts	1.5E-02	5.7E-02
+13	H-3	water			Gallbladder Wall	1.5E-02	5.7E-02
+13	H-3	water			LLI Wall	1.5E-02	5.7E-02
+13	H-3	water			Small Intestine	1.5E-02	5.7E-02
+13	H-3	water			Stomach	1.5E-02	5.7E-02
+13	H-3	water			ULI Wall	1.5E-02	5.7E-02
+13	H-3	water			Heart Wall	1.5E-02	5.7E-02
+13	H-3	water			Kidneys	1.5E-02	5.7E-02
+13	H-3	water			Liver	1.5E-02	5.7E-02
+13	H-3	water			Lungs	1.5E-02	5.7E-02
+13	H-3	water			Muscle	1.5E-02	5.7E-02
+13	H-3	water			Ovaries	1.5E-02	5.7E-02
+13	H-3	water			Pancreas	1.5E-02	5.7E-02
+13	H-3	water			Red Marrow	2.0E-02	7.5E-02
+13	H-3	water			Bone Surfaces	1.4E-02	5.1E-02
+13	H-3	water			Skin	1.5E-02	5.7E-02
+13	H-3	water			Spleen	1.5E-02	5.7E-02
+13	H-3	water			Testes	1.5E-02	5.7E-02
+13	H-3	water			Thymus	1.5E-02	5.7E-02
+13	H-3	water			Thyroid	1.5E-02	5.7E-02
+13	H-3	water			Urinary Bladder Wall	1.6E-02	6.1E-02
+13	H-3	water			Uterus	1.5E-02	5.7E-02
+13	H-3	water			Effective Dose Equivalent	1.6E-02	5.9E-02
+14	H-3	inulin	normal renal function		Adrenals	1.0E-04	3.8E-04
+14	H-3	inulin	normal renal function		Brain	1.0E-04	3.8E-04
+14	H-3	inulin	normal renal function		Breasts	1.0E-04	3.8E-04
+14	H-3	inulin	normal renal function		Gallbladder Wall	1.0E-04	3.8E-04
+14	H-3	inulin	normal renal function		LLI Wall	1.0E-04	3.8E-04
+14	H-3	inulin	normal renal function		Small Intestine	1.0E-04	3.8E-04
+14	H-3	inulin	normal renal function		Stomach	1.0E-04	3.8E-04
+14	H-3	inulin	normal renal function		ULI Wall	1.0E-04	3.8E-04
+14	H-3	inulin	normal renal function		Heart Wall	1.0E-04	3.8E-04
+14	H-3	inulin	normal renal function		Kidneys	1.0E-03	3.8E-03
+14	H-3	inulin	normal renal function		Liver	1.0E-04	3.8E-04
+14	H-3	inulin	normal renal function		Lungs	1.0E-04	3.8E-04
+14	H-3	inulin	normal renal function		Muscle	1.0E-04	3.8E-04
+14	H-3	inulin	normal renal function		Ovaries	1.0E-04	3.8E-04
+14	H-3	inulin	normal renal function		Pancreas	1.0E-04	3.8E-04
+14	H-3	inulin	normal renal function		Red Marrow	1.4E-04	5.0E-04
+14	H-3	inulin	normal renal function		Bone Surfaces	9.3E-05	3.4E-04
+14	H-3	inulin	normal renal function		Skin	1.0E-04	3.8E-04
+14	H-3	inulin	normal renal function		Spleen	1.0E-04	3.8E-04
+14	H-3	inulin	normal renal function		Testes	1.0E-04	3.8E-04
+14	H-3	inulin	normal renal function		Thymus	1.0E-04	3.8E-04
+14	H-3	inulin	normal renal function		Thyroid	1.0E-04	3.8E-04
+14	H-3	inulin	normal renal function		Urinary Bladder Wall	2.4E-02	9.0E-02
+14	H-3	inulin	normal renal function		Uterus	1.0E-04	3.8E-04
+14	H-3	inulin	normal renal function		Effective Dose Equivalent	1.6E-03	6.0E-03
+15	C-11	carbon monoxide	single inhalation with 20 s breathhold		Adrenals	6.1E-03	2.3E-02
+15	C-11	carbon monoxide	single inhalation with 20 s breathhold		Brain	1.1E-03	3.9E-03
+15	C-11	carbon monoxide	single inhalation with 20 s breathhold		Breasts	2.3E-03	8.7E-03
+15	C-11	carbon monoxide	single inhalation with 20 s breathhold		Gallbladder Wall	2.9E-03	1.1E-02
+15	C-11	carbon monoxide	single inhalation with 20 s breathhold		LLI Wall	2.3E-03	8.5E-03
+15	C-11	carbon monoxide	single inhalation with 20 s breathhold		Small Intestine	2.4E-03	9.0E-03
+15	C-11	carbon monoxide	single inhalation with 20 s breathhold		Stomach	2.7E-03	1.0E-02
+15	C-11	carbon monoxide	single inhalation with 20 s breathhold		ULI Wall	2.4E-03	8.9E-03
+15	C-11	carbon monoxide	single inhalation with 20 s breathhold		Heart Wall	2.0E-02	7.2E-02
+15	C-11	carbon monoxide	single inhalation with 20 s breathhold		Kidneys	6.8E-03	2.5E-02
+15	C-11	carbon monoxide	single inhalation with 20 s breathhold		Liver	4.9E-03	1.8E-02
+15	C-11	carbon monoxide	single inhalation with 20 s breathhold		Lungs	1.4E-02	5.2E-02
+15	C-11	carbon monoxide	single inhalation with 20 s breathhold		Muscle	2.2E-03	8.2E-03
+15	C-11	carbon monoxide	single inhalation with 20 s breathhold		Ovaries	2.4E-03	8.8E-03
+15	C-11	carbon monoxide	single inhalation with 20 s breathhold		Pancreas	3.2E-03	1.2E-02
+15	C-11	carbon monoxide	single inhalation with 20 s breathhold		Red Marrow	5.4E-03	2.0E-02
+15	C-11	carbon monoxide	single inhalation with 20 s breathhold		Bone Surfaces	3.2E-03	1.2E-02
+15	C-11	carbon monoxide	single inhalation with 20 s breathhold		Skin	1.8E-03	6.5E-03
+15	C-11	carbon monoxide	single inhalation with 20 s breathhold		Spleen	1.3E-02	4.8E-02
+15	C-11	carbon monoxide	single inhalation with 20 s breathhold		Testes	1.9E-03	7.1E-03
+15	C-11	carbon monoxide	single inhalation with 20 s breathhold		Thymus	3.4E-03	1.3E-02
+15	C-11	carbon monoxide	single inhalation with 20 s breathhold		Thyroid	4.8E-03	1.8E-02
+15	C-11	carbon monoxide	single inhalation with 20 s breathhold		Urinary Bladder Wall	2.2E-03	8.2E-03
+15	C-11	carbon monoxide	single inhalation with 20 s breathhold		Uterus	2.4E-03	8.7E-03
+15	C-11	carbon monoxide	single inhalation with 20 s breathhold		Effective Dose Equivalent	6.5E-03	2.4E-02
+16	C-11	carbon monoxide	continuous inhalation for 1 hr		Adrenals	4.0E-03	1.5E-02
+16	C-11	carbon monoxide	continuous inhalation for 1 hr		Brain	6.9E-04	2.6E-03
+16	C-11	carbon monoxide	continuous inhalation for 1 hr		Breasts	1.5E-03	5.7E-03
+16	C-11	carbon monoxide	continuous inhalation for 1 hr		Gallbladder Wall	1.9E-03	6.9E-03
+16	C-11	carbon monoxide	continuous inhalation for 1 hr		LLI Wall	1.5E-03	5.6E-03
+16	C-11	carbon monoxide	continuous inhalation for 1 hr		Small Intestine	1.6E-03	5.9E-03
+16	C-11	carbon monoxide	continuous inhalation for 1 hr		Stomach	1.8E-03	6.5E-03
+16	C-11	carbon monoxide	continuous inhalation for 1 hr		ULI Wall	1.6E-03	5.8E-03
+16	C-11	carbon monoxide	continuous inhalation for 1 hr		Heart Wall	1.3E-02	4.7E-02
+16	C-11	carbon monoxide	continuous inhalation for 1 hr		Kidneys	4.5E-03	1.7E-02
+16	C-11	carbon monoxide	continuous inhalation for 1 hr		Liver	3.2E-03	1.2E-02
+16	C-11	carbon monoxide	continuous inhalation for 1 hr		Lungs	9.3E-03	3.4E-02
+16	C-11	carbon monoxide	continuous inhalation for 1 hr		Muscle	1.4E-03	5.4E-03
+16	C-11	carbon monoxide	continuous inhalation for 1 hr		Ovaries	1.6E-03	5.8E-03
+16	C-11	carbon monoxide	continuous inhalation for 1 hr		Pancreas	2.1E-03	7.8E-03
+16	C-11	carbon monoxide	continuous inhalation for 1 hr		Red Marrow	3.6E-03	1.3E-02
+16	C-11	carbon monoxide	continuous inhalation for 1 hr		Bone Surfaces	2.1E-03	7.7E-03
+16	C-11	carbon monoxide	continuous inhalation for 1 hr		Skin	1.1E-03	4.2E-03
+16	C-11	carbon monoxide	continuous inhalation for 1 hr		Spleen	8.5E-03	3.1E-02
+16	C-11	carbon monoxide	continuous inhalation for 1 hr		Testes	1.2E-03	4.6E-03
+16	C-11	carbon monoxide	continuous inhalation for 1 hr		Thymus	2.2E-03	8.2E-03
+16	C-11	carbon monoxide	continuous inhalation for 1 hr		Thyroid	3.2E-03	1.2E-02
+16	C-11	carbon monoxide	continuous inhalation for 1 hr		Urinary Bladder Wall	1.4E-03	5.4E-03
+16	C-11	carbon monoxide	continuous inhalation for 1 hr		Uterus	1.6E-03	5.7E-03
+16	C-11	carbon monoxide	continuous inhalation for 1 hr		Effective Dose Equivalent	4.3E-03	1.6E-02
+17	N-13	ammonia			Adrenals	1.7E-03	6.2E-03
+17	N-13	ammonia			Brain	4.7E-03	1.7E-02
+17	N-13	ammonia			Breasts	1.3E-03	4.7E-03
+17	N-13	ammonia			Gallbladder Wall	1.9E-03	6.9E-03
+17	N-13	ammonia			LLI Wall	1.7E-03	6.2E-03
+17	N-13	ammonia			Small Intestine	1.7E-03	6.2E-03
+17	N-13	ammonia			Stomach	1.6E-03	5.9E-03
+17	N-13	ammonia			ULI Wall	1.7E-03	6.2E-03
+17	N-13	ammonia			Heart Wall	1.6E-03	5.9E-03
+17	N-13	ammonia			Kidneys	1.6E-03	5.9E-03
+17	N-13	ammonia			Liver	3.8E-03	1.4E-02
+17	N-13	ammonia			Lungs	1.5E-03	5.4E-03
+17	N-13	ammonia			Muscle	1.4E-03	5.3E-03
+17	N-13	ammonia			Ovaries	1.7E-03	6.4E-03
+17	N-13	ammonia			Pancreas	1.7E-03	6.4E-03
+17	N-13	ammonia			Red Marrow	1.8E-03	6.6E-03
+17	N-13	ammonia			Bone Surfaces	1.5E-03	5.6E-03
+17	N-13	ammonia			Skin	1.2E-03	4.6E-03
+17	N-13	ammonia			Spleen	1.5E-03	5.7E-03
+17	N-13	ammonia			Testes	1.4E-03	5.4E-03
+17	N-13	ammonia			Thymus	1.5E-03	5.4E-03
+17	N-13	ammonia			Thyroid	1.5E-03	5.5E-03
+17	N-13	ammonia			Urinary Bladder Wall	6.9E-03	2.6E-02
+17	N-13	ammonia			Uterus	1.8E-03	6.8E-03
+17	N-13	ammonia			Effective Dose Equivalent	2.2E-03	8.3E-03
+18	C-14	inulin	normal renal function		Adrenals	9.0E-04	3.3E-03
+18	C-14	inulin	normal renal function		Brain	9.0E-04	3.3E-03
+18	C-14	inulin	normal renal function		Breasts	9.0E-04	3.3E-03
+18	C-14	inulin	normal renal function		Gallbladder Wall	9.0E-04	3.3E-03
+18	C-14	inulin	normal renal function		LLI Wall	9.0E-04	3.3E-03
+18	C-14	inulin	normal renal function		Small Intestine	9.0E-04	3.3E-03
+18	C-14	inulin	normal renal function		Stomach	9.0E-04	3.3E-03
+18	C-14	inulin	normal renal function		ULI Wall	9.0E-04	3.3E-03
+18	C-14	inulin	normal renal function		Heart Wall	9.0E-04	3.3E-03
+18	C-14	inulin	normal renal function		Kidneys	8.9E-03	3.3E-02
+18	C-14	inulin	normal renal function		Liver	9.0E-04	3.3E-03
+18	C-14	inulin	normal renal function		Lungs	9.0E-04	3.3E-03
+18	C-14	inulin	normal renal function		Muscle	9.0E-04	3.3E-03
+18	C-14	inulin	normal renal function		Ovaries	9.0E-04	3.3E-03
+18	C-14	inulin	normal renal function		Pancreas	9.0E-04	3.3E-03
+18	C-14	inulin	normal renal function		Red Marrow	1.2E-03	4.4E-03
+18	C-14	inulin	normal renal function		Bone Surfaces	8.1E-04	3.0E-03
+18	C-14	inulin	normal renal function		Skin	9.0E-04	3.3E-03
+18	C-14	inulin	normal renal function		Spleen	9.0E-04	3.3E-03
+18	C-14	inulin	normal renal function		Testes	9.0E-04	3.3E-03
+18	C-14	inulin	normal renal function		Thymus	9.0E-04	3.3E-03
+18	C-14	inulin	normal renal function		Thyroid	9.0E-04	3.3E-03
+18	C-14	inulin	normal renal function		Urinary Bladder Wall	2.1E-01	7.9E-01
+18	C-14	inulin	normal renal function		Uterus	9.0E-04	3.3E-03
+18	C-14	inulin	normal renal function		Effective Dose Equivalent	1.4E-02	5.3E-02
+19	O-15	water			Adrenals	1.3E-03	4.8E-03
+19	O-15	water			Brain	1.3E-03	4.9E-03
+19	O-15	water			Breasts	3.0E-04	1.1E-03
+19	O-15	water			Gallbladder Wall	4.5E-04	1.7E-03
+19	O-15	water			LLI Wall	7.4E-04	2.7E-03
+19	O-15	water			Small Intestine	9.3E-04	3.5E-03
+19	O-15	water			Stomach	5.3E-04	1.9E-03
+19	O-15	water			ULI Wall	7.0E-04	2.6E-03
+19	O-15	water			Heart Wall	2.2E-03	8.2E-03
+19	O-15	water			Kidneys	1.9E-03	7.2E-03
+19	O-15	water			Liver	1.5E-03	5.6E-03
+19	O-15	water			Lungs	1.9E-03	6.9E-03
+19	O-15	water			Muscle	2.7E-04	1.0E-03
+19	O-15	water			Ovaries	3.6E-04	1.3E-03
+19	O-15	water			Pancreas	1.6E-03	5.9E-03
+19	O-15	water			Red Marrow	9.0E-04	3.3E-03
+19	O-15	water			Bone Surfaces	5.2E-04	1.9E-03
+19	O-15	water			Skin	2.6E-04	9.8E-04
+19	O-15	water			Spleen	1.6E-03	5.8E-03
+19	O-15	water			Testes	6.7E-04	2.5E-03
+19	O-15	water			Thymus	3.6E-04	1.3E-03
+19	O-15	water			Thyroid	1.7E-03	6.3E-03
+19	O-15	water			Urinary Bladder Wall	2.2E-04	8.1E-04
+19	O-15	water			Uterus	3.4E-04	1.3E-03
+19	O-15	water			Effective Dose Equivalent	1.1E-03	4.2E-03
+20	O-15	oxygen gas	*		Adrenals	3.4E-04	1.3E-03
+20	O-15	oxygen gas	*		Brain	5.2E-04	1.9E-03
+20	O-15	oxygen gas	*		Breasts	2.8E-04	1.1E-03
+20	O-15	oxygen gas	*		Gallbladder Wall	3.0E-04	1.1E-03
+20	O-15	oxygen gas	*		LLI Wall	2.5E-04	9.4E-04
+20	O-15	oxygen gas	*		Small Intestine	2.6E-04	9.8E-04
+20	O-15	oxygen gas	*		Stomach	2.9E-04	1.1E-03
+20	O-15	oxygen gas	*		ULI Wall	2.6E-04	9.8E-04
+20	O-15	oxygen gas	*		Heart Wall	1.5E-03	5.6E-03
+20	O-15	oxygen gas	*		Kidneys	6.9E-04	2.6E-03
+20	O-15	oxygen gas	*		Liver	5.5E-04	2.0E-03
+20	O-15	oxygen gas	*		Lungs	4.6E-03	1.7E-02
+20	O-15	oxygen gas	*		Muscle	2.6E-04	9.5E-04
+20	O-15	oxygen gas	*		Ovaries	7.6E-04	2.8E-03
+20	O-15	oxygen gas	*		Pancreas	3.3E-04	1.2E-03
+20	O-15	oxygen gas	*		Red Marrow	3.3E-04	1.2E-03
+20	O-15	oxygen gas	*		Bone Surfaces	2.6E-04	9.6E-04
+20	O-15	oxygen gas	*		Skin	2.2E-04	8.1E-04
+20	O-15	oxygen gas	*		Spleen	1.1E-03	4.2E-03
+20	O-15	oxygen gas	*		Testes	3.2E-04	1.2E-03
+20	O-15	oxygen gas	*		Thymus	3.5E-04	1.3E-03
+20	O-15	oxygen gas	*		Thyroid	2.6E-04	9.7E-04
+20	O-15	oxygen gas	*		Urinary Bladder Wall	2.5E-04	9.3E-04
+20	O-15	oxygen gas	*		Uterus	2.6E-04	9.7E-04
+20	O-15	oxygen gas	*		Effective Dose Equivalent	1.1E-03	4.1E-03
+21	F-18	FDG			Adrenals	1.3E-02	4.9E-02
+21	F-18	FDG			Brain	1.9E-02	7.0E-02
+21	F-18	FDG			Breasts	9.2E-03	3.4E-02
+21	F-18	FDG			Gallbladder Wall	1.4E-02	5.0E-02
+21	F-18	FDG			LLI Wall	1.7E-02	6.1E-02
+21	F-18	FDG			Small Intestine	1.4E-02	5.1E-02
+21	F-18	FDG			Stomach	1.3E-02	4.7E-02
+21	F-18	FDG			ULI Wall	1.3E-02	4.9E-02
+21	F-18	FDG			Heart Wall	6.0E-02	2.2E-01
+21	F-18	FDG			Kidneys	2.0E-02	7.4E-02
+21	F-18	FDG			Liver	1.6E-02	5.8E-02
+21	F-18	FDG			Lungs	1.7E-02	6.4E-02
+21	F-18	FDG			Muscle	1.1E-02	4.2E-02
+21	F-18	FDG			Ovaries	1.7E-02	6.3E-02
+21	F-18	FDG			Pancreas	2.6E-02	9.6E-02
+21	F-18	FDG			Red Marrow	1.3E-02	4.8E-02
+21	F-18	FDG			Bone Surfaces	1.2E-02	4.3E-02
+21	F-18	FDG			Skin	8.4E-03	3.1E-02
+21	F-18	FDG			Spleen	3.7E-02	1.4E-01
+21	F-18	FDG			Testes	1.3E-02	4.8E-02
+21	F-18	FDG			Thymus	1.2E-02	4.4E-02
+21	F-18	FDG			Thyroid	1.0E-02	3.9E-02
+21	F-18	FDG			Urinary Bladder Wall	1.9E-01	7.0E-01
+21	F-18	FDG			Uterus	2.3E-02	8.5E-02
+21	F-18	FDG			Effective Dose Equivalent	3.0E-02	1.1E-01
+22	F-18	sodium fluoride			Adrenals	6.2E-03	2.3E-02
+22	F-18	sodium fluoride			Brain	5.6E-03	2.1E-02
+22	F-18	sodium fluoride			Breasts	2.8E-03	1.0E-02
+22	F-18	sodium fluoride			Gallbladder Wall	4.4E-03	1.6E-02
+22	F-18	sodium fluoride			LLI Wall	1.2E-02	4.3E-02
+22	F-18	sodium fluoride			Small Intestine	6.6E-03	2.5E-02
+22	F-18	sodium fluoride			Stomach	3.8E-03	1.4E-02
+22	F-18	sodium fluoride			ULI Wall	5.8E-03	2.1E-02
+22	F-18	sodium fluoride			Heart Wall	3.9E-03	1.5E-02
+22	F-18	sodium fluoride			Kidneys	1.9E-02	7.1E-02
+22	F-18	sodium fluoride			Liver	4.0E-03	1.5E-02
+22	F-18	sodium fluoride			Lungs	4.1E-03	1.5E-02
+22	F-18	sodium fluoride			Muscle	6.0E-03	2.2E-02
+22	F-18	sodium fluoride			Ovaries	1.1E-02	3.9E-02
+22	F-18	sodium fluoride			Pancreas	4.8E-03	1.8E-02
+22	F-18	sodium fluoride			Red Marrow	2.8E-02	1.0E-01
+22	F-18	sodium fluoride			Bone Surfaces	6.0E-02	2.2E-01
+22	F-18	sodium fluoride			Skin	4.0E-03	1.5E-02
+22	F-18	sodium fluoride			Spleen	4.2E-03	1.5E-02
+22	F-18	sodium fluoride			Testes	7.8E-03	2.9E-02
+22	F-18	sodium fluoride			Thymus	3.5E-03	1.3E-02
+22	F-18	sodium fluoride			Thyroid	4.4E-03	1.6E-02
+22	F-18	sodium fluoride			Urinary Bladder Wall	2.5E-01	9.1E-01
+22	F-18	sodium fluoride			Uterus	1.9E-02	7.0E-02
+22	F-18	sodium fluoride			Effective Dose Equivalent	2.7E-02	1.0E-01
+23	P-32	sodium phosphate			Adrenals	7.6E-04	2.8E-03
+23	P-32	sodium phosphate			Brain	7.6E-04	2.8E-03
+23	P-32	sodium phosphate			Breasts	7.6E-04	2.8E-03
+23	P-32	sodium phosphate			Gallbladder Wall	7.6E-04	2.8E-03
+23	P-32	sodium phosphate			LLI Wall	7.6E-04	2.8E-03
+23	P-32	sodium phosphate			Small Intestine	7.6E-04	2.8E-03
+23	P-32	sodium phosphate			Stomach	7.6E-04	2.8E-03
+23	P-32	sodium phosphate			ULI Wall	7.6E-04	2.8E-03
+23	P-32	sodium phosphate			Heart Wall	7.6E-04	2.8E-03
+23	P-32	sodium phosphate			Kidneys	7.6E-04	2.8E-03
+23	P-32	sodium phosphate			Liver	7.6E-04	2.8E-03
+23	P-32	sodium phosphate			Lungs	7.6E-04	2.8E-03
+23	P-32	sodium phosphate			Muscle	7.6E-04	2.8E-03
+23	P-32	sodium phosphate			Ovaries	7.6E-04	2.8E-03
+23	P-32	sodium phosphate			Pancreas	7.6E-04	2.8E-03
+23	P-32	sodium phosphate			Red Marrow	7.6E+00	2.8E+01
+23	P-32	sodium phosphate			Bone Surfaces	1.0E+01	3.7E+01
+23	P-32	sodium phosphate			Skin	7.6E-04	2.8E-03
+23	P-32	sodium phosphate			Spleen	7.6E-04	2.8E-03
+23	P-32	sodium phosphate			Testes	7.6E-04	2.8E-03
+23	P-32	sodium phosphate			Thymus	7.6E-04	2.8E-03
+23	P-32	sodium phosphate			Thyroid	7.6E-04	2.8E-03
+23	P-32	sodium phosphate			Urinary Bladder Wall	7.6E-04	2.8E-03
+23	P-32	sodium phosphate			Uterus	7.6E-04	2.8E-03
+23	P-32	sodium phosphate			Effective Dose Equivalent	1.2E+00	4.5E+00
+24	Cr-51	red blood cells			Adrenals	2.0E-01	7.6E-01
+24	Cr-51	red blood cells			Brain	3.3E-02	1.2E-01
+24	Cr-51	red blood cells			Breasts	8.4E-02	3.1E-01
+24	Cr-51	red blood cells			Gallbladder Wall	1.3E-01	5.0E-01
+24	Cr-51	red blood cells			LLI Wall	8.7E-02	3.2E-01
+24	Cr-51	red blood cells			Small Intestine	9.8E-02	3.6E-01
+24	Cr-51	red blood cells			Stomach	1.4E-01	5.1E-01
+24	Cr-51	red blood cells			ULI Wall	9.9E-02	3.7E-01
+24	Cr-51	red blood cells			Heart Wall	5.0E-01	1.9E+00
+24	Cr-51	red blood cells			Kidneys	2.2E-01	8.1E-01
+24	Cr-51	red blood cells			Liver	2.4E-01	8.9E-01
+24	Cr-51	red blood cells			Lungs	3.2E-01	1.2E+00
+24	Cr-51	red blood cells			Muscle	8.3E-02	3.1E-01
+24	Cr-51	red blood cells			Ovaries	9.2E-02	3.4E-01
+24	Cr-51	red blood cells			Pancreas	1.9E-01	7.1E-01
+24	Cr-51	red blood cells			Red Marrow	1.2E-01	4.4E-01
+24	Cr-51	red blood cells			Bone Surfaces	1.2E-01	4.4E-01
+24	Cr-51	red blood cells			Skin	5.6E-02	2.1E-01
+24	Cr-51	red blood cells			Spleen	1.6E+00	5.8E+00
+24	Cr-51	red blood cells			Testes	6.4E-02	2.4E-01
+24	Cr-51	red blood cells			Thymus	1.3E-01	5.0E-01
+24	Cr-51	red blood cells			Thyroid	1.3E-01	4.7E-01
+24	Cr-51	red blood cells			Urinary Bladder Wall	8.2E-02	3.0E-01
+24	Cr-51	red blood cells			Uterus	9.1E-02	3.4E-01
+24	Cr-51	red blood cells			Effective Dose Equivalent	2.6E-01	9.6E-01
+29	Ga-67	citrate			Adrenals	1.3E-01	4.7E-01
+29	Ga-67	citrate			Brain	5.4E-02	2.0E-01
+29	Ga-67	citrate			Breasts	4.6E-02	1.7E-01
+29	Ga-67	citrate			Gallbladder Wall	8.3E-02	3.1E-01
+29	Ga-67	citrate			LLI Wall	2.6E-01	9.7E-01
+29	Ga-67	citrate			Small Intestine	8.6E-02	3.2E-01
+29	Ga-67	citrate			Stomach	6.9E-02	2.6E-01
+29	Ga-67	citrate			ULI Wall	1.5E-01	5.4E-01
+29	Ga-67	citrate			Heart Wall	6.7E-02	2.5E-01
+29	Ga-67	citrate			Kidneys	1.1E-01	4.2E-01
+29	Ga-67	citrate			Liver	1.1E-01	4.2E-01
+29	Ga-67	citrate			Lungs	6.1E-02	2.3E-01
+29	Ga-67	citrate			Muscle	5.9E-02	2.2E-01
+29	Ga-67	citrate			Ovaries	8.7E-02	3.2E-01
+29	Ga-67	citrate			Pancreas	7.9E-02	2.9E-01
+29	Ga-67	citrate			Red Marrow	1.2E-01	4.6E-01
+29	Ga-67	citrate			Bone Surfaces	3.2E-01	1.2E+00
+29	Ga-67	citrate			Skin	4.4E-02	1.6E-01
+29	Ga-67	citrate			Spleen	1.4E-01	5.2E-01
+29	Ga-67	citrate			Testes	5.5E-02	2.0E-01
+29	Ga-67	citrate			Thymus	5.9E-02	2.2E-01
+29	Ga-67	citrate			Thyroid	6.0E-02	2.2E-01
+29	Ga-67	citrate			Urinary Bladder Wall	9.0E-02	3.3E-01
+29	Ga-67	citrate			Uterus	7.9E-02	2.9E-01
+29	Ga-67	citrate			Effective Dose Equivalent	1.1E-01	4.1E-01
+30	Ga-68	citrate			Adrenals	3.2E-02	1.2E-01
+30	Ga-68	citrate			Brain	1.1E-02	4.2E-02
+30	Ga-68	citrate			Breasts	1.1E-02	4.1E-02
+30	Ga-68	citrate			Gallbladder Wall	1.7E-02	6.2E-02
+30	Ga-68	citrate			LLI Wall	2.1E-02	7.8E-02
+30	Ga-68	citrate			Small Intestine	8.8E-02	3.3E-01
+30	Ga-68	citrate			Stomach	1.4E-02	5.3E-02
+30	Ga-68	citrate			ULI Wall	6.6E-02	2.5E-01
+30	Ga-68	citrate			Heart Wall	1.3E-02	4.9E-02
+30	Ga-68	citrate			Kidneys	2.7E-02	9.8E-02
+30	Ga-68	citrate			Liver	2.7E-02	1.0E-01
+30	Ga-68	citrate			Lungs	1.2E-02	4.6E-02
+30	Ga-68	citrate			Muscle	1.3E-02	4.7E-02
+30	Ga-68	citrate			Ovaries	1.8E-02	6.5E-02
+30	Ga-68	citrate			Pancreas	1.5E-02	5.5E-02
+30	Ga-68	citrate			Red Marrow	2.1E-02	7.9E-02
+30	Ga-68	citrate			Bone Surfaces	1.7E-02	6.3E-02
+30	Ga-68	citrate			Skin	1.1E-02	4.0E-02
+30	Ga-68	citrate			Spleen	3.6E-02	1.3E-01
+30	Ga-68	citrate			Testes	1.2E-02	4.5E-02
+30	Ga-68	citrate			Thymus	1.2E-02	4.6E-02
+30	Ga-68	citrate			Thyroid	1.2E-02	4.5E-02
+30	Ga-68	citrate			Urinary Bladder Wall	2.0E-02	7.4E-02
+30	Ga-68	citrate			Uterus	1.7E-02	6.2E-02
+30	Ga-68	citrate			Effective Dose Equivalent	2.6E-02	9.6E-02
+31	Se-75	selenomethionine			Adrenals	3.2E+00	1.2E+01
+31	Se-75	selenomethionine			Brain	1.4E+00	5.1E+00
+31	Se-75	selenomethionine			Breasts	1.4E+00	5.1E+00
+31	Se-75	selenomethionine			Gallbladder Wall	3.8E+00	1.4E+01
+31	Se-75	selenomethionine			LLI Wall	2.4E+00	8.7E+00
+31	Se-75	selenomethionine			Small Intestine	2.4E+00	8.9E+00
+31	Se-75	selenomethionine			Stomach	2.5E+00	9.1E+00
+31	Se-75	selenomethionine			ULI Wall	2.4E+00	9.0E+00
+31	Se-75	selenomethionine			Heart Wall	2.6E+00	9.5E+00
+31	Se-75	selenomethionine			Kidneys	5.2E+00	1.9E+01
+31	Se-75	selenomethionine			Liver	6.0E+00	2.2E+01
+31	Se-75	selenomethionine			Lungs	2.7E+00	9.8E+00
+31	Se-75	selenomethionine			Muscle	2.0E+00	7.3E+00
+31	Se-75	selenomethionine			Ovaries	2.7E+00	1.0E+01
+31	Se-75	selenomethionine			Pancreas	3.3E+00	1.2E+01
+31	Se-75	selenomethionine			Red Marrow	2.1E+00	7.7E+00
+31	Se-75	selenomethionine			Bone Surfaces	3.0E+00	1.1E+01
+31	Se-75	selenomethionine			Skin	1.2E+00	4.4E+00
+31	Se-75	selenomethionine			Spleen	3.7E+00	1.4E+01
+31	Se-75	selenomethionine			Testes	2.0E+00	7.5E+00
+31	Se-75	selenomethionine			Thymus	2.0E+00	7.6E+00
+31	Se-75	selenomethionine			Thyroid	2.6E+00	9.7E+00
+31	Se-75	selenomethionine			Urinary Bladder Wall	2.1E+00	7.7E+00
+31	Se-75	selenomethionine			Uterus	2.4E+00	9.0E+00
+31	Se-75	selenomethionine			Effective Dose Equivalent	2.9E+00	1.1E+01
+32	Kr-81m	krypton gas	inhalation		Adrenals	4.3E-06	1.6E-05
+32	Kr-81m	krypton gas	inhalation		Brain	1.7E-07	6.1E-07
+32	Kr-81m	krypton gas	inhalation		Breasts	4.3E-06	1.6E-05
+32	Kr-81m	krypton gas	inhalation		Gallbladder Wall	1.4E-06	5.1E-06
+32	Kr-81m	krypton gas	inhalation		LLI Wall	7.4E-08	2.7E-07
+32	Kr-81m	krypton gas	inhalation		Small Intestine	2.7E-07	1.0E-06
+32	Kr-81m	krypton gas	inhalation		Stomach	2.1E-06	7.9E-06
+32	Kr-81m	krypton gas	inhalation		ULI Wall	3.6E-07	1.3E-06
+32	Kr-81m	krypton gas	inhalation		Heart Wall	7.8E-06	2.9E-05
+32	Kr-81m	krypton gas	inhalation		Kidneys	1.2E-06	4.6E-06
+32	Kr-81m	krypton gas	inhalation		Liver	3.6E-06	1.3E-05
+32	Kr-81m	krypton gas	inhalation		Lungs	2.0E-04	7.4E-04
+32	Kr-81m	krypton gas	inhalation		Muscle	1.7E-06	6.4E-06
+32	Kr-81m	krypton gas	inhalation		Ovaries	1.3E-07	5.0E-07
+32	Kr-81m	krypton gas	inhalation		Pancreas	3.0E-06	1.1E-05
+32	Kr-81m	krypton gas	inhalation		Red Marrow	2.1E-06	7.7E-06
+32	Kr-81m	krypton gas	inhalation		Bone Surfaces	2.3E-06	8.5E-06
+32	Kr-81m	krypton gas	inhalation		Skin	7.6E-07	2.8E-06
+32	Kr-81m	krypton gas	inhalation		Spleen	3.0E-06	1.1E-05
+32	Kr-81m	krypton gas	inhalation		Testes	1.0E-08	3.8E-08
+32	Kr-81m	krypton gas	inhalation		Thymus	5.0E-06	1.9E-05
+32	Kr-81m	krypton gas	inhalation		Thyroid	1.6E-06	5.9E-06
+32	Kr-81m	krypton gas	inhalation		Urinary Bladder Wall	3.6E-08	1.3E-07
+32	Kr-81m	krypton gas	inhalation		Uterus	9.9E-08	3.7E-07
+32	Kr-81m	krypton gas	inhalation		Effective Dose Equivalent	2.7E-05	9.8E-05
+33	Kr-81m	krypton gas	injection		Adrenals	4.5E-06	1.7E-05
+33	Kr-81m	krypton gas	injection		Brain	9.7E-08	3.6E-07
+33	Kr-81m	krypton gas	injection		Breasts	4.5E-06	1.7E-05
+33	Kr-81m	krypton gas	injection		Gallbladder Wall	1.7E-06	6.4E-06
+33	Kr-81m	krypton gas	injection		LLI Wall	8.9E-08	3.3E-07
+33	Kr-81m	krypton gas	injection		Small Intestine	3.0E-07	1.1E-06
+33	Kr-81m	krypton gas	injection		Stomach	2.8E-06	1.0E-05
+33	Kr-81m	krypton gas	injection		ULI Wall	4.3E-07	1.6E-06
+33	Kr-81m	krypton gas	injection		Heart Wall	1.9E-04	7.1E-04
+33	Kr-81m	krypton gas	injection		Kidneys	1.2E-06	4.4E-06
+33	Kr-81m	krypton gas	injection		Liver	3.8E-06	1.4E-05
+33	Kr-81m	krypton gas	injection		Lungs	5.1E-05	1.9E-04
+33	Kr-81m	krypton gas	injection		Muscle	1.6E-06	6.0E-06
+33	Kr-81m	krypton gas	injection		Ovaries	1.2E-07	4.4E-07
+33	Kr-81m	krypton gas	injection		Pancreas	4.3E-06	1.6E-05
+33	Kr-81m	krypton gas	injection		Red Marrow	2.1E-06	7.6E-06
+33	Kr-81m	krypton gas	injection		Bone Surfaces	2.2E-06	8.3E-06
+33	Kr-81m	krypton gas	injection		Skin	6.7E-07	2.5E-06
+33	Kr-81m	krypton gas	injection		Spleen	2.4E-06	8.7E-06
+33	Kr-81m	krypton gas	injection		Testes	1.4E-08	5.2E-08
+33	Kr-81m	krypton gas	injection		Thymus	1.3E-05	5.0E-05
+33	Kr-81m	krypton gas	injection		Thyroid	1.1E-06	4.0E-06
+33	Kr-81m	krypton gas	injection		Urinary Bladder Wall	5.1E-08	1.9E-07
+33	Kr-81m	krypton gas	injection		Uterus	1.1E-07	4.2E-07
+33	Kr-81m	krypton gas	injection		Effective Dose Equivalent	2.0E-05	7.5E-05
+34	Kr-81m	krypton gas	oral		Adrenals	5.0E-06	1.9E-05
+34	Kr-81m	krypton gas	oral		Brain	1.5E-08	5.4E-08
+34	Kr-81m	krypton gas	oral		Breasts	1.1E-06	4.0E-06
+34	Kr-81m	krypton gas	oral		Gallbladder Wall	5.4E-06	2.0E-05
+34	Kr-81m	krypton gas	oral		LLI Wall	1.6E-06	5.8E-06
+34	Kr-81m	krypton gas	oral		Small Intestine	3.7E-06	1.4E-05
+34	Kr-81m	krypton gas	oral		Stomach	4.1E-04	1.5E-03
+34	Kr-81m	krypton gas	oral		ULI Wall	4.7E-06	1.7E-05
+34	Kr-81m	krypton gas	oral		Heart Wall	4.3E-06	1.6E-05
+34	Kr-81m	krypton gas	oral		Kidneys	5.0E-06	1.9E-05
+34	Kr-81m	krypton gas	oral		Liver	2.7E-06	9.9E-06
+34	Kr-81m	krypton gas	oral		Lungs	1.9E-06	7.2E-06
+34	Kr-81m	krypton gas	oral		Muscle	1.8E-06	6.7E-06
+34	Kr-81m	krypton gas	oral		Ovaries	1.1E-06	4.0E-06
+34	Kr-81m	krypton gas	oral		Pancreas	2.2E-05	8.2E-05
+34	Kr-81m	krypton gas	oral		Red Marrow	1.5E-06	5.4E-06
+34	Kr-81m	krypton gas	oral		Bone Surfaces	1.5E-06	5.4E-06
+34	Kr-81m	krypton gas	oral		Skin	6.5E-07	2.4E-06
+34	Kr-81m	krypton gas	oral		Spleen	1.4E-05	5.2E-05
+34	Kr-81m	krypton gas	oral		Testes	7.6E-08	2.8E-07
+34	Kr-81m	krypton gas	oral		Thymus	7.5E-07	2.8E-06
+34	Kr-81m	krypton gas	oral		Thyroid	6.6E-08	2.4E-07
+34	Kr-81m	krypton gas	oral		Urinary Bladder Wall	3.7E-07	1.4E-06
+34	Kr-81m	krypton gas	oral		Uterus	9.3E-07	3.4E-06
+34	Kr-81m	krypton gas	oral		Effective Dose Equivalent	2.8E-05	1.1E-04
+35	Rb-82	rubidium chloride			Adrenals	4.4E-04	1.6E-03
+35	Rb-82	rubidium chloride			Brain	3.2E-04	1.2E-03
+35	Rb-82	rubidium chloride			Breasts	3.3E-04	1.2E-03
+35	Rb-82	rubidium chloride			Gallbladder Wall	4.2E-04	1.5E-03
+35	Rb-82	rubidium chloride			LLI Wall	3.6E-04	1.3E-03
+35	Rb-82	rubidium chloride			Small Intestine	3.8E-04	1.4E-03
+35	Rb-82	rubidium chloride			Stomach	3.8E-04	1.4E-03
+35	Rb-82	rubidium chloride			ULI Wall	3.8E-04	1.4E-03
+35	Rb-82	rubidium chloride			Heart Wall	1.8E-03	6.7E-03
+35	Rb-82	rubidium chloride			Kidneys	9.0E-03	3.3E-02
+35	Rb-82	rubidium chloride			Liver	8.3E-04	3.1E-03
+35	Rb-82	rubidium chloride			Lungs	1.7E-03	6.4E-03
+35	Rb-82	rubidium chloride			Muscle	3.5E-04	1.3E-03
+35	Rb-82	rubidium chloride			Ovaries	3.7E-04	1.4E-03
+35	Rb-82	rubidium chloride			Pancreas	4.2E-04	1.6E-03
+35	Rb-82	rubidium chloride			Red Marrow	4.5E-04	1.7E-03
+35	Rb-82	rubidium chloride			Bone Surfaces	3.3E-04	1.2E-03
+35	Rb-82	rubidium chloride			Skin	3.2E-04	1.2E-03
+35	Rb-82	rubidium chloride			Spleen	4.1E-04	1.5E-03
+35	Rb-82	rubidium chloride			Testes	2.6E-04	9.5E-04
+35	Rb-82	rubidium chloride			Thymus	3.7E-04	1.4E-03
+35	Rb-82	rubidium chloride			Thyroid	3.4E-04	1.3E-03
+35	Rb-82	rubidium chloride			Urinary Bladder Wall	3.6E-04	1.3E-03
+35	Rb-82	rubidium chloride			Uterus	3.7E-04	1.4E-03
+35	Rb-82	rubidium chloride			Effective Dose Equivalent	1.2E-03	4.3E-03
+36	Sr-85	strontium nitrate			Adrenals	9.0E-01	3.3E+00
+36	Sr-85	strontium nitrate			Brain	8.8E-01	3.2E+00
+36	Sr-85	strontium nitrate			Breasts	4.0E-01	1.5E+00
+36	Sr-85	strontium nitrate			Gallbladder Wall	6.0E-01	2.2E+00
+36	Sr-85	strontium nitrate			LLI Wall	9.8E-01	3.6E+00
+36	Sr-85	strontium nitrate			Small Intestine	6.8E-01	2.5E+00
+36	Sr-85	strontium nitrate			Stomach	5.5E-01	2.0E+00
+36	Sr-85	strontium nitrate			ULI Wall	6.9E-01	2.5E+00
+36	Sr-85	strontium nitrate			Heart Wall	6.2E-01	2.3E+00
+36	Sr-85	strontium nitrate			Kidneys	6.5E-01	2.4E+00
+36	Sr-85	strontium nitrate			Liver	5.8E-01	2.1E+00
+36	Sr-85	strontium nitrate			Lungs	6.3E-01	2.3E+00
+36	Sr-85	strontium nitrate			Muscle	6.7E-01	2.5E+00
+36	Sr-85	strontium nitrate			Ovaries	7.5E-01	2.8E+00
+36	Sr-85	strontium nitrate			Pancreas	7.0E-01	2.6E+00
+36	Sr-85	strontium nitrate			Red Marrow	1.4E+00	5.3E+00
+36	Sr-85	strontium nitrate			Bone Surfaces	2.0E+00	7.6E+00
+36	Sr-85	strontium nitrate			Skin	4.9E-01	1.8E+00
+36	Sr-85	strontium nitrate			Spleen	5.8E-01	2.1E+00
+36	Sr-85	strontium nitrate			Testes	5.0E-01	1.9E+00
+36	Sr-85	strontium nitrate			Thymus	5.5E-01	2.0E+00
+36	Sr-85	strontium nitrate			Thyroid	7.0E-01	2.6E+00
+36	Sr-85	strontium nitrate			Urinary Bladder Wall	6.3E-01	2.3E+00
+36	Sr-85	strontium nitrate			Uterus	6.5E-01	2.4E+00
+36	Sr-85	strontium nitrate			Effective Dose Equivalent	8.3E-01	3.1E+00
+37	Tc-99m	albumin microspheres			Adrenals	7.3E-03	2.7E-02
+37	Tc-99m	albumin microspheres			Brain	1.2E-03	4.5E-03
+37	Tc-99m	albumin microspheres			Breasts	4.6E-03	1.7E-02
+37	Tc-99m	albumin microspheres			Gallbladder Wall	4.7E-03	1.8E-02
+37	Tc-99m	albumin microspheres			LLI Wall	7.8E-03	2.9E-02
+37	Tc-99m	albumin microspheres			Small Intestine	3.9E-03	1.5E-02
+37	Tc-99m	albumin microspheres			Stomach	1.8E-02	6.5E-02
+37	Tc-99m	albumin microspheres			ULI Wall	9.0E-03	3.3E-02
+37	Tc-99m	albumin microspheres			Heart Wall	8.7E-03	3.2E-02
+37	Tc-99m	albumin microspheres			Kidneys	3.6E-02	1.3E-01
+37	Tc-99m	albumin microspheres			Liver	5.5E-03	2.0E-02
+37	Tc-99m	albumin microspheres			Lungs	5.8E-02	2.2E-01
+37	Tc-99m	albumin microspheres			Muscle	3.2E-03	1.2E-02
+37	Tc-99m	albumin microspheres			Ovaries	3.4E-03	1.3E-02
+37	Tc-99m	albumin microspheres			Pancreas	7.5E-03	2.8E-02
+37	Tc-99m	albumin microspheres			Red Marrow	3.8E-03	1.4E-02
+37	Tc-99m	albumin microspheres			Bone Surfaces	5.6E-03	2.1E-02
+37	Tc-99m	albumin microspheres			Skin	1.6E-03	6.1E-03
+37	Tc-99m	albumin microspheres			Spleen	6.8E-03	2.5E-02
+37	Tc-99m	albumin microspheres			Testes	1.5E-03	5.6E-03
+37	Tc-99m	albumin microspheres			Thymus	5.8E-03	2.1E-02
+37	Tc-99m	albumin microspheres			Thyroid	1.4E-02	5.0E-02
+37	Tc-99m	albumin microspheres			Urinary Bladder Wall	1.0E-02	3.8E-02
+37	Tc-99m	albumin microspheres			Uterus	3.3E-03	1.2E-02
+37	Tc-99m	albumin microspheres			Effective Dose Equivalent	1.4E-02	5.4E-02
+38	Tc-99m	IDA derivatives (disofenin, mebrofenin)	normal hepatobiliary condition		Adrenals	3.6E-03	1.3E-02
+38	Tc-99m	IDA derivatives (disofenin, mebrofenin)	normal hepatobiliary condition		Brain	6.9E-05	2.6E-04
+38	Tc-99m	IDA derivatives (disofenin, mebrofenin)	normal hepatobiliary condition		Breasts	4.7E-04	1.7E-03
+38	Tc-99m	IDA derivatives (disofenin, mebrofenin)	normal hepatobiliary condition		Gallbladder Wall	1.1E-01	4.0E-01
+38	Tc-99m	IDA derivatives (disofenin, mebrofenin)	normal hepatobiliary condition		LLI Wall	6.0E-02	2.2E-01
+38	Tc-99m	IDA derivatives (disofenin, mebrofenin)	normal hepatobiliary condition		Small Intestine	4.4E-02	1.6E-01
+38	Tc-99m	IDA derivatives (disofenin, mebrofenin)	normal hepatobiliary condition		Stomach	5.6E-03	2.1E-02
+38	Tc-99m	IDA derivatives (disofenin, mebrofenin)	normal hepatobiliary condition		ULI Wall	8.6E-02	3.2E-01
+38	Tc-99m	IDA derivatives (disofenin, mebrofenin)	normal hepatobiliary condition		Heart Wall	1.4E-03	5.4E-03
+38	Tc-99m	IDA derivatives (disofenin, mebrofenin)	normal hepatobiliary condition		Kidneys	6.0E-03	2.2E-02
+38	Tc-99m	IDA derivatives (disofenin, mebrofenin)	normal hepatobiliary condition		Liver	1.4E-02	5.2E-02
+38	Tc-99m	IDA derivatives (disofenin, mebrofenin)	normal hepatobiliary condition		Lungs	1.1E-03	4.2E-03
+38	Tc-99m	IDA derivatives (disofenin, mebrofenin)	normal hepatobiliary condition		Muscle	3.0E-03	1.1E-02
+38	Tc-99m	IDA derivatives (disofenin, mebrofenin)	normal hepatobiliary condition		Ovaries	1.9E-02	7.1E-02
+38	Tc-99m	IDA derivatives (disofenin, mebrofenin)	normal hepatobiliary condition		Pancreas	5.6E-03	2.1E-02
+38	Tc-99m	IDA derivatives (disofenin, mebrofenin)	normal hepatobiliary condition		Red Marrow	3.9E-03	1.5E-02
+38	Tc-99m	IDA derivatives (disofenin, mebrofenin)	normal hepatobiliary condition		Bone Surfaces	3.8E-03	1.4E-02
+38	Tc-99m	IDA derivatives (disofenin, mebrofenin)	normal hepatobiliary condition		Skin	9.2E-04	3.4E-03
+38	Tc-99m	IDA derivatives (disofenin, mebrofenin)	normal hepatobiliary condition		Spleen	2.5E-03	9.3E-03
+38	Tc-99m	IDA derivatives (disofenin, mebrofenin)	normal hepatobiliary condition		Testes	1.7E-03	6.3E-03
+38	Tc-99m	IDA derivatives (disofenin, mebrofenin)	normal hepatobiliary condition		Thymus	3.7E-04	1.4E-03
+38	Tc-99m	IDA derivatives (disofenin, mebrofenin)	normal hepatobiliary condition		Thyroid	1.2E-04	4.5E-04
+38	Tc-99m	IDA derivatives (disofenin, mebrofenin)	normal hepatobiliary condition		Urinary Bladder Wall	2.7E-02	9.9E-02
+38	Tc-99m	IDA derivatives (disofenin, mebrofenin)	normal hepatobiliary condition		Uterus	1.4E-02	5.1E-02
+38	Tc-99m	IDA derivatives (disofenin, mebrofenin)	normal hepatobiliary condition		Effective Dose Equivalent	2.5E-02	9.3E-02
+39	Tc-99m	DMSA			Adrenals	1.2E-02	4.3E-02
+39	Tc-99m	DMSA			Brain	1.3E-03	4.9E-03
+39	Tc-99m	DMSA			Breasts	1.4E-03	5.0E-03
+39	Tc-99m	DMSA			Gallbladder Wall	7.5E-03	2.8E-02
+39	Tc-99m	DMSA			LLI Wall	3.3E-03	1.2E-02
+39	Tc-99m	DMSA			Small Intestine	5.0E-03	1.9E-02
+39	Tc-99m	DMSA			Stomach	5.2E-03	1.9E-02
+39	Tc-99m	DMSA			ULI Wall	4.9E-03	1.8E-02
+39	Tc-99m	DMSA			Heart Wall	2.9E-03	1.1E-02
+39	Tc-99m	DMSA			Kidneys	1.9E-01	7.0E-01
+39	Tc-99m	DMSA			Liver	5.7E-03	2.1E-02
+39	Tc-99m	DMSA			Lungs	2.4E-03	9.0E-03
+39	Tc-99m	DMSA			Muscle	2.9E-03	1.1E-02
+39	Tc-99m	DMSA			Ovaries	3.5E-03	1.3E-02
+39	Tc-99m	DMSA			Pancreas	8.7E-03	3.2E-02
+39	Tc-99m	DMSA			Red Marrow	4.1E-03	1.5E-02
+39	Tc-99m	DMSA			Bone Surfaces	5.0E-03	1.9E-02
+39	Tc-99m	DMSA			Skin	1.6E-03	5.8E-03
+39	Tc-99m	DMSA			Spleen	1.1E-02	4.0E-02
+39	Tc-99m	DMSA			Testes	1.8E-03	6.8E-03
+39	Tc-99m	DMSA			Thymus	1.8E-03	6.6E-03
+39	Tc-99m	DMSA			Thyroid	1.6E-03	6.0E-03
+39	Tc-99m	DMSA			Urinary Bladder Wall	1.5E-02	5.4E-02
+39	Tc-99m	DMSA			Uterus	4.2E-03	1.6E-02
+39	Tc-99m	DMSA			Effective Dose Equivalent	1.6E-02	6.0E-02
+40	Tc-99m	DTPA	normal renal function		Adrenals	2.0E-03	7.4E-03
+40	Tc-99m	DTPA	normal renal function		Brain	1.3E-03	4.7E-03
+40	Tc-99m	DTPA	normal renal function		Breasts	1.1E-03	4.0E-03
+40	Tc-99m	DTPA	normal renal function		Gallbladder Wall	2.2E-03	8.1E-03
+40	Tc-99m	DTPA	normal renal function		LLI Wall	5.6E-03	2.1E-02
+40	Tc-99m	DTPA	normal renal function		Small Intestine	3.4E-03	1.3E-02
+40	Tc-99m	DTPA	normal renal function		Stomach	1.9E-03	6.9E-03
+40	Tc-99m	DTPA	normal renal function		ULI Wall	2.9E-03	1.1E-02
+40	Tc-99m	DTPA	normal renal function		Heart Wall	1.7E-03	6.3E-03
+40	Tc-99m	DTPA	normal renal function		Kidneys	5.7E-03	2.1E-02
+40	Tc-99m	DTPA	normal renal function		Liver	1.8E-03	6.6E-03
+40	Tc-99m	DTPA	normal renal function		Lungs	1.5E-03	5.5E-03
+40	Tc-99m	DTPA	normal renal function		Muscle	2.2E-03	8.3E-03
+40	Tc-99m	DTPA	normal renal function		Ovaries	5.5E-03	2.0E-02
+40	Tc-99m	DTPA	normal renal function		Pancreas	2.1E-03	7.7E-03
+40	Tc-99m	DTPA	normal renal function		Red Marrow	2.2E-03	8.0E-03
+40	Tc-99m	DTPA	normal renal function		Bone Surfaces	3.3E-03	1.2E-02
+40	Tc-99m	DTPA	normal renal function		Skin	1.2E-03	4.6E-03
+40	Tc-99m	DTPA	normal renal function		Spleen	1.9E-03	6.8E-03
+40	Tc-99m	DTPA	normal renal function		Testes	3.8E-03	1.4E-02
+40	Tc-99m	DTPA	normal renal function		Thymus	1.5E-03	5.6E-03
+40	Tc-99m	DTPA	normal renal function		Thyroid	1.5E-03	5.6E-03
+40	Tc-99m	DTPA	normal renal function		Urinary Bladder Wall	7.7E-02	2.8E-01
+40	Tc-99m	DTPA	normal renal function		Uterus	1.0E-02	3.7E-02
+40	Tc-99m	DTPA	normal renal function		Effective Dose Equivalent	8.2E-03	3.0E-02
+41	Tc-99m	aerosol	fast clearance from lungs	DTPA aerosol	Adrenals	1.9E-03	7.2E-03
+41	Tc-99m	aerosol	fast clearance from lungs	DTPA aerosol	Brain	6.8E-04	2.5E-03
+41	Tc-99m	aerosol	fast clearance from lungs	DTPA aerosol	Breasts	1.4E-03	5.2E-03
+41	Tc-99m	aerosol	fast clearance from lungs	DTPA aerosol	Gallbladder Wall	1.8E-03	6.7E-03
+41	Tc-99m	aerosol	fast clearance from lungs	DTPA aerosol	LLI Wall	5.2E-03	1.9E-02
+41	Tc-99m	aerosol	fast clearance from lungs	DTPA aerosol	Small Intestine	3.5E-03	1.3E-02
+41	Tc-99m	aerosol	fast clearance from lungs	DTPA aerosol	Stomach	2.4E-03	9.0E-03
+41	Tc-99m	aerosol	fast clearance from lungs	DTPA aerosol	ULI Wall	5.3E-03	2.0E-02
+41	Tc-99m	aerosol	fast clearance from lungs	DTPA aerosol	Heart Wall	2.5E-03	9.3E-03
+41	Tc-99m	aerosol	fast clearance from lungs	DTPA aerosol	Kidneys	3.0E-03	1.1E-02
+41	Tc-99m	aerosol	fast clearance from lungs	DTPA aerosol	Liver	1.7E-03	6.4E-03
+41	Tc-99m	aerosol	fast clearance from lungs	DTPA aerosol	Lungs	1.4E-02	5.3E-02
+41	Tc-99m	aerosol	fast clearance from lungs	DTPA aerosol	Muscle	1.5E-03	5.6E-03
+41	Tc-99m	aerosol	fast clearance from lungs	DTPA aerosol	Ovaries	3.3E-03	1.2E-02
+41	Tc-99m	aerosol	fast clearance from lungs	DTPA aerosol	Pancreas	1.9E-03	7.1E-03
+41	Tc-99m	aerosol	fast clearance from lungs	DTPA aerosol	Red Marrow	1.6E-03	5.9E-03
+41	Tc-99m	aerosol	fast clearance from lungs	DTPA aerosol	Bone Surfaces	2.4E-03	8.7E-03
+41	Tc-99m	aerosol	fast clearance from lungs	DTPA aerosol	Skin	7.8E-04	2.9E-03
+41	Tc-99m	aerosol	fast clearance from lungs	DTPA aerosol	Spleen	1.7E-03	6.2E-03
+41	Tc-99m	aerosol	fast clearance from lungs	DTPA aerosol	Testes	1.7E-03	6.4E-03
+41	Tc-99m	aerosol	fast clearance from lungs	DTPA aerosol	Thymus	1.8E-03	6.7E-03
+41	Tc-99m	aerosol	fast clearance from lungs	DTPA aerosol	Thyroid	1.1E-03	4.1E-03
+41	Tc-99m	aerosol	fast clearance from lungs	DTPA aerosol	Urinary Bladder Wall	3.2E-02	1.2E-01
+41	Tc-99m	aerosol	fast clearance from lungs	DTPA aerosol	Uterus	4.8E-03	1.8E-02
+41	Tc-99m	aerosol	fast clearance from lungs	DTPA aerosol	Effective Dose Equivalent	6.1E-03	2.2E-02
+42	Tc-99m	bicisate (ECD)			Adrenals	2.5E-03	9.3E-03
+42	Tc-99m	bicisate (ECD)			Brain	5.5E-03	2.0E-02
+42	Tc-99m	bicisate (ECD)			Breasts	9.4E-04	3.5E-03
+42	Tc-99m	bicisate (ECD)			Gallbladder Wall	2.7E-02	1.0E-01
+42	Tc-99m	bicisate (ECD)			LLI Wall	1.5E-02	5.4E-02
+42	Tc-99m	bicisate (ECD)			Small Intestine	1.0E-02	3.7E-02
+42	Tc-99m	bicisate (ECD)			Stomach	2.5E-03	9.3E-03
+42	Tc-99m	bicisate (ECD)			ULI Wall	1.7E-02	6.2E-02
+42	Tc-99m	bicisate (ECD)			Heart Wall	1.8E-03	6.5E-03
+42	Tc-99m	bicisate (ECD)			Kidneys	7.7E-03	2.9E-02
+42	Tc-99m	bicisate (ECD)			Liver	5.4E-03	2.0E-02
+42	Tc-99m	bicisate (ECD)			Lungs	2.0E-03	7.4E-03
+42	Tc-99m	bicisate (ECD)			Muscle	2.4E-03	8.8E-03
+42	Tc-99m	bicisate (ECD)			Ovaries	7.8E-03	2.9E-02
+42	Tc-99m	bicisate (ECD)			Pancreas	2.9E-03	1.1E-02
+42	Tc-99m	bicisate (ECD)			Red Marrow	2.4E-03	9.0E-03
+42	Tc-99m	bicisate (ECD)			Bone Surfaces	3.7E-03	1.4E-02
+42	Tc-99m	bicisate (ECD)			Skin	1.2E-03	4.3E-03
+42	Tc-99m	bicisate (ECD)			Spleen	2.0E-03	7.3E-03
+42	Tc-99m	bicisate (ECD)			Testes	3.5E-03	1.3E-02
+42	Tc-99m	bicisate (ECD)			Thymus	1.2E-03	4.6E-03
+42	Tc-99m	bicisate (ECD)			Thyroid	1.3E-03	4.8E-03
+42	Tc-99m	bicisate (ECD)			Urinary Bladder Wall	7.3E-02	2.7E-01
+42	Tc-99m	bicisate (ECD)			Uterus	1.1E-02	4.1E-02
+42	Tc-99m	bicisate (ECD)			Effective Dose Equivalent	1.1E-02	4.2E-02
+43	Tc-99m	exametazime (HMPAO)			Adrenals	5.9E-03	2.2E-02
+43	Tc-99m	exametazime (HMPAO)			Brain	6.9E-03	2.5E-02
+43	Tc-99m	exametazime (HMPAO)			Breasts	1.9E-03	7.0E-03
+43	Tc-99m	exametazime (HMPAO)			Gallbladder Wall	5.1E-02	1.9E-01
+43	Tc-99m	exametazime (HMPAO)			LLI Wall	1.5E-02	5.7E-02
+43	Tc-99m	exametazime (HMPAO)			Small Intestine	1.2E-02	4.6E-02
+43	Tc-99m	exametazime (HMPAO)			Stomach	4.2E-03	1.5E-02
+43	Tc-99m	exametazime (HMPAO)			ULI Wall	2.2E-02	8.0E-02
+43	Tc-99m	exametazime (HMPAO)			Heart Wall	3.8E-03	1.4E-02
+43	Tc-99m	exametazime (HMPAO)			Kidneys	3.5E-02	1.3E-01
+43	Tc-99m	exametazime (HMPAO)			Liver	1.5E-02	5.4E-02
+43	Tc-99m	exametazime (HMPAO)			Lungs	1.1E-02	4.2E-02
+43	Tc-99m	exametazime (HMPAO)			Muscle	2.9E-03	1.1E-02
+43	Tc-99m	exametazime (HMPAO)			Ovaries	7.0E-03	2.6E-02
+43	Tc-99m	exametazime (HMPAO)			Pancreas	5.9E-03	2.2E-02
+43	Tc-99m	exametazime (HMPAO)			Red Marrow	3.5E-03	1.3E-02
+43	Tc-99m	exametazime (HMPAO)			Bone Surfaces	4.9E-03	1.8E-02
+43	Tc-99m	exametazime (HMPAO)			Skin	1.5E-03	5.6E-03
+43	Tc-99m	exametazime (HMPAO)			Spleen	4.2E-03	1.5E-02
+43	Tc-99m	exametazime (HMPAO)			Testes	2.3E-03	8.4E-03
+43	Tc-99m	exametazime (HMPAO)			Thymus	2.4E-03	8.8E-03
+43	Tc-99m	exametazime (HMPAO)			Thyroid	2.7E-02	1.0E-01
+43	Tc-99m	exametazime (HMPAO)			Urinary Bladder Wall	2.8E-02	1.0E-01
+43	Tc-99m	exametazime (HMPAO)			Uterus	7.1E-03	2.6E-02
+43	Tc-99m	exametazime (HMPAO)			Effective Dose Equivalent	1.4E-02	5.1E-02
+44	Tc-99m	glucoheptonate			Adrenals	4.1E-03	1.5E-02
+44	Tc-99m	glucoheptonate			Brain	1.2E-03	4.6E-03
+44	Tc-99m	glucoheptonate			Breasts	1.1E-03	4.1E-03
+44	Tc-99m	glucoheptonate			Gallbladder Wall	3.4E-03	1.3E-02
+44	Tc-99m	glucoheptonate			LLI Wall	5.6E-03	2.1E-02
+44	Tc-99m	glucoheptonate			Small Intestine	3.9E-03	1.4E-02
+44	Tc-99m	glucoheptonate			Stomach	2.5E-03	9.4E-03
+44	Tc-99m	glucoheptonate			ULI Wall	3.4E-03	1.3E-02
+44	Tc-99m	glucoheptonate			Heart Wall	1.9E-03	7.1E-03
+44	Tc-99m	glucoheptonate			Kidneys	4.4E-02	1.6E-01
+44	Tc-99m	glucoheptonate			Liver	3.2E-03	1.2E-02
+44	Tc-99m	glucoheptonate			Lungs	1.7E-03	6.2E-03
+44	Tc-99m	glucoheptonate			Muscle	2.5E-03	9.1E-03
+44	Tc-99m	glucoheptonate			Ovaries	5.5E-03	2.0E-02
+44	Tc-99m	glucoheptonate			Pancreas	3.5E-03	1.3E-02
+44	Tc-99m	glucoheptonate			Red Marrow	2.6E-03	9.5E-03
+44	Tc-99m	glucoheptonate			Bone Surfaces	3.7E-03	1.4E-02
+44	Tc-99m	glucoheptonate			Skin	1.3E-03	4.8E-03
+44	Tc-99m	glucoheptonate			Spleen	3.7E-03	1.4E-02
+44	Tc-99m	glucoheptonate			Testes	3.7E-03	1.4E-02
+44	Tc-99m	glucoheptonate			Thymus	1.5E-03	5.6E-03
+44	Tc-99m	glucoheptonate			Thyroid	1.5E-03	5.5E-03
+44	Tc-99m	glucoheptonate			Urinary Bladder Wall	7.4E-02	2.7E-01
+44	Tc-99m	glucoheptonate			Uterus	9.9E-03	3.6E-02
+44	Tc-99m	glucoheptonate			Effective Dose Equivalent	1.0E-02	3.8E-02
+45	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HEDP	Adrenals	2.4E-03	8.8E-03
+45	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HEDP	Brain	1.6E-03	6.0E-03
+45	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HEDP	Breasts	1.0E-03	3.8E-03
+45	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HEDP	Gallbladder Wall	2.1E-03	7.7E-03
+45	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HEDP	LLI Wall	3.8E-03	1.4E-02
+45	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HEDP	Small Intestine	2.7E-03	1.0E-02
+45	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HEDP	Stomach	1.8E-03	6.5E-03
+45	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HEDP	ULI Wall	2.4E-03	8.8E-03
+45	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HEDP	Heart Wall	1.7E-03	6.4E-03
+45	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HEDP	Kidneys	9.3E-03	3.5E-02
+45	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HEDP	Liver	1.8E-03	6.6E-03
+45	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HEDP	Lungs	1.6E-03	5.8E-03
+45	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HEDP	Muscle	2.0E-03	7.4E-03
+45	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HEDP	Ovaries	3.8E-03	1.4E-02
+45	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HEDP	Pancreas	2.2E-03	8.1E-03
+45	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HEDP	Red Marrow	3.7E-03	1.4E-02
+45	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HEDP	Bone Surfaces	1.9E-02	7.1E-02
+45	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HEDP	Skin	1.2E-03	4.4E-03
+45	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HEDP	Spleen	2.0E-03	7.3E-03
+45	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HEDP	Testes	2.6E-03	9.6E-03
+45	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HEDP	Thymus	1.5E-03	5.5E-03
+45	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HEDP	Thyroid	1.6E-03	6.0E-03
+45	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HEDP	Urinary Bladder Wall	4.1E-02	1.5E-01
+45	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HEDP	Uterus	6.1E-03	2.2E-02
+45	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HEDP	Effective Dose Equivalent	6.1E-03	2.3E-02
+46	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HMDP	Adrenals	3.1E-03	1.2E-02
+46	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HMDP	Brain	2.7E-03	9.8E-03
+46	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HMDP	Breasts	1.3E-03	4.8E-03
+46	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HMDP	Gallbladder Wall	2.3E-03	8.4E-03
+46	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HMDP	LLI Wall	3.5E-03	1.3E-02
+46	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HMDP	Small Intestine	2.7E-03	1.0E-02
+46	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HMDP	Stomach	2.0E-03	7.3E-03
+46	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HMDP	ULI Wall	2.5E-03	9.1E-03
+46	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HMDP	Heart Wall	2.2E-03	8.1E-03
+46	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HMDP	Kidneys	6.0E-03	2.2E-02
+46	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HMDP	Liver	2.1E-03	7.7E-03
+46	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HMDP	Lungs	2.1E-03	7.9E-03
+46	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HMDP	Muscle	2.4E-03	8.8E-03
+46	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HMDP	Ovaries	3.4E-03	1.3E-02
+46	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HMDP	Pancreas	2.6E-03	9.5E-03
+46	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HMDP	Red Marrow	7.5E-03	2.8E-02
+46	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HMDP	Bone Surfaces	5.2E-02	1.9E-01
+46	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HMDP	Skin	1.5E-03	5.6E-03
+46	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HMDP	Spleen	2.2E-03	8.1E-03
+46	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HMDP	Testes	2.3E-03	8.5E-03
+46	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HMDP	Thymus	1.9E-03	7.0E-03
+46	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HMDP	Thyroid	2.3E-03	8.5E-03
+46	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HMDP	Urinary Bladder Wall	2.2E-02	8.0E-02
+46	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HMDP	Uterus	4.4E-03	1.6E-02
+46	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	HMDP	Effective Dose Equivalent	6.1E-03	2.3E-02
+47	Tc-99m	albumin (HSA)			Adrenals	6.0E-03	2.2E-02
+47	Tc-99m	albumin (HSA)			Brain	7.5E-03	2.8E-02
+47	Tc-99m	albumin (HSA)			Breasts	3.7E-03	1.4E-02
+47	Tc-99m	albumin (HSA)			Gallbladder Wall	5.5E-03	2.1E-02
+47	Tc-99m	albumin (HSA)			LLI Wall	4.0E-03	1.5E-02
+47	Tc-99m	albumin (HSA)			Small Intestine	4.3E-03	1.6E-02
+47	Tc-99m	albumin (HSA)			Stomach	4.9E-03	1.8E-02
+47	Tc-99m	albumin (HSA)			ULI Wall	4.3E-03	1.6E-02
+47	Tc-99m	albumin (HSA)			Heart Wall	2.1E-02	7.7E-02
+47	Tc-99m	albumin (HSA)			Kidneys	8.6E-03	3.2E-02
+47	Tc-99m	albumin (HSA)			Liver	8.2E-03	3.0E-02
+47	Tc-99m	albumin (HSA)			Lungs	1.5E-02	5.6E-02
+47	Tc-99m	albumin (HSA)			Muscle	3.6E-03	1.3E-02
+47	Tc-99m	albumin (HSA)			Ovaries	4.2E-03	1.6E-02
+47	Tc-99m	albumin (HSA)			Pancreas	6.3E-03	2.3E-02
+47	Tc-99m	albumin (HSA)			Red Marrow	4.3E-03	1.6E-02
+47	Tc-99m	albumin (HSA)			Bone Surfaces	7.0E-03	2.6E-02
+47	Tc-99m	albumin (HSA)			Skin	2.4E-03	8.8E-03
+47	Tc-99m	albumin (HSA)			Spleen	1.5E-02	5.7E-02
+47	Tc-99m	albumin (HSA)			Testes	2.9E-03	1.1E-02
+47	Tc-99m	albumin (HSA)			Thymus	6.5E-03	2.4E-02
+47	Tc-99m	albumin (HSA)			Thyroid	3.8E-03	1.4E-02
+47	Tc-99m	albumin (HSA)			Urinary Bladder Wall	5.3E-03	2.0E-02
+47	Tc-99m	albumin (HSA)			Uterus	4.3E-03	1.6E-02
+47	Tc-99m	albumin (HSA)			Effective Dose Equivalent	7.9E-03	2.9E-02
+48	Tc-99m	MAA			Adrenals	6.7E-03	2.5E-02
+48	Tc-99m	MAA			Brain	9.2E-04	3.4E-03
+48	Tc-99m	MAA			Breasts	5.0E-03	1.8E-02
+48	Tc-99m	MAA			Gallbladder Wall	5.6E-03	2.1E-02
+48	Tc-99m	MAA			LLI Wall	1.7E-03	6.1E-03
+48	Tc-99m	MAA			Small Intestine	2.0E-03	7.3E-03
+48	Tc-99m	MAA			Stomach	3.7E-03	1.4E-02
+48	Tc-99m	MAA			ULI Wall	2.2E-03	8.2E-03
+48	Tc-99m	MAA			Heart Wall	9.5E-03	3.5E-02
+48	Tc-99m	MAA			Kidneys	3.7E-03	1.4E-02
+48	Tc-99m	MAA			Liver	1.6E-02	5.9E-02
+48	Tc-99m	MAA			Lungs	6.7E-02	2.5E-01
+48	Tc-99m	MAA			Muscle	2.8E-03	1.1E-02
+48	Tc-99m	MAA			Ovaries	1.8E-03	6.7E-03
+48	Tc-99m	MAA			Pancreas	5.6E-03	2.1E-02
+48	Tc-99m	MAA			Red Marrow	3.3E-03	1.2E-02
+48	Tc-99m	MAA			Bone Surfaces	5.0E-03	1.9E-02
+48	Tc-99m	MAA			Skin	1.4E-03	5.4E-03
+48	Tc-99m	MAA			Spleen	4.1E-03	1.5E-02
+48	Tc-99m	MAA			Testes	1.1E-03	4.1E-03
+48	Tc-99m	MAA			Thymus	6.1E-03	2.3E-02
+48	Tc-99m	MAA			Thyroid	2.5E-03	9.3E-03
+48	Tc-99m	MAA			Urinary Bladder Wall	9.8E-03	3.6E-02
+48	Tc-99m	MAA			Uterus	2.3E-03	8.5E-03
+48	Tc-99m	MAA			Effective Dose Equivalent	1.3E-02	4.7E-02
+49	Tc-99m	MAG3	normal renal function		Adrenals	4.4E-04	1.6E-03
+49	Tc-99m	MAG3	normal renal function		Brain	1.0E-04	3.8E-04
+49	Tc-99m	MAG3	normal renal function		Breasts	1.1E-04	3.9E-04
+49	Tc-99m	MAG3	normal renal function		Gallbladder Wall	6.7E-04	2.5E-03
+49	Tc-99m	MAG3	normal renal function		LLI Wall	7.1E-03	2.6E-02
+49	Tc-99m	MAG3	normal renal function		Small Intestine	2.9E-03	1.1E-02
+49	Tc-99m	MAG3	normal renal function		Stomach	4.5E-04	1.7E-03
+49	Tc-99m	MAG3	normal renal function		ULI Wall	2.1E-03	7.8E-03
+49	Tc-99m	MAG3	normal renal function		Heart Wall	1.8E-04	6.8E-04
+49	Tc-99m	MAG3	normal renal function		Kidneys	4.1E-03	1.5E-02
+49	Tc-99m	MAG3	normal renal function		Liver	3.5E-04	1.3E-03
+49	Tc-99m	MAG3	normal renal function		Lungs	1.5E-04	5.5E-04
+49	Tc-99m	MAG3	normal renal function		Muscle	1.7E-03	6.3E-03
+49	Tc-99m	MAG3	normal renal function		Ovaries	6.6E-03	2.5E-02
+49	Tc-99m	MAG3	normal renal function		Pancreas	4.5E-04	1.7E-03
+49	Tc-99m	MAG3	normal renal function		Red Marrow	1.1E-03	4.2E-03
+49	Tc-99m	MAG3	normal renal function		Bone Surfaces	1.5E-03	5.6E-03
+49	Tc-99m	MAG3	normal renal function		Skin	5.5E-04	2.0E-03
+49	Tc-99m	MAG3	normal renal function		Spleen	4.1E-04	1.5E-03
+49	Tc-99m	MAG3	normal renal function		Testes	4.6E-03	1.7E-02
+49	Tc-99m	MAG3	normal renal function		Thymus	1.3E-04	5.0E-04
+49	Tc-99m	MAG3	normal renal function		Thyroid	1.3E-04	4.6E-04
+49	Tc-99m	MAG3	normal renal function		Urinary Bladder Wall	1.4E-01	5.1E-01
+49	Tc-99m	MAG3	normal renal function		Uterus	1.5E-02	5.5E-02
+49	Tc-99m	MAG3	normal renal function		Effective Dose Equivalent	1.2E-02	4.4E-02
+50	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	MDP	Adrenals	2.5E-03	9.1E-03
+50	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	MDP	Brain	1.9E-03	7.0E-03
+50	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	MDP	Breasts	9.5E-04	3.5E-03
+50	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	MDP	Gallbladder Wall	1.9E-03	6.8E-03
+50	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	MDP	LLI Wall	3.4E-03	1.3E-02
+50	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	MDP	Small Intestine	2.4E-03	8.9E-03
+50	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	MDP	Stomach	1.6E-03	5.8E-03
+50	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	MDP	ULI Wall	2.1E-03	7.9E-03
+50	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	MDP	Heart Wall	1.6E-03	6.0E-03
+50	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	MDP	Kidneys	8.6E-03	3.2E-02
+50	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	MDP	Liver	1.6E-03	6.0E-03
+50	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	MDP	Lungs	1.6E-03	5.8E-03
+50	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	MDP	Muscle	1.9E-03	7.2E-03
+50	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	MDP	Ovaries	3.3E-03	1.2E-02
+50	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	MDP	Pancreas	2.1E-03	7.6E-03
+50	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	MDP	Red Marrow	5.4E-03	2.0E-02
+50	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	MDP	Bone Surfaces	3.5E-02	1.3E-01
+50	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	MDP	Skin	1.2E-03	4.3E-03
+50	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	MDP	Spleen	1.8E-03	6.7E-03
+50	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	MDP	Testes	2.3E-03	8.4E-03
+50	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	MDP	Thymus	1.4E-03	5.1E-03
+50	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	MDP	Thyroid	1.7E-03	6.1E-03
+50	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	MDP	Urinary Bladder Wall	3.3E-02	1.2E-01
+50	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	MDP	Uterus	5.1E-03	1.9E-02
+50	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	MDP	Effective Dose Equivalent	6.1E-03	2.2E-02
+51	Tc-99m	sestamibi (MIBI)	resting subject		Adrenals	4.3E-03	
+51	Tc-99m	sestamibi (MIBI)	exercise		Adrenals	3.9E-03	
+51	Tc-99m	sestamibi (MIBI)	resting subject		Brain	1.8E-03	
+51	Tc-99m	sestamibi (MIBI)	exercise		Brain	1.9E-03	
+51	Tc-99m	sestamibi (MIBI)	resting subject		Breasts	1.7E-03	
+51	Tc-99m	sestamibi (MIBI)	exercise		Breasts	1.6E-03	
+51	Tc-99m	sestamibi (MIBI)	resting subject		Gallbladder Wall	1.8E-02	
+51	Tc-99m	sestamibi (MIBI)	exercise		Gallbladder Wall	2.5E-02	
+51	Tc-99m	sestamibi (MIBI)	resting subject		Small Intestine	2.7E-02	
+51	Tc-99m	sestamibi (MIBI)	exercise		Small Intestine	2.2E-02	
+51	Tc-99m	sestamibi (MIBI)	resting subject		Stomach	5.2E-03	
+51	Tc-99m	sestamibi (MIBI)	exercise		Stomach	4.7E-03	
+51	Tc-99m	sestamibi (MIBI)	resting subject		ULI Wall	5.0E-02	
+51	Tc-99m	sestamibi (MIBI)	exercise		ULI Wall	4.0E-02	
+51	Tc-99m	sestamibi (MIBI)	resting subject		Heart Wall	4.4E-03	
+51	Tc-99m	sestamibi (MIBI)	exercise		Heart Wall	4.8E-03	
+51	Tc-99m	sestamibi (MIBI)	resting subject		Kidneys	1.8E-02	
+51	Tc-99m	sestamibi (MIBI)	exercise		Kidneys	1.5E-02	
+51	Tc-99m	sestamibi (MIBI)	resting subject		Liver	5.1E-03	
+51	Tc-99m	sestamibi (MIBI)	exercise		Liver	3.7E-03	
+51	Tc-99m	sestamibi (MIBI)	resting subject		Lungs	2.4E-03	
+51	Tc-99m	sestamibi (MIBI)	exercise		Lungs	2.2E-03	
+51	Tc-99m	sestamibi (MIBI)	resting subject		Ovaries	1.4E-02	
+51	Tc-99m	sestamibi (MIBI)	exercise		Ovaries	1.2E-02	
+51	Tc-99m	sestamibi (MIBI)	resting subject		Pancreas	5.0E-03	
+51	Tc-99m	sestamibi (MIBI)	exercise		Pancreas	4.6E-03	
+51	Tc-99m	sestamibi (MIBI)	resting subject		Red Marrow	4.5E-03	
+51	Tc-99m	sestamibi (MIBI)	exercise		Red Marrow	4.0E-03	
+51	Tc-99m	sestamibi (MIBI)	resting subject		Bone Surfaces	5.8E-03	
+51	Tc-99m	sestamibi (MIBI)	exercise		Bone Surfaces	5.4E-03	
+51	Tc-99m	sestamibi (MIBI)	resting subject		Skin	1.9E-03	
+51	Tc-99m	sestamibi (MIBI)	exercise		Skin	1.8E-03	
+51	Tc-99m	sestamibi (MIBI)	resting subject		Spleen	5.2E-03	
+51	Tc-99m	sestamibi (MIBI)	exercise		Spleen	4.0E-03	
+51	Tc-99m	sestamibi (MIBI)	resting subject		Testes	3.5E-03	
+51	Tc-99m	sestamibi (MIBI)	exercise		Testes	3.1E-03	
+51	Tc-99m	sestamibi (MIBI)	resting subject		Thymus	2.3E-03	
+51	Tc-99m	sestamibi (MIBI)	exercise		Thymus	2.3E-03	
+51	Tc-99m	sestamibi (MIBI)	resting subject		Thyroid	2.2E-03	
+51	Tc-99m	sestamibi (MIBI)	exercise		Thyroid	2.2E-03	
+51	Tc-99m	sestamibi (MIBI)	resting subject		Urinary Bladder Wall	3.7E-02	
+51	Tc-99m	sestamibi (MIBI)	exercise		Urinary Bladder Wall	2.7E-02	
+51	Tc-99m	sestamibi (MIBI)	resting subject		Uterus	1.2E-02	
+51	Tc-99m	sestamibi (MIBI)	exercise		Uterus	1.0E-02	
+51	Tc-99m	sestamibi (MIBI)	resting subject		Effective Dose Equivalent	1.5E-02	
+51	Tc-99m	sestamibi (MIBI)	exercise		Effective Dose Equivalent	1.3E-02	
+51	Tc-99m	sestamibi (MIBI)	resting subject		LLI Wall	3.7E-02	
+51	Tc-99m	sestamibi (MIBI)	exercise		LLI Wall	2.9E-02	
+51	Tc-99m	sestamibi (MIBI)	resting subject		Muscle	3.7E-03	
+51	Tc-99m	sestamibi (MIBI)	exercise		Muscle	3.3E-03	
+52	Tc-99m	non-absorbable markers	oral, fluids	Oral Tc-99m, not absorbed	Adrenals	2.8E-03	1.0E-02
+52	Tc-99m	non-absorbable markers	oral, fluids	Oral Tc-99m, not absorbed	Brain	2.3E-06	8.7E-06
+52	Tc-99m	non-absorbable markers	oral, fluids	Oral Tc-99m, not absorbed	Breasts	3.5E-04	1.3E-03
+52	Tc-99m	non-absorbable markers	oral, fluids	Oral Tc-99m, not absorbed	Gallbladder Wall	1.4E-02	5.1E-02
+52	Tc-99m	non-absorbable markers	oral, fluids	Oral Tc-99m, not absorbed	LLI Wall	8.0E-02	3.0E-01
+52	Tc-99m	non-absorbable markers	oral, fluids	Oral Tc-99m, not absorbed	Small Intestine	5.8E-02	2.1E-01
+52	Tc-99m	non-absorbable markers	oral, fluids	Oral Tc-99m, not absorbed	Stomach	3.4E-02	1.3E-01
+52	Tc-99m	non-absorbable markers	oral, fluids	Oral Tc-99m, not absorbed	ULI Wall	1.2E-01	4.3E-01
+52	Tc-99m	non-absorbable markers	oral, fluids	Oral Tc-99m, not absorbed	Heart Wall	1.3E-03	4.8E-03
+52	Tc-99m	non-absorbable markers	oral, fluids	Oral Tc-99m, not absorbed	Kidneys	5.6E-03	2.1E-02
+52	Tc-99m	non-absorbable markers	oral, fluids	Oral Tc-99m, not absorbed	Liver	3.7E-03	1.4E-02
+52	Tc-99m	non-absorbable markers	oral, fluids	Oral Tc-99m, not absorbed	Lungs	7.0E-04	2.6E-03
+52	Tc-99m	non-absorbable markers	oral, fluids	Oral Tc-99m, not absorbed	Muscle	3.2E-03	1.2E-02
+52	Tc-99m	non-absorbable markers	oral, fluids	Oral Tc-99m, not absorbed	Ovaries	2.4E-02	9.0E-02
+52	Tc-99m	non-absorbable markers	oral, fluids	Oral Tc-99m, not absorbed	Pancreas	7.4E-03	2.7E-02
+52	Tc-99m	non-absorbable markers	oral, fluids	Oral Tc-99m, not absorbed	Red Marrow	4.6E-03	1.7E-02
+52	Tc-99m	non-absorbable markers	oral, fluids	Oral Tc-99m, not absorbed	Bone Surfaces	4.1E-03	1.5E-02
+52	Tc-99m	non-absorbable markers	oral, fluids	Oral Tc-99m, not absorbed	Skin	9.3E-04	3.5E-03
+52	Tc-99m	non-absorbable markers	oral, fluids	Oral Tc-99m, not absorbed	Spleen	5.0E-03	1.8E-02
+52	Tc-99m	non-absorbable markers	oral, fluids	Oral Tc-99m, not absorbed	Testes	1.2E-03	4.6E-03
+52	Tc-99m	non-absorbable markers	oral, fluids	Oral Tc-99m, not absorbed	Thymus	2.3E-04	8.6E-04
+52	Tc-99m	non-absorbable markers	oral, fluids	Oral Tc-99m, not absorbed	Thyroid	2.3E-05	8.5E-05
+52	Tc-99m	non-absorbable markers	oral, fluids	Oral Tc-99m, not absorbed	Urinary Bladder Wall	6.6E-03	2.4E-02
+52	Tc-99m	non-absorbable markers	oral, fluids	Oral Tc-99m, not absorbed	Uterus	1.5E-02	5.6E-02
+52	Tc-99m	non-absorbable markers	oral, fluids	Oral Tc-99m, not absorbed	Effective Dose Equivalent	2.5E-02	9.3E-02
+53	Tc-99m	pertechnetate	intravenous, no blocking agent given		Adrenals	3.1E-03	1.1E-02
+53	Tc-99m	pertechnetate	intravenous, no blocking agent given		Brain	1.8E-03	6.7E-03
+53	Tc-99m	pertechnetate	intravenous, no blocking agent given		Breasts	1.6E-03	5.8E-03
+53	Tc-99m	pertechnetate	intravenous, no blocking agent given		Gallbladder Wall	5.2E-03	1.9E-02
+53	Tc-99m	pertechnetate	intravenous, no blocking agent given		LLI Wall	2.7E-02	1.0E-01
+53	Tc-99m	pertechnetate	intravenous, no blocking agent given		Small Intestine	8.2E-03	3.0E-02
+53	Tc-99m	pertechnetate	intravenous, no blocking agent given		Stomach	1.3E-02	4.7E-02
+53	Tc-99m	pertechnetate	intravenous, no blocking agent given		ULI Wall	2.8E-02	1.0E-01
+53	Tc-99m	pertechnetate	intravenous, no blocking agent given		Heart Wall	2.7E-03	1.0E-02
+53	Tc-99m	pertechnetate	intravenous, no blocking agent given		Kidneys	3.3E-03	1.2E-02
+53	Tc-99m	pertechnetate	intravenous, no blocking agent given		Liver	3.0E-03	1.1E-02
+53	Tc-99m	pertechnetate	intravenous, no blocking agent given		Lungs	2.3E-03	8.4E-03
+53	Tc-99m	pertechnetate	intravenous, no blocking agent given		Muscle	2.9E-03	1.1E-02
+53	Tc-99m	pertechnetate	intravenous, no blocking agent given		Ovaries	8.6E-03	3.2E-02
+53	Tc-99m	pertechnetate	intravenous, no blocking agent given		Pancreas	4.5E-03	1.7E-02
+53	Tc-99m	pertechnetate	intravenous, no blocking agent given		Red Marrow	3.3E-03	1.2E-02
+53	Tc-99m	pertechnetate	intravenous, no blocking agent given		Bone Surfaces	4.8E-03	1.8E-02
+53	Tc-99m	pertechnetate	intravenous, no blocking agent given		Skin	1.7E-03	6.1E-03
+53	Tc-99m	pertechnetate	intravenous, no blocking agent given		Spleen	3.5E-03	1.3E-02
+53	Tc-99m	pertechnetate	intravenous, no blocking agent given		Testes	3.3E-03	1.2E-02
+53	Tc-99m	pertechnetate	intravenous, no blocking agent given		Thymus	2.2E-03	8.1E-03
+53	Tc-99m	pertechnetate	intravenous, no blocking agent given		Thyroid	2.3E-02	8.5E-02
+53	Tc-99m	pertechnetate	intravenous, no blocking agent given		Urinary Bladder Wall	3.6E-02	1.3E-01
+53	Tc-99m	pertechnetate	intravenous, no blocking agent given		Uterus	8.2E-03	3.0E-02
+53	Tc-99m	pertechnetate	intravenous, no blocking agent given		Effective Dose Equivalent	1.1E-02	3.9E-02
+54	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	Pyrophosphate	Adrenals	3.3E-03	1.2E-02
+54	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	Pyrophosphate	Brain	2.6E-03	9.7E-03
+54	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	Pyrophosphate	Breasts	1.5E-03	5.6E-03
+54	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	Pyrophosphate	Gallbladder Wall	2.7E-03	1.0E-02
+54	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	Pyrophosphate	LLI Wall	3.9E-03	1.4E-02
+54	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	Pyrophosphate	Small Intestine	3.2E-03	1.2E-02
+54	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	Pyrophosphate	Stomach	2.4E-03	8.8E-03
+54	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	Pyrophosphate	ULI Wall	2.9E-03	1.1E-02
+54	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	Pyrophosphate	Heart Wall	2.5E-03	9.3E-03
+54	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	Pyrophosphate	Kidneys	6.4E-03	2.4E-02
+54	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	Pyrophosphate	Liver	2.4E-03	9.0E-03
+54	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	Pyrophosphate	Lungs	2.3E-03	8.7E-03
+54	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	Pyrophosphate	Muscle	2.6E-03	9.5E-03
+54	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	Pyrophosphate	Ovaries	3.8E-03	1.4E-02
+54	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	Pyrophosphate	Pancreas	2.9E-03	1.1E-02
+54	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	Pyrophosphate	Red Marrow	6.3E-03	2.3E-02
+54	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	Pyrophosphate	Bone Surfaces	3.8E-02	1.4E-01
+54	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	Pyrophosphate	Skin	1.6E-03	6.1E-03
+54	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	Pyrophosphate	Spleen	2.5E-03	9.3E-03
+54	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	Pyrophosphate	Testes	2.6E-03	9.8E-03
+54	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	Pyrophosphate	Thymus	2.2E-03	8.1E-03
+54	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	Pyrophosphate	Thyroid	2.5E-03	9.2E-03
+54	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	Pyrophosphate	Urinary Bladder Wall	2.4E-02	9.0E-02
+54	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	Pyrophosphate	Uterus	5.0E-03	1.9E-02
+54	Tc-99m	phosphates and phosphonates (MDP, HMDP, PYP)	normal uptake and excretion	Pyrophosphate	Effective Dose Equivalent	6.0E-03	2.2E-02
+55	Tc-99m	red blood cells		In vitro labeling	Adrenals	5.0E-03	1.8E-02
+55	Tc-99m	red blood cells		In vitro labeling	Brain	2.6E-03	9.4E-03
+55	Tc-99m	red blood cells		In vitro labeling	Breasts	3.0E-03	1.1E-02
+55	Tc-99m	red blood cells		In vitro labeling	Gallbladder Wall	4.7E-03	1.7E-02
+55	Tc-99m	red blood cells		In vitro labeling	LLI Wall	4.5E-03	1.7E-02
+55	Tc-99m	red blood cells		In vitro labeling	Small Intestine	4.2E-03	1.6E-02
+55	Tc-99m	red blood cells		In vitro labeling	Stomach	4.2E-03	1.6E-02
+55	Tc-99m	red blood cells		In vitro labeling	ULI Wall	4.1E-03	1.5E-02
+55	Tc-99m	red blood cells		In vitro labeling	Heart Wall	1.5E-02	5.7E-02
+55	Tc-99m	red blood cells		In vitro labeling	Kidneys	6.6E-03	2.4E-02
+55	Tc-99m	red blood cells		In vitro labeling	Liver	6.1E-03	2.3E-02
+55	Tc-99m	red blood cells		In vitro labeling	Lungs	1.1E-02	4.1E-02
+55	Tc-99m	red blood cells		In vitro labeling	Muscle	3.4E-03	1.2E-02
+55	Tc-99m	red blood cells		In vitro labeling	Ovaries	4.7E-03	1.7E-02
+55	Tc-99m	red blood cells		In vitro labeling	Pancreas	5.3E-03	2.0E-02
+55	Tc-99m	red blood cells		In vitro labeling	Red Marrow	3.8E-03	1.4E-02
+55	Tc-99m	red blood cells		In vitro labeling	Bone Surfaces	6.1E-03	2.3E-02
+55	Tc-99m	red blood cells		In vitro labeling	Skin	2.2E-03	8.0E-03
+55	Tc-99m	red blood cells		In vitro labeling	Spleen	1.1E-02	4.1E-02
+55	Tc-99m	red blood cells		In vitro labeling	Testes	3.3E-03	1.2E-02
+55	Tc-99m	red blood cells		In vitro labeling	Thymus	5.3E-03	1.9E-02
+55	Tc-99m	red blood cells		In vitro labeling	Thyroid	3.3E-03	1.2E-02
+55	Tc-99m	red blood cells		In vitro labeling	Urinary Bladder Wall	2.1E-02	7.8E-02
+55	Tc-99m	red blood cells		In vitro labeling	Uterus	5.8E-03	2.1E-02
+55	Tc-99m	red blood cells		In vitro labeling	Effective Dose Equivalent	7.3E-03	2.7E-02
+56	Tc-99m	red blood cells		In vivo labeling	Adrenals	5.4E-03	2.0E-02
+56	Tc-99m	red blood cells		In vivo labeling	Brain	2.8E-03	1.0E-02
+56	Tc-99m	red blood cells		In vivo labeling	Breasts	3.3E-03	1.2E-02
+56	Tc-99m	red blood cells		In vivo labeling	Gallbladder Wall	5.1E-03	1.9E-02
+56	Tc-99m	red blood cells		In vivo labeling	LLI Wall	4.6E-03	1.7E-02
+56	Tc-99m	red blood cells		In vivo labeling	Small Intestine	4.5E-03	1.7E-02
+56	Tc-99m	red blood cells		In vivo labeling	Stomach	4.6E-03	1.7E-02
+56	Tc-99m	red blood cells		In vivo labeling	ULI Wall	4.4E-03	1.6E-02
+56	Tc-99m	red blood cells		In vivo labeling	Heart Wall	1.6E-02	5.9E-02
+56	Tc-99m	red blood cells		In vivo labeling	Kidneys	6.9E-03	2.6E-02
+56	Tc-99m	red blood cells		In vivo labeling	Liver	6.5E-03	2.4E-02
+56	Tc-99m	red blood cells		In vivo labeling	Lungs	1.2E-02	4.3E-02
+56	Tc-99m	red blood cells		In vivo labeling	Muscle	3.6E-03	1.3E-02
+56	Tc-99m	red blood cells		In vivo labeling	Ovaries	4.7E-03	1.7E-02
+56	Tc-99m	red blood cells		In vivo labeling	Pancreas	5.7E-03	2.1E-02
+56	Tc-99m	red blood cells		In vivo labeling	Red Marrow	4.1E-03	1.5E-02
+56	Tc-99m	red blood cells		In vivo labeling	Bone Surfaces	6.6E-03	2.4E-02
+56	Tc-99m	red blood cells		In vivo labeling	Skin	2.3E-03	8.7E-03
+56	Tc-99m	red blood cells		In vivo labeling	Spleen	1.2E-02	4.4E-02
+56	Tc-99m	red blood cells		In vivo labeling	Testes	3.3E-03	1.2E-02
+56	Tc-99m	red blood cells		In vivo labeling	Thymus	5.7E-03	2.1E-02
+56	Tc-99m	red blood cells		In vivo labeling	Thyroid	3.6E-03	1.3E-02
+56	Tc-99m	red blood cells		In vivo labeling	Urinary Bladder Wall	1.5E-02	5.4E-02
+56	Tc-99m	red blood cells		In vivo labeling	Uterus	5.4E-03	2.0E-02
+56	Tc-99m	red blood cells		In vivo labeling	Effective Dose Equivalent	7.2E-03	2.7E-02
+57	Tc-99m	large colloids (such as sulfur colloid)	normal liver condition		Adrenals	1.3E-02	4.8E-02
+57	Tc-99m	large colloids (such as sulfur colloid)	normal liver condition		Brain	2.7E-04	9.9E-04
+57	Tc-99m	large colloids (such as sulfur colloid)	normal liver condition		Breasts	2.1E-03	7.7E-03
+57	Tc-99m	large colloids (such as sulfur colloid)	normal liver condition		Gallbladder Wall	2.4E-02	8.7E-02
+57	Tc-99m	large colloids (such as sulfur colloid)	normal liver condition		LLI Wall	9.6E-04	3.5E-03
+57	Tc-99m	large colloids (such as sulfur colloid)	normal liver condition		Small Intestine	3.8E-03	1.4E-02
+57	Tc-99m	large colloids (such as sulfur colloid)	normal liver condition		Stomach	5.9E-03	2.2E-02
+57	Tc-99m	large colloids (such as sulfur colloid)	normal liver condition		ULI Wall	5.6E-03	2.1E-02
+57	Tc-99m	large colloids (such as sulfur colloid)	normal liver condition		Heart Wall	6.9E-03	2.5E-02
+57	Tc-99m	large colloids (such as sulfur colloid)	normal liver condition		Kidneys	9.6E-03	3.6E-02
+57	Tc-99m	large colloids (such as sulfur colloid)	normal liver condition		Liver	8.6E-02	3.2E-01
+57	Tc-99m	large colloids (such as sulfur colloid)	normal liver condition		Lungs	6.2E-03	2.3E-02
+57	Tc-99m	large colloids (such as sulfur colloid)	normal liver condition		Muscle	2.5E-03	9.2E-03
+57	Tc-99m	large colloids (such as sulfur colloid)	normal liver condition		Ovaries	1.6E-03	5.9E-03
+57	Tc-99m	large colloids (such as sulfur colloid)	normal liver condition		Pancreas	1.3E-02	5.0E-02
+57	Tc-99m	large colloids (such as sulfur colloid)	normal liver condition		Red Marrow	5.2E-03	1.9E-02
+57	Tc-99m	large colloids (such as sulfur colloid)	normal liver condition		Bone Surfaces	5.4E-03	2.0E-02
+57	Tc-99m	large colloids (such as sulfur colloid)	normal liver condition		Skin	1.2E-03	4.4E-03
+57	Tc-99m	large colloids (such as sulfur colloid)	normal liver condition		Spleen	5.3E-02	2.0E-01
+57	Tc-99m	large colloids (such as sulfur colloid)	normal liver condition		Testes	2.2E-04	8.2E-04
+57	Tc-99m	large colloids (such as sulfur colloid)	normal liver condition		Thymus	1.9E-03	7.1E-03
+57	Tc-99m	large colloids (such as sulfur colloid)	normal liver condition		Thyroid	5.1E-04	1.9E-03
+57	Tc-99m	large colloids (such as sulfur colloid)	normal liver condition		Urinary Bladder Wall	6.3E-04	2.3E-03
+57	Tc-99m	large colloids (such as sulfur colloid)	normal liver condition		Uterus	1.3E-03	5.0E-03
+57	Tc-99m	large colloids (such as sulfur colloid)	normal liver condition		Effective Dose Equivalent	1.4E-02	5.0E-02
+58	Tc-99m	large colloids (such as sulfur colloid)	intermediate to advanced diffuse parenchymal liver disease		Adrenals	1.1E-02	4.1E-02
+58	Tc-99m	large colloids (such as sulfur colloid)	intermediate to advanced diffuse parenchymal liver disease		Brain	1.2E-03	4.3E-03
+58	Tc-99m	large colloids (such as sulfur colloid)	intermediate to advanced diffuse parenchymal liver disease		Breasts	1.9E-03	7.1E-03
+58	Tc-99m	large colloids (such as sulfur colloid)	intermediate to advanced diffuse parenchymal liver disease		Gallbladder Wall	1.2E-02	4.3E-02
+58	Tc-99m	large colloids (such as sulfur colloid)	intermediate to advanced diffuse parenchymal liver disease		LLI Wall	2.9E-03	1.1E-02
+58	Tc-99m	large colloids (such as sulfur colloid)	intermediate to advanced diffuse parenchymal liver disease		Small Intestine	4.3E-03	1.6E-02
+58	Tc-99m	large colloids (such as sulfur colloid)	intermediate to advanced diffuse parenchymal liver disease		Stomach	1.0E-02	3.7E-02
+58	Tc-99m	large colloids (such as sulfur colloid)	intermediate to advanced diffuse parenchymal liver disease		ULI Wall	4.8E-03	1.8E-02
+58	Tc-99m	large colloids (such as sulfur colloid)	intermediate to advanced diffuse parenchymal liver disease		Heart Wall	5.4E-03	2.0E-02
+58	Tc-99m	large colloids (such as sulfur colloid)	intermediate to advanced diffuse parenchymal liver disease		Kidneys	1.1E-02	4.1E-02
+58	Tc-99m	large colloids (such as sulfur colloid)	intermediate to advanced diffuse parenchymal liver disease		Liver	3.4E-02	1.3E-01
+58	Tc-99m	large colloids (such as sulfur colloid)	intermediate to advanced diffuse parenchymal liver disease		Lungs	5.0E-03	1.9E-02
+58	Tc-99m	large colloids (such as sulfur colloid)	intermediate to advanced diffuse parenchymal liver disease		Muscle	3.0E-03	1.1E-02
+58	Tc-99m	large colloids (such as sulfur colloid)	intermediate to advanced diffuse parenchymal liver disease		Ovaries	3.2E-03	1.2E-02
+58	Tc-99m	large colloids (such as sulfur colloid)	intermediate to advanced diffuse parenchymal liver disease		Pancreas	1.8E-02	6.5E-02
+58	Tc-99m	large colloids (such as sulfur colloid)	intermediate to advanced diffuse parenchymal liver disease		Red Marrow	1.6E-02	5.8E-02
+58	Tc-99m	large colloids (such as sulfur colloid)	intermediate to advanced diffuse parenchymal liver disease		Bone Surfaces	1.2E-02	4.4E-02
+58	Tc-99m	large colloids (such as sulfur colloid)	intermediate to advanced diffuse parenchymal liver disease		Skin	1.4E-03	5.2E-03
+58	Tc-99m	large colloids (such as sulfur colloid)	intermediate to advanced diffuse parenchymal liver disease		Spleen	2.2E-01	8.1E-01
+58	Tc-99m	large colloids (such as sulfur colloid)	intermediate to advanced diffuse parenchymal liver disease		Testes	8.3E-04	3.1E-03
+58	Tc-99m	large colloids (such as sulfur colloid)	intermediate to advanced diffuse parenchymal liver disease		Thymus	2.2E-03	8.2E-03
+58	Tc-99m	large colloids (such as sulfur colloid)	intermediate to advanced diffuse parenchymal liver disease		Thyroid	1.4E-03	5.1E-03
+58	Tc-99m	large colloids (such as sulfur colloid)	intermediate to advanced diffuse parenchymal liver disease		Urinary Bladder Wall	1.6E-03	6.0E-03
+58	Tc-99m	large colloids (such as sulfur colloid)	intermediate to advanced diffuse parenchymal liver disease		Uterus	2.5E-03	9.4E-03
+58	Tc-99m	large colloids (such as sulfur colloid)	intermediate to advanced diffuse parenchymal liver disease		Effective Dose Equivalent	2.2E-02	8.0E-02
+59	Tc-99m	teboroxime			Adrenals	5.0E-03	1.8E-02
+59	Tc-99m	teboroxime			Brain	3.1E-03	1.1E-02
+59	Tc-99m	teboroxime			Breasts	2.1E-03	7.6E-03
+59	Tc-99m	teboroxime			Gallbladder Wall	3.4E-02	1.3E-01
+59	Tc-99m	teboroxime			LLI Wall	2.5E-02	9.3E-02
+59	Tc-99m	teboroxime			Small Intestine	1.9E-02	7.1E-02
+59	Tc-99m	teboroxime			Stomach	4.7E-03	1.7E-02
+59	Tc-99m	teboroxime			ULI Wall	3.6E-02	1.3E-01
+59	Tc-99m	teboroxime			Heart Wall	2.2E-02	8.0E-02
+59	Tc-99m	teboroxime			Kidneys	4.6E-03	1.7E-02
+59	Tc-99m	teboroxime			Liver	1.7E-02	6.2E-02
+59	Tc-99m	teboroxime			Lungs	7.6E-03	2.8E-02
+59	Tc-99m	teboroxime			Muscle	2.9E-03	1.1E-02
+59	Tc-99m	teboroxime			Ovaries	9.3E-03	3.5E-02
+59	Tc-99m	teboroxime			Pancreas	5.6E-03	2.1E-02
+59	Tc-99m	teboroxime			Red Marrow	3.6E-03	1.3E-02
+59	Tc-99m	teboroxime			Bone Surfaces	4.9E-03	1.8E-02
+59	Tc-99m	teboroxime			Skin	1.5E-03	5.6E-03
+59	Tc-99m	teboroxime			Spleen	3.2E-03	1.2E-02
+59	Tc-99m	teboroxime			Testes	1.9E-03	7.2E-03
+59	Tc-99m	teboroxime			Thymus	3.2E-03	1.2E-02
+59	Tc-99m	teboroxime			Thyroid	1.8E-03	6.6E-03
+59	Tc-99m	teboroxime			Urinary Bladder Wall	1.1E-02	3.9E-02
+59	Tc-99m	teboroxime			Uterus	7.1E-03	2.6E-02
+59	Tc-99m	teboroxime			Effective Dose Equivalent	1.2E-02	4.6E-02
+60	Tc-99m	white blood cells			Adrenals	1.0E-02	3.9E-02
+60	Tc-99m	white blood cells			Brain	1.4E-03	5.2E-03
+60	Tc-99m	white blood cells			Breasts	1.8E-03	6.8E-03
+60	Tc-99m	white blood cells			Gallbladder Wall	9.8E-03	3.6E-02
+60	Tc-99m	white blood cells			LLI Wall	3.5E-03	1.3E-02
+60	Tc-99m	white blood cells			Small Intestine	4.6E-03	1.7E-02
+60	Tc-99m	white blood cells			Stomach	8.7E-03	3.2E-02
+60	Tc-99m	white blood cells			ULI Wall	4.8E-03	1.8E-02
+60	Tc-99m	white blood cells			Heart Wall	5.0E-03	1.8E-02
+60	Tc-99m	white blood cells			Kidneys	1.0E-02	3.7E-02
+60	Tc-99m	white blood cells			Liver	2.7E-02	1.0E-01
+60	Tc-99m	white blood cells			Lungs	4.7E-03	1.7E-02
+60	Tc-99m	white blood cells			Muscle	2.9E-03	1.1E-02
+60	Tc-99m	white blood cells			Ovaries	3.8E-03	1.4E-02
+60	Tc-99m	white blood cells			Pancreas	1.5E-02	5.7E-02
+60	Tc-99m	white blood cells			Red Marrow	2.3E-02	8.7E-02
+60	Tc-99m	white blood cells			Bone Surfaces	1.6E-02	6.0E-02
+60	Tc-99m	white blood cells			Skin	1.4E-03	5.1E-03
+60	Tc-99m	white blood cells			Spleen	1.8E-01	6.8E-01
+60	Tc-99m	white blood cells			Testes	8.4E-04	3.1E-03
+60	Tc-99m	white blood cells			Thymus	2.3E-03	8.4E-03
+60	Tc-99m	white blood cells			Thyroid	1.5E-03	5.7E-03
+60	Tc-99m	white blood cells			Urinary Bladder Wall	1.8E-03	6.8E-03
+60	Tc-99m	white blood cells			Uterus	3.0E-03	1.1E-02
+60	Tc-99m	white blood cells			Effective Dose Equivalent	2.0E-02	7.4E-02
+61	In-111	DTPA	normal renal function		Adrenals	6.2E-03	2.3E-02
+61	In-111	DTPA	normal renal function		Brain	4.8E-03	1.8E-02
+61	In-111	DTPA	normal renal function		Breasts	3.8E-03	1.4E-02
+61	In-111	DTPA	normal renal function		Gallbladder Wall	7.2E-03	2.7E-02
+61	In-111	DTPA	normal renal function		LLI Wall	2.8E-02	1.0E-01
+61	In-111	DTPA	normal renal function		Small Intestine	1.4E-02	5.4E-02
+61	In-111	DTPA	normal renal function		Stomach	7.0E-03	2.6E-02
+61	In-111	DTPA	normal renal function		ULI Wall	1.2E-02	4.4E-02
+61	In-111	DTPA	normal renal function		Heart Wall	5.6E-03	2.1E-02
+61	In-111	DTPA	normal renal function		Kidneys	1.4E-02	5.3E-02
+61	In-111	DTPA	normal renal function		Liver	5.0E-03	1.9E-02
+61	In-111	DTPA	normal renal function		Lungs	4.6E-03	1.7E-02
+61	In-111	DTPA	normal renal function		Muscle	8.3E-03	3.1E-02
+61	In-111	DTPA	normal renal function		Ovaries	2.5E-02	9.4E-02
+61	In-111	DTPA	normal renal function		Pancreas	6.7E-03	2.5E-02
+61	In-111	DTPA	normal renal function		Red Marrow	8.2E-03	3.0E-02
+61	In-111	DTPA	normal renal function		Bone Surfaces	1.0E-02	3.8E-02
+61	In-111	DTPA	normal renal function		Skin	4.6E-03	1.7E-02
+61	In-111	DTPA	normal renal function		Spleen	4.8E-03	1.8E-02
+61	In-111	DTPA	normal renal function		Testes	1.9E-02	6.9E-02
+61	In-111	DTPA	normal renal function		Thymus	4.6E-03	1.7E-02
+61	In-111	DTPA	normal renal function		Thyroid	4.5E-03	1.7E-02
+61	In-111	DTPA	normal renal function		Urinary Bladder Wall	4.3E-01	1.6E+00
+61	In-111	DTPA	normal renal function		Uterus	5.4E-02	2.0E-01
+61	In-111	DTPA	normal renal function		Effective Dose Equivalent	4.1E-02	1.5E-01
+62	In-111	platelets			Adrenals	2.8E-01	1.1E+00
+62	In-111	platelets			Brain	8.3E-02	3.1E-01
+62	In-111	platelets			Breasts	9.0E-02	3.3E-01
+62	In-111	platelets			Gallbladder Wall	2.7E-01	1.0E+00
+62	In-111	platelets			LLI Wall	1.4E-01	5.0E-01
+62	In-111	platelets			Small Intestine	1.6E-01	6.0E-01
+62	In-111	platelets			Stomach	3.1E-01	1.1E+00
+62	In-111	platelets			ULI Wall	1.7E-01	6.2E-01
+62	In-111	platelets			Heart Wall	1.8E-01	6.5E-01
+62	In-111	platelets			Kidneys	3.1E-01	1.1E+00
+62	In-111	platelets			Liver	5.6E-01	2.1E+00
+62	In-111	platelets			Lungs	1.6E-01	6.1E-01
+62	In-111	platelets			Muscle	1.3E-01	4.7E-01
+62	In-111	platelets			Ovaries	1.4E-01	5.3E-01
+62	In-111	platelets			Pancreas	4.9E-01	1.8E+00
+62	In-111	platelets			Red Marrow	1.7E-01	6.3E-01
+62	In-111	platelets			Bone Surfaces	2.1E-01	7.7E-01
+62	In-111	platelets			Skin	7.5E-02	2.8E-01
+62	In-111	platelets			Spleen	5.2E+00	1.9E+01
+62	In-111	platelets			Testes	9.0E-02	3.3E-01
+62	In-111	platelets			Thymus	1.1E-01	4.2E-01
+62	In-111	platelets			Thyroid	1.0E-01	3.7E-01
+62	In-111	platelets			Urinary Bladder Wall	1.8E-01	6.7E-01
+62	In-111	platelets			Uterus	1.4E-01	5.3E-01
+62	In-111	platelets			Effective Dose Equivalent	5.1E-01	1.9E+00
+63	In-111	red blood cells			Adrenals	1.9E-01	7.0E-01
+63	In-111	red blood cells			Brain	1.3E-01	4.7E-01
+63	In-111	red blood cells			Breasts	1.1E-01	4.0E-01
+63	In-111	red blood cells			Gallbladder Wall	1.9E-01	7.0E-01
+63	In-111	red blood cells			LLI Wall	1.8E-01	6.7E-01
+63	In-111	red blood cells			Small Intestine	1.9E-01	6.9E-01
+63	In-111	red blood cells			Stomach	1.9E-01	6.9E-01
+63	In-111	red blood cells			ULI Wall	1.8E-01	6.7E-01
+63	In-111	red blood cells			Heart Wall	1.7E-01	6.3E-01
+63	In-111	red blood cells			Kidneys	1.8E-01	6.7E-01
+63	In-111	red blood cells			Liver	1.7E-01	6.5E-01
+63	In-111	red blood cells			Lungs	1.5E-01	5.6E-01
+63	In-111	red blood cells			Muscle	1.4E-01	5.2E-01
+63	In-111	red blood cells			Ovaries	1.9E-01	7.0E-01
+63	In-111	red blood cells			Pancreas	2.2E-01	8.3E-01
+63	In-111	red blood cells			Red Marrow	1.5E-01	5.4E-01
+63	In-111	red blood cells			Bone Surfaces	2.2E-01	8.3E-01
+63	In-111	red blood cells			Skin	9.6E-02	3.5E-01
+63	In-111	red blood cells			Spleen	7.6E-01	2.8E+00
+63	In-111	red blood cells			Testes	1.4E-01	5.0E-01
+63	In-111	red blood cells			Thymus	1.5E-01	5.6E-01
+63	In-111	red blood cells			Thyroid	1.5E-01	5.6E-01
+63	In-111	red blood cells			Urinary Bladder Wall	1.7E-01	6.5E-01
+63	In-111	red blood cells			Uterus	1.9E-01	7.0E-01
+63	In-111	red blood cells			Effective Dose Equivalent	2.0E-01	7.5E-01
+64	In-111	white blood cells			Adrenals	3.6E-01	1.3E+00
+64	In-111	white blood cells			Brain	5.1E-02	1.9E-01
+64	In-111	white blood cells			Breasts	6.7E-02	2.5E-01
+64	In-111	white blood cells			Gallbladder Wall	3.4E-01	1.2E+00
+64	In-111	white blood cells			LLI Wall	1.2E-01	4.6E-01
+64	In-111	white blood cells			Small Intestine	1.6E-01	5.7E-01
+64	In-111	white blood cells			Stomach	2.9E-01	1.1E+00
+64	In-111	white blood cells			ULI Wall	1.6E-01	6.0E-01
+64	In-111	white blood cells			Heart Wall	1.7E-01	6.2E-01
+64	In-111	white blood cells			Kidneys	3.5E-01	1.3E+00
+64	In-111	white blood cells			Liver	9.0E-01	3.3E+00
+64	In-111	white blood cells			Lungs	1.6E-01	6.0E-01
+64	In-111	white blood cells			Muscle	1.0E-01	3.9E-01
+64	In-111	white blood cells			Ovaries	1.3E-01	4.8E-01
+64	In-111	white blood cells			Pancreas	5.5E-01	2.0E+00
+64	In-111	white blood cells			Red Marrow	6.5E-01	2.4E+00
+64	In-111	white blood cells			Bone Surfaces	4.6E-01	1.7E+00
+64	In-111	white blood cells			Skin	5.0E-02	1.9E-01
+64	In-111	white blood cells			Spleen	5.9E+00	2.2E+01
+64	In-111	white blood cells			Testes	3.0E-02	1.1E-01
+64	In-111	white blood cells			Thymus	7.9E-02	2.9E-01
+64	In-111	white blood cells			Thyroid	5.4E-02	2.0E-01
+64	In-111	white blood cells			Urinary Bladder Wall	6.4E-02	2.4E-01
+64	In-111	white blood cells			Uterus	1.0E-01	3.8E-01
+64	In-111	white blood cells			Effective Dose Equivalent	6.4E-01	2.4E+00
+65	I-123	hippuran	normal renal function		Adrenals	7.7E-04	2.8E-03
+65	I-123	hippuran	normal renal function		Brain	1.7E-04	6.1E-04
+65	I-123	hippuran	normal renal function		Breasts	1.7E-04	6.4E-04
+65	I-123	hippuran	normal renal function		Gallbladder Wall	1.0E-03	3.8E-03
+65	I-123	hippuran	normal renal function		LLI Wall	1.1E-02	4.2E-02
+65	I-123	hippuran	normal renal function		Small Intestine	4.1E-03	1.5E-02
+65	I-123	hippuran	normal renal function		Stomach	7.0E-04	2.6E-03
+65	I-123	hippuran	normal renal function		ULI Wall	3.1E-03	1.1E-02
+65	I-123	hippuran	normal renal function		Heart Wall	2.8E-04	1.0E-03
+65	I-123	hippuran	normal renal function		Kidneys	9.9E-03	3.7E-02
+65	I-123	hippuran	normal renal function		Liver	5.6E-04	2.1E-03
+65	I-123	hippuran	normal renal function		Lungs	2.4E-04	8.8E-04
+65	I-123	hippuran	normal renal function		Muscle	2.8E-03	1.1E-02
+65	I-123	hippuran	normal renal function		Ovaries	1.0E-02	3.7E-02
+65	I-123	hippuran	normal renal function		Pancreas	7.2E-04	2.6E-03
+65	I-123	hippuran	normal renal function		Red Marrow	1.7E-03	6.1E-03
+65	I-123	hippuran	normal renal function		Bone Surfaces	2.0E-03	7.4E-03
+65	I-123	hippuran	normal renal function		Skin	9.0E-04	3.3E-03
+65	I-123	hippuran	normal renal function		Spleen	7.3E-04	2.7E-03
+65	I-123	hippuran	normal renal function		Testes	7.0E-03	2.6E-02
+65	I-123	hippuran	normal renal function		Thymus	2.1E-04	7.8E-04
+65	I-123	hippuran	normal renal function		Thyroid	1.9E-04	7.1E-04
+65	I-123	hippuran	normal renal function		Urinary Bladder Wall	3.0E-01	1.1E+00
+65	I-123	hippuran	normal renal function		Uterus	2.6E-02	9.5E-02
+65	I-123	hippuran	normal renal function		Effective Dose Equivalent	2.4E-02	8.8E-02
+66	I-123	IMP	*		Adrenals	1.3E-02	4.6E-02
+66	I-123	IMP	*		Brain	1.9E-02	7.1E-02
+66	I-123	IMP	*		Breasts	8.9E-03	3.3E-02
+66	I-123	IMP	*		Gallbladder Wall	1.2E-02	4.4E-02
+66	I-123	IMP	*		LLI Wall	1.4E-02	5.0E-02
+66	I-123	IMP	*		Small Intestine	1.3E-02	4.7E-02
+66	I-123	IMP	*		Stomach	1.2E-02	4.3E-02
+66	I-123	IMP	*		ULI Wall	1.2E-02	4.4E-02
+66	I-123	IMP	*		Heart Wall	1.4E-02	5.1E-02
+66	I-123	IMP	*		Kidneys	1.1E-02	4.0E-02
+66	I-123	IMP	*		Liver	9.0E-03	3.3E-02
+66	I-123	IMP	*		Lungs	4.2E-02	1.6E-01
+66	I-123	IMP	*		Muscle	1.0E-02	3.8E-02
+66	I-123	IMP	*		Ovaries	1.4E-02	5.1E-02
+66	I-123	IMP	*		Pancreas	1.3E-02	4.8E-02
+66	I-123	IMP	*		Red Marrow	1.1E-02	4.1E-02
+66	I-123	IMP	*		Bone Surfaces	1.9E-02	7.0E-02
+66	I-123	IMP	*		Skin	7.1E-03	2.6E-02
+66	I-123	IMP	*		Spleen	1.2E-02	4.4E-02
+66	I-123	IMP	*		Testes	1.0E-02	3.8E-02
+66	I-123	IMP	*		Thymus	1.2E-02	4.3E-02
+66	I-123	IMP	*		Thyroid	1.1E-02	4.1E-02
+66	I-123	IMP	*		Urinary Bladder Wall	5.7E-02	2.1E-01
+66	I-123	IMP	*		Uterus	1.6E-02	6.0E-02
+66	I-123	IMP	*		Effective Dose Equivalent	1.9E-02	7.1E-02
+67	I-123	mIBG			Adrenals	1.6E-02	5.9E-02
+67	I-123	mIBG			Brain	4.8E-03	1.8E-02
+67	I-123	mIBG			Breasts	5.2E-03	1.9E-02
+67	I-123	mIBG			Gallbladder Wall	2.2E-02	8.0E-02
+67	I-123	mIBG			LLI Wall	9.8E-03	3.6E-02
+67	I-123	mIBG			Small Intestine	9.3E-03	3.4E-02
+67	I-123	mIBG			Stomach	8.6E-03	3.2E-02
+67	I-123	mIBG			ULI Wall	9.9E-03	3.6E-02
+67	I-123	mIBG			Heart Wall	1.8E-02	6.7E-02
+67	I-123	mIBG			Kidneys	1.1E-02	3.9E-02
+67	I-123	mIBG			Liver	7.3E-02	2.7E-01
+67	I-123	mIBG			Lungs	9.3E-03	3.4E-02
+67	I-123	mIBG			Muscle	7.1E-03	2.6E-02
+67	I-123	mIBG			Ovaries	9.9E-03	3.7E-02
+67	I-123	mIBG			Pancreas	1.3E-02	4.9E-02
+67	I-123	mIBG			Red Marrow	7.1E-03	2.6E-02
+67	I-123	mIBG			Bone Surfaces	1.2E-02	4.3E-02
+67	I-123	mIBG			Skin	4.4E-03	1.6E-02
+67	I-123	mIBG			Spleen	2.1E-02	7.7E-02
+67	I-123	mIBG			Testes	6.9E-03	2.6E-02
+67	I-123	mIBG			Thymus	6.6E-03	2.5E-02
+67	I-123	mIBG			Thyroid	4.7E-03	1.7E-02
+67	I-123	mIBG			Urinary Bladder Wall	9.4E-02	3.5E-01
+67	I-123	mIBG			Uterus	1.4E-02	5.4E-02
+67	I-123	mIBG			Effective Dose Equivalent	1.9E-02	7.1E-02
+67	I-123	mIBG			Salivary Glands	2.5E-02	9.4E-02
+68	I-123	sodium iodide	25% thyroid uptake		Adrenals	5.1E-03	1.9E-02
+68	I-123	sodium iodide	25% thyroid uptake		Brain	4.7E-03	1.8E-02
+68	I-123	sodium iodide	25% thyroid uptake		Breasts	3.0E-03	1.1E-02
+68	I-123	sodium iodide	25% thyroid uptake		Gallbladder Wall	7.3E-03	2.7E-02
+68	I-123	sodium iodide	25% thyroid uptake		LLI Wall	1.1E-02	4.0E-02
+68	I-123	sodium iodide	25% thyroid uptake		Small Intestine	3.3E-02	1.2E-01
+68	I-123	sodium iodide	25% thyroid uptake		Stomach	5.5E-02	2.0E-01
+68	I-123	sodium iodide	25% thyroid uptake		ULI Wall	1.4E-02	5.0E-02
+68	I-123	sodium iodide	25% thyroid uptake		Heart Wall	5.1E-03	1.9E-02
+68	I-123	sodium iodide	25% thyroid uptake		Kidneys	5.5E-03	2.0E-02
+68	I-123	sodium iodide	25% thyroid uptake		Liver	4.9E-03	1.8E-02
+68	I-123	sodium iodide	25% thyroid uptake		Lungs	4.9E-03	1.8E-02
+68	I-123	sodium iodide	25% thyroid uptake		Muscle	6.8E-03	2.5E-02
+68	I-123	sodium iodide	25% thyroid uptake		Ovaries	1.2E-02	4.4E-02
+68	I-123	sodium iodide	25% thyroid uptake		Pancreas	1.0E-02	3.8E-02
+68	I-123	sodium iodide	25% thyroid uptake		Red Marrow	5.8E-03	2.2E-02
+68	I-123	sodium iodide	25% thyroid uptake		Bone Surfaces	9.8E-03	3.6E-02
+68	I-123	sodium iodide	25% thyroid uptake		Skin	3.3E-03	1.2E-02
+68	I-123	sodium iodide	25% thyroid uptake		Spleen	7.3E-03	2.7E-02
+68	I-123	sodium iodide	25% thyroid uptake		Testes	5.1E-03	1.9E-02
+68	I-123	sodium iodide	25% thyroid uptake		Thymus	5.6E-03	2.1E-02
+68	I-123	sodium iodide	25% thyroid uptake		Thyroid	3.4E+00	1.3E+01
+68	I-123	sodium iodide	25% thyroid uptake		Urinary Bladder Wall	9.6E-02	3.6E-01
+68	I-123	sodium iodide	25% thyroid uptake		Uterus	1.6E-02	5.9E-02
+68	I-123	sodium iodide	25% thyroid uptake		Effective Dose Equivalent	1.2E-01	4.5E-01
+69	I-124	sodium iodide	25% thyroid uptake		Adrenals	5.8E-02	2.1E-01
+69	I-124	sodium iodide	25% thyroid uptake		Brain	1.5E-01	5.7E-01
+69	I-124	sodium iodide	25% thyroid uptake		Breasts	6.2E-02	2.3E-01
+69	I-124	sodium iodide	25% thyroid uptake		LLI Wall	7.9E-02	2.9E-01
+69	I-124	sodium iodide	25% thyroid uptake		Small Intestine	2.8E-01	1.0E+00
+69	I-124	sodium iodide	25% thyroid uptake		Stomach	4.5E-01	1.7E+00
+69	I-124	sodium iodide	25% thyroid uptake		ULI Wall	9.9E-02	3.7E-01
+69	I-124	sodium iodide	25% thyroid uptake		Heart Wall	8.4E-02	3.1E-01
+69	I-124	sodium iodide	25% thyroid uptake		Kidneys	5.4E-02	2.0E-01
+69	I-124	sodium iodide	25% thyroid uptake		Liver	9.7E-02	3.6E-01
+69	I-124	sodium iodide	25% thyroid uptake		Lungs	1.1E-01	4.1E-01
+69	I-124	sodium iodide	25% thyroid uptake		Muscle	1.4E-01	5.3E-01
+69	I-124	sodium iodide	25% thyroid uptake		Ovaries	8.8E-02	3.2E-01
+69	I-124	sodium iodide	25% thyroid uptake		Pancreas	8.8E-02	3.3E-01
+69	I-124	sodium iodide	25% thyroid uptake		Red Marrow	1.1E-01	4.2E-01
+69	I-124	sodium iodide	25% thyroid uptake		Bone Surfaces	1.3E-01	4.7E-01
+69	I-124	sodium iodide	25% thyroid uptake		Skin	7.2E-02	2.7E-01
+69	I-124	sodium iodide	25% thyroid uptake		Spleen	6.6E-02	2.4E-01
+69	I-124	sodium iodide	25% thyroid uptake		Testes	4.3E-02	1.6E-01
+69	I-124	sodium iodide	25% thyroid uptake		Thymus	1.7E-01	6.3E-01
+69	I-124	sodium iodide	25% thyroid uptake		Thyroid	2.1E+02	7.8E+02
+69	I-124	sodium iodide	25% thyroid uptake		Urinary Bladder Wall	7.9E-01	2.9E+00
+69	I-124	sodium iodide	25% thyroid uptake		Uterus	1.1E-01	4.2E-01
+69	I-124	sodium iodide	25% thyroid uptake		Effective Dose Equivalent	6.5E+00	2.4E+01
+69	I-124	sodium iodide	25% thyroid uptake		Gallbladder Wall	7.1E-02	2.6E-01
+70	I-125	fibrinogen	labeled fibrinogen, thyroid not blocked		Adrenals	5.8E-02	2.1E-01
+70	I-125	fibrinogen	labeled fibrinogen, thyroid not blocked		Brain	6.0E-02	2.2E-01
+70	I-125	fibrinogen	labeled fibrinogen, thyroid not blocked		Breasts	4.4E-02	1.6E-01
+70	I-125	fibrinogen	labeled fibrinogen, thyroid not blocked		Gallbladder Wall	6.8E-02	2.5E-01
+70	I-125	fibrinogen	labeled fibrinogen, thyroid not blocked		LLI Wall	6.0E-02	2.2E-01
+70	I-125	fibrinogen	labeled fibrinogen, thyroid not blocked		Small Intestine	8.7E-02	3.2E-01
+70	I-125	fibrinogen	labeled fibrinogen, thyroid not blocked		Stomach	1.1E-01	4.1E-01
+70	I-125	fibrinogen	labeled fibrinogen, thyroid not blocked		ULI Wall	6.2E-02	2.3E-01
+70	I-125	fibrinogen	labeled fibrinogen, thyroid not blocked		Heart Wall	5.6E-02	2.1E-01
+70	I-125	fibrinogen	labeled fibrinogen, thyroid not blocked		Kidneys	5.4E-02	2.0E-01
+70	I-125	fibrinogen	labeled fibrinogen, thyroid not blocked		Liver	1.3E-01	4.9E-01
+70	I-125	fibrinogen	labeled fibrinogen, thyroid not blocked		Lungs	6.9E-02	2.5E-01
+70	I-125	fibrinogen	labeled fibrinogen, thyroid not blocked		Muscle	1.3E-01	4.8E-01
+70	I-125	fibrinogen	labeled fibrinogen, thyroid not blocked		Ovaries	6.0E-02	2.2E-01
+70	I-125	fibrinogen	labeled fibrinogen, thyroid not blocked		Pancreas	6.3E-02	2.3E-01
+70	I-125	fibrinogen	labeled fibrinogen, thyroid not blocked		Red Marrow	5.4E-02	2.0E-01
+70	I-125	fibrinogen	labeled fibrinogen, thyroid not blocked		Bone Surfaces	1.9E-01	7.0E-01
+70	I-125	fibrinogen	labeled fibrinogen, thyroid not blocked		Skin	5.0E-02	1.9E-01
+70	I-125	fibrinogen	labeled fibrinogen, thyroid not blocked		Spleen	5.5E-02	2.1E-01
+70	I-125	fibrinogen	labeled fibrinogen, thyroid not blocked		Testes	4.8E-02	1.8E-01
+70	I-125	fibrinogen	labeled fibrinogen, thyroid not blocked		Thymus	6.9E-02	2.6E-01
+70	I-125	fibrinogen	labeled fibrinogen, thyroid not blocked		Thyroid	2.1E+02	7.8E+02
+70	I-125	fibrinogen	labeled fibrinogen, thyroid not blocked		Urinary Bladder Wall	1.7E-01	6.1E-01
+70	I-125	fibrinogen	labeled fibrinogen, thyroid not blocked		Uterus	6.3E-02	2.3E-01
+70	I-125	fibrinogen	labeled fibrinogen, thyroid not blocked		Effective Dose Equivalent	6.4E+00	2.4E+01
+71	I-125	IMP			Adrenals	2.0E-02	7.3E-02
+71	I-125	IMP			Brain	2.8E-02	1.0E-01
+71	I-125	IMP			Breasts	1.6E-02	6.1E-02
+71	I-125	IMP			Gallbladder Wall	1.9E-02	7.0E-02
+71	I-125	IMP			LLI Wall	2.2E-02	8.1E-02
+71	I-125	IMP			Small Intestine	2.1E-02	7.6E-02
+71	I-125	IMP			Stomach	2.0E-02	7.3E-02
+71	I-125	IMP			ULI Wall	2.0E-02	7.2E-02
+71	I-125	IMP			Heart Wall	2.1E-02	7.9E-02
+71	I-125	IMP			Kidneys	1.8E-02	6.8E-02
+71	I-125	IMP			Liver	9.4E-03	3.5E-02
+71	I-125	IMP			Lungs	7.2E-02	2.7E-01
+71	I-125	IMP			Muscle	1.9E-02	6.9E-02
+71	I-125	IMP			Ovaries	2.1E-02	7.9E-02
+71	I-125	IMP			Pancreas	2.0E-02	7.5E-02
+71	I-125	IMP			Red Marrow	1.5E-02	5.7E-02
+71	I-125	IMP			Bone Surfaces	3.9E-02	1.5E-01
+71	I-125	IMP			Skin	1.4E-02	5.0E-02
+71	I-125	IMP			Spleen	2.0E-02	7.4E-02
+71	I-125	IMP			Testes	1.8E-02	6.5E-02
+71	I-125	IMP			Thymus	1.9E-02	7.1E-02
+71	I-125	IMP			Thyroid	2.0E-02	7.2E-02
+71	I-125	IMP			Urinary Bladder Wall	1.4E-01	5.0E-01
+71	I-125	IMP			Uterus	2.5E-02	9.4E-02
+71	I-125	IMP			Effective Dose Equivalent	3.4E-02	1.3E-01
+72	I-125	mIBG			Adrenals	4.2E-02	1.6E-01
+72	I-125	mIBG			Brain	1.4E-02	5.3E-02
+72	I-125	mIBG			Breasts	1.2E-02	4.5E-02
+72	I-125	mIBG			Gallbladder Wall	4.3E-02	1.6E-01
+72	I-125	mIBG			LLI Wall	1.7E-02	6.1E-02
+72	I-125	mIBG			Small Intestine	1.6E-02	5.9E-02
+72	I-125	mIBG			Stomach	1.7E-02	6.4E-02
+72	I-125	mIBG			ULI Wall	1.7E-02	6.2E-02
+72	I-125	mIBG			Heart Wall	8.3E-02	3.1E-01
+72	I-125	mIBG			Kidneys	2.0E-02	7.4E-02
+72	I-125	mIBG			Liver	2.2E-01	8.2E-01
+72	I-125	mIBG			Lungs	2.3E-02	8.3E-02
+72	I-125	mIBG			Muscle	1.6E-02	5.8E-02
+72	I-125	mIBG			Ovaries	1.6E-02	5.9E-02
+72	I-125	mIBG			Pancreas	2.6E-02	9.6E-02
+72	I-125	mIBG			Red Marrow	1.2E-02	4.4E-02
+72	I-125	mIBG			Bone Surfaces	3.1E-02	1.2E-01
+72	I-125	mIBG			Skin	1.1E-02	3.9E-02
+72	I-125	mIBG			Spleen	1.6E-01	5.9E-01
+72	I-125	mIBG			Testes	1.3E-02	4.8E-02
+72	I-125	mIBG			Thymus	1.5E-02	5.7E-02
+72	I-125	mIBG			Thyroid	4.6E-02	1.7E-01
+72	I-125	mIBG			Urinary Bladder Wall	1.4E-01	5.1E-01
+72	I-125	mIBG			Uterus	2.0E-02	7.5E-02
+72	I-125	mIBG			Effective Dose Equivalent	5.1E-02	1.9E-01
+72	I-125	mIBG			Salivary Glands	7.0E-02	2.6E-01
+73	I-125	sodium iodide	25% thyroid uptake		Adrenals	1.1E-02	4.0E-02
+73	I-125	sodium iodide	25% thyroid uptake		Brain	1.3E-02	4.7E-02
+73	I-125	sodium iodide	25% thyroid uptake		Breasts	6.2E-03	2.3E-02
+73	I-125	sodium iodide	25% thyroid uptake		Gallbladder Wall	1.9E-02	6.8E-02
+73	I-125	sodium iodide	25% thyroid uptake		LLI Wall	1.1E-02	4.2E-02
+73	I-125	sodium iodide	25% thyroid uptake		Small Intestine	3.7E-02	1.4E-01
+73	I-125	sodium iodide	25% thyroid uptake		Stomach	6.4E-02	2.4E-01
+73	I-125	sodium iodide	25% thyroid uptake		ULI Wall	1.5E-02	5.5E-02
+73	I-125	sodium iodide	25% thyroid uptake		Heart Wall	9.1E-03	3.4E-02
+73	I-125	sodium iodide	25% thyroid uptake		Kidneys	8.6E-03	3.2E-02
+73	I-125	sodium iodide	25% thyroid uptake		Liver	8.6E-02	3.2E-01
+73	I-125	sodium iodide	25% thyroid uptake		Lungs	1.9E-02	7.1E-02
+73	I-125	sodium iodide	25% thyroid uptake		Muscle	8.6E-02	3.2E-01
+73	I-125	sodium iodide	25% thyroid uptake		Ovaries	1.1E-02	4.1E-02
+73	I-125	sodium iodide	25% thyroid uptake		Pancreas	1.3E-02	4.9E-02
+73	I-125	sodium iodide	25% thyroid uptake		Red Marrow	1.7E-02	6.3E-02
+73	I-125	sodium iodide	25% thyroid uptake		Bone Surfaces	9.9E-02	3.6E-01
+73	I-125	sodium iodide	25% thyroid uptake		Skin	1.7E-02	6.4E-02
+73	I-125	sodium iodide	25% thyroid uptake		Spleen	8.4E-03	3.1E-02
+73	I-125	sodium iodide	25% thyroid uptake		Testes	6.5E-03	2.4E-02
+73	I-125	sodium iodide	25% thyroid uptake		Thymus	2.4E-02	8.9E-02
+73	I-125	sodium iodide	25% thyroid uptake		Thyroid	2.1E+02	7.8E+02
+73	I-125	sodium iodide	25% thyroid uptake		Urinary Bladder Wall	1.2E-01	4.4E-01
+73	I-125	sodium iodide	25% thyroid uptake		Uterus	1.4E-02	5.2E-02
+73	I-125	sodium iodide	25% thyroid uptake		Effective Dose Equivalent	6.4E+00	2.4E+01
+74	I-126	sodium iodide	25% thyroid uptake		Adrenals	4.9E-02	1.8E-01
+74	I-126	sodium iodide	25% thyroid uptake		Brain	1.7E-01	6.4E-01
+74	I-126	sodium iodide	25% thyroid uptake		Breasts	6.0E-02	2.2E-01
+74	I-126	sodium iodide	25% thyroid uptake		Gallbladder Wall	5.7E-02	2.1E-01
+74	I-126	sodium iodide	25% thyroid uptake		LLI Wall	4.6E-02	1.7E-01
+74	I-126	sodium iodide	25% thyroid uptake		Small Intestine	2.0E-01	7.5E-01
+74	I-126	sodium iodide	25% thyroid uptake		Stomach	3.1E-01	1.2E+00
+74	I-126	sodium iodide	25% thyroid uptake		ULI Wall	5.9E-02	2.2E-01
+74	I-126	sodium iodide	25% thyroid uptake		Heart Wall	8.1E-02	3.0E-01
+74	I-126	sodium iodide	25% thyroid uptake		Kidneys	4.2E-02	1.6E-01
+74	I-126	sodium iodide	25% thyroid uptake		Liver	1.5E-01	5.6E-01
+74	I-126	sodium iodide	25% thyroid uptake		Lungs	1.2E-01	4.4E-01
+74	I-126	sodium iodide	25% thyroid uptake		Muscle	1.6E-01	5.8E-01
+74	I-126	sodium iodide	25% thyroid uptake		Ovaries	5.1E-02	1.9E-01
+74	I-126	sodium iodide	25% thyroid uptake		Pancreas	6.2E-02	2.3E-01
+74	I-126	sodium iodide	25% thyroid uptake		Red Marrow	1.2E-01	4.4E-01
+74	I-126	sodium iodide	25% thyroid uptake		Bone Surfaces	1.5E-01	5.4E-01
+74	I-126	sodium iodide	25% thyroid uptake		Skin	7.5E-02	2.8E-01
+74	I-126	sodium iodide	25% thyroid uptake		Spleen	4.7E-02	1.8E-01
+74	I-126	sodium iodide	25% thyroid uptake		Testes	2.8E-02	1.0E-01
+74	I-126	sodium iodide	25% thyroid uptake		Thymus	1.9E-01	7.0E-01
+74	I-126	sodium iodide	25% thyroid uptake		Thyroid	4.2E+02	1.6E+03
+74	I-126	sodium iodide	25% thyroid uptake		Urinary Bladder Wall	5.4E-01	2.0E+00
+74	I-126	sodium iodide	25% thyroid uptake		Uterus	6.4E-02	2.3E-01
+74	I-126	sodium iodide	25% thyroid uptake		Effective Dose Equivalent	1.3E+01	4.7E+01
+75	I-130	sodium iodide	25% thyroid uptake		Adrenals	5.1E-02	1.9E-01
+75	I-130	sodium iodide	25% thyroid uptake		Brain	4.7E-02	1.7E-01
+75	I-130	sodium iodide	25% thyroid uptake		Breasts	3.1E-02	1.2E-01
+75	I-130	sodium iodide	25% thyroid uptake		Gallbladder Wall	7.1E-02	2.6E-01
+75	I-130	sodium iodide	25% thyroid uptake		LLI Wall	9.9E-02	3.7E-01
+75	I-130	sodium iodide	25% thyroid uptake		Small Intestine	3.2E-01	1.2E+00
+75	I-130	sodium iodide	25% thyroid uptake		Stomach	5.2E-01	1.9E+00
+75	I-130	sodium iodide	25% thyroid uptake		ULI Wall	1.2E-01	4.6E-01
+75	I-130	sodium iodide	25% thyroid uptake		Heart Wall	5.0E-02	1.9E-01
+75	I-130	sodium iodide	25% thyroid uptake		Kidneys	5.4E-02	2.0E-01
+75	I-130	sodium iodide	25% thyroid uptake		Liver	5.0E-02	1.9E-01
+75	I-130	sodium iodide	25% thyroid uptake		Lungs	4.7E-02	1.7E-01
+75	I-130	sodium iodide	25% thyroid uptake		Muscle	6.4E-02	2.3E-01
+75	I-130	sodium iodide	25% thyroid uptake		Ovaries	1.1E-01	4.1E-01
+75	I-130	sodium iodide	25% thyroid uptake		Pancreas	9.6E-02	3.6E-01
+75	I-130	sodium iodide	25% thyroid uptake		Red Marrow	6.2E-02	2.3E-01
+75	I-130	sodium iodide	25% thyroid uptake		Bone Surfaces	5.4E-02	2.0E-01
+75	I-130	sodium iodide	25% thyroid uptake		Skin	3.5E-02	1.3E-01
+75	I-130	sodium iodide	25% thyroid uptake		Spleen	7.0E-02	2.6E-01
+75	I-130	sodium iodide	25% thyroid uptake		Testes	5.0E-02	1.9E-01
+75	I-130	sodium iodide	25% thyroid uptake		Thymus	5.6E-02	2.1E-01
+75	I-130	sodium iodide	25% thyroid uptake		Thyroid	3.1E+01	1.1E+02
+75	I-130	sodium iodide	25% thyroid uptake		Urinary Bladder Wall	8.9E-01	3.3E+00
+75	I-130	sodium iodide	25% thyroid uptake		Uterus	1.5E-01	5.5E-01
+75	I-130	sodium iodide	25% thyroid uptake		Effective Dose Equivalent	1.1E+00	4.0E+00
+76	I-131	hippuran	normal renal function		Adrenals	2.1E-03	7.7E-03
+76	I-131	hippuran	normal renal function		Brain	5.5E-04	2.1E-03
+76	I-131	hippuran	normal renal function		Breasts	6.7E-04	2.5E-03
+76	I-131	hippuran	normal renal function		Gallbladder Wall	3.0E-03	1.1E-02
+76	I-131	hippuran	normal renal function		LLI Wall	2.6E-02	9.5E-02
+76	I-131	hippuran	normal renal function		Small Intestine	1.0E-02	3.8E-02
+76	I-131	hippuran	normal renal function		Stomach	2.1E-03	7.7E-03
+76	I-131	hippuran	normal renal function		ULI Wall	8.0E-03	2.9E-02
+76	I-131	hippuran	normal renal function		Heart Wall	9.0E-04	3.3E-03
+76	I-131	hippuran	normal renal function		Kidneys	4.5E-02	1.7E-01
+76	I-131	hippuran	normal renal function		Liver	1.7E-03	6.4E-03
+76	I-131	hippuran	normal renal function		Lungs	7.7E-04	2.8E-03
+76	I-131	hippuran	normal renal function		Muscle	6.7E-03	2.5E-02
+76	I-131	hippuran	normal renal function		Ovaries	2.3E-02	8.6E-02
+76	I-131	hippuran	normal renal function		Pancreas	2.1E-03	7.7E-03
+76	I-131	hippuran	normal renal function		Red Marrow	4.8E-03	1.8E-02
+76	I-131	hippuran	normal renal function		Bone Surfaces	3.6E-03	1.3E-02
+76	I-131	hippuran	normal renal function		Skin	2.6E-03	9.6E-03
+76	I-131	hippuran	normal renal function		Spleen	2.0E-03	7.5E-03
+76	I-131	hippuran	normal renal function		Testes	1.7E-02	6.4E-02
+76	I-131	hippuran	normal renal function		Thymus	7.3E-04	2.7E-03
+76	I-131	hippuran	normal renal function		Thyroid	6.4E-04	2.4E-03
+76	I-131	hippuran	normal renal function		Urinary Bladder Wall	1.4E+00	5.3E+00
+76	I-131	hippuran	normal renal function		Uterus	5.4E-02	2.0E-01
+76	I-131	hippuran	normal renal function		Effective Dose Equivalent	1.0E-01	3.7E-01
+77	I-131	albumin (HSA)			Adrenals	5.3E-01	2.0E+00
+77	I-131	albumin (HSA)			Brain	1.0E+00	3.8E+00
+77	I-131	albumin (HSA)			Breasts	4.0E-01	1.5E+00
+77	I-131	albumin (HSA)			Gallbladder Wall	5.0E-01	1.9E+00
+77	I-131	albumin (HSA)			LLI Wall	4.1E-01	1.5E+00
+77	I-131	albumin (HSA)			Small Intestine	4.3E-01	1.6E+00
+77	I-131	albumin (HSA)			Stomach	4.7E-01	1.7E+00
+77	I-131	albumin (HSA)			ULI Wall	4.3E-01	1.6E+00
+77	I-131	albumin (HSA)			Heart Wall	3.0E+00	1.1E+01
+77	I-131	albumin (HSA)			Kidneys	1.2E+00	4.6E+00
+77	I-131	albumin (HSA)			Liver	9.6E-01	3.6E+00
+77	I-131	albumin (HSA)			Lungs	2.5E+00	9.3E+00
+77	I-131	albumin (HSA)			Muscle	3.9E-01	1.4E+00
+77	I-131	albumin (HSA)			Ovaries	4.2E-01	1.5E+00
+77	I-131	albumin (HSA)			Pancreas	5.5E-01	2.0E+00
+77	I-131	albumin (HSA)			Red Marrow	4.9E-01	1.8E+00
+77	I-131	albumin (HSA)			Bone Surfaces	4.4E-01	1.6E+00
+77	I-131	albumin (HSA)			Skin	3.2E-01	1.2E+00
+77	I-131	albumin (HSA)			Spleen	2.4E+00	9.0E+00
+77	I-131	albumin (HSA)			Testes	3.5E-01	1.3E+00
+77	I-131	albumin (HSA)			Thymus	5.6E-01	2.1E+00
+77	I-131	albumin (HSA)			Thyroid	4.0E-01	1.5E+00
+77	I-131	albumin (HSA)			Urinary Bladder Wall	5.2E-01	1.9E+00
+77	I-131	albumin (HSA)			Uterus	4.2E-01	1.6E+00
+77	I-131	albumin (HSA)			Effective Dose Equivalent	1.1E+00	4.0E+00
+78	I-131	MAA			Adrenals	1.8E-01	6.7E-01
+78	I-131	MAA			Brain	2.2E-02	8.2E-02
+78	I-131	MAA			Breasts	8.3E-02	3.1E-01
+78	I-131	MAA			Gallbladder Wall	2.5E-01	9.4E-01
+78	I-131	MAA			LLI Wall	3.8E-02	1.4E-01
+78	I-131	MAA			Small Intestine	6.1E-02	2.2E-01
+78	I-131	MAA			Stomach	8.4E-02	3.1E-01
+78	I-131	MAA			ULI Wall	7.8E-02	2.9E-01
+78	I-131	MAA			Heart Wall	1.6E-01	5.9E-01
+78	I-131	MAA			Kidneys	1.4E-01	5.3E-01
+78	I-131	MAA			Liver	2.0E+00	7.5E+00
+78	I-131	MAA			Lungs	2.3E+00	8.5E+00
+78	I-131	MAA			Muscle	6.0E-02	2.2E-01
+78	I-131	MAA			Ovaries	4.4E-02	1.6E-01
+78	I-131	MAA			Pancreas	1.5E-01	5.6E-01
+78	I-131	MAA			Red Marrow	7.3E-02	2.7E-01
+78	I-131	MAA			Bone Surfaces	6.3E-02	2.3E-01
+78	I-131	MAA			Skin	3.8E-02	1.4E-01
+78	I-131	MAA			Spleen	7.3E-02	2.7E-01
+78	I-131	MAA			Testes	2.7E-02	1.0E-01
+78	I-131	MAA			Thymus	9.0E-02	3.3E-01
+78	I-131	MAA			Thyroid	4.1E-02	1.5E-01
+78	I-131	MAA			Urinary Bladder Wall	4.9E-01	1.8E+00
+78	I-131	MAA			Uterus	5.2E-02	1.9E-01
+78	I-131	MAA			Effective Dose Equivalent	5.0E-01	1.8E+00
+79	I-131	mIBG			Adrenals	2.1E-01	7.6E-01
+79	I-131	mIBG			Brain	4.7E-02	1.7E-01
+79	I-131	mIBG			Breasts	5.4E-02	2.0E-01
+79	I-131	mIBG			Gallbladder Wall	1.4E-01	5.2E-01
+79	I-131	mIBG			LLI Wall	7.2E-02	2.7E-01
+79	I-131	mIBG			Small Intestine	7.5E-02	2.8E-01
+79	I-131	mIBG			Stomach	7.8E-02	2.9E-01
+79	I-131	mIBG			ULI Wall	7.9E-02	2.9E-01
+79	I-131	mIBG			Heart Wall	3.8E-01	1.4E+00
+79	I-131	mIBG			Kidneys	8.8E-02	3.3E-01
+79	I-131	mIBG			Liver	7.8E-01	2.9E+00
+79	I-131	mIBG			Lungs	7.4E-02	2.7E-01
+79	I-131	mIBG			Muscle	6.2E-02	2.3E-01
+79	I-131	mIBG			Pancreas	1.1E-01	3.9E-01
+79	I-131	mIBG			Red Marrow	7.4E-02	2.7E-01
+79	I-131	mIBG			Bone Surfaces	6.5E-02	2.4E-01
+79	I-131	mIBG			Skin	4.8E-02	1.8E-01
+79	I-131	mIBG			Spleen	5.8E-01	2.2E+00
+79	I-131	mIBG			Testes	5.8E-02	2.2E-01
+79	I-131	mIBG			Thymus	6.4E-02	2.4E-01
+79	I-131	mIBG			Thyroid	9.0E-02	3.3E-01
+79	I-131	mIBG			Urinary Bladder Wall	7.6E-01	2.8E+00
+79	I-131	mIBG			Uterus	8.9E-02	3.3E-01
+79	I-131	mIBG			Effective Dose Equivalent	2.1E-01	7.8E-01
+79	I-131	mIBG			Ovaries	7.4E-02	2.7E-01
+79	I-131	mIBG			Salivary Glands	2.4E-01	8.8E-01
+80	I-131	rose bengal	normal hepatobiliary condition		Adrenals	3.0E-02	1.1E-01
+80	I-131	rose bengal	normal hepatobiliary condition		Brain	5.4E-04	2.0E-03
+80	I-131	rose bengal	normal hepatobiliary condition		Breasts	5.2E-03	1.9E-02
+80	I-131	rose bengal	normal hepatobiliary condition		Gallbladder Wall	6.6E-01	2.5E+00
+80	I-131	rose bengal	normal hepatobiliary condition		LLI Wall	8.4E+00	3.1E+01
+80	I-131	rose bengal	normal hepatobiliary condition		Small Intestine	8.2E-01	3.0E+00
+80	I-131	rose bengal	normal hepatobiliary condition		Stomach	7.2E-02	2.7E-01
+80	I-131	rose bengal	normal hepatobiliary condition		ULI Wall	3.2E+00	1.2E+01
+80	I-131	rose bengal	normal hepatobiliary condition		Heart Wall	1.2E-02	4.6E-02
+80	I-131	rose bengal	normal hepatobiliary condition		Kidneys	5.8E-02	2.1E-01
+80	I-131	rose bengal	normal hepatobiliary condition		Liver	1.9E-01	7.1E-01
+80	I-131	rose bengal	normal hepatobiliary condition		Lungs	9.6E-03	3.6E-02
+80	I-131	rose bengal	normal hepatobiliary condition		Muscle	4.4E-02	1.6E-01
+80	I-131	rose bengal	normal hepatobiliary condition		Ovaries	3.7E-01	1.4E+00
+80	I-131	rose bengal	normal hepatobiliary condition		Pancreas	4.5E-02	1.7E-01
+80	I-131	rose bengal	normal hepatobiliary condition		Red Marrow	7.1E-02	2.6E-01
+80	I-131	rose bengal	normal hepatobiliary condition		Bone Surfaces	3.6E-02	1.4E-01
+80	I-131	rose bengal	normal hepatobiliary condition		Skin	1.5E-02	5.6E-02
+80	I-131	rose bengal	normal hepatobiliary condition		Spleen	3.1E-02	1.1E-01
+80	I-131	rose bengal	normal hepatobiliary condition		Testes	3.7E-02	1.4E-01
+80	I-131	rose bengal	normal hepatobiliary condition		Thymus	4.2E-03	1.5E-02
+80	I-131	rose bengal	normal hepatobiliary condition		Thyroid	1.2E-03	4.6E-03
+80	I-131	rose bengal	normal hepatobiliary condition		Urinary Bladder Wall	1.7E-01	6.3E-01
+80	I-131	rose bengal	normal hepatobiliary condition		Uterus	1.7E-01	6.4E-01
+80	I-131	rose bengal	normal hepatobiliary condition		Effective Dose Equivalent	9.0E-01	3.3E+00
+81	I-131	sodium iodide	25% thyroid uptake		Adrenals	3.9E-02	1.4E-01
+81	I-131	sodium iodide	25% thyroid uptake		Brain	1.1E-01	4.1E-01
+81	I-131	sodium iodide	25% thyroid uptake		Breasts	4.2E-02	1.6E-01
+81	I-131	sodium iodide	25% thyroid uptake		Gallbladder Wall	4.5E-02	1.7E-01
+81	I-131	sodium iodide	25% thyroid uptake		LLI Wall	4.3E-02	1.6E-01
+81	I-131	sodium iodide	25% thyroid uptake		Small Intestine	2.4E-01	8.8E-01
+81	I-131	sodium iodide	25% thyroid uptake		Stomach	3.6E-01	1.3E+00
+81	I-131	sodium iodide	25% thyroid uptake		ULI Wall	5.2E-02	1.9E-01
+81	I-131	sodium iodide	25% thyroid uptake		Heart Wall	5.7E-02	2.1E-01
+81	I-131	sodium iodide	25% thyroid uptake		Kidneys	3.6E-02	1.3E-01
+81	I-131	sodium iodide	25% thyroid uptake		Liver	1.1E-01	3.9E-01
+81	I-131	sodium iodide	25% thyroid uptake		Lungs	7.9E-02	2.9E-01
+81	I-131	sodium iodide	25% thyroid uptake		Muscle	1.0E-01	3.7E-01
+81	I-131	sodium iodide	25% thyroid uptake		Ovaries	4.7E-02	1.8E-01
+81	I-131	sodium iodide	25% thyroid uptake		Pancreas	5.2E-02	1.9E-01
+81	I-131	sodium iodide	25% thyroid uptake		Red Marrow	8.3E-02	3.1E-01
+81	I-131	sodium iodide	25% thyroid uptake		Bone Surfaces	1.0E-01	3.7E-01
+81	I-131	sodium iodide	25% thyroid uptake		Skin	5.1E-02	1.9E-01
+81	I-131	sodium iodide	25% thyroid uptake		Spleen	4.1E-02	1.5E-01
+81	I-131	sodium iodide	25% thyroid uptake		Testes	2.8E-02	1.0E-01
+81	I-131	sodium iodide	25% thyroid uptake		Thymus	1.2E-01	4.4E-01
+81	I-131	sodium iodide	25% thyroid uptake		Thyroid	3.4E+02	1.3E+03
+81	I-131	sodium iodide	25% thyroid uptake		Urinary Bladder Wall	6.2E-01	2.3E+00
+81	I-131	sodium iodide	25% thyroid uptake		Uterus	5.9E-02	2.2E-01
+81	I-131	sodium iodide	25% thyroid uptake		Effective Dose Equivalent	1.1E+01	3.9E+01
+82	I-131	sodium iodide	thyroid blocked, 0% uptake	Patient without a thyroid	Adrenals	2.3E-02	8.4E-02
+82	I-131	sodium iodide	thyroid blocked, 0% uptake	Patient without a thyroid	Brain	1.1E-02	4.0E-02
+82	I-131	sodium iodide	thyroid blocked, 0% uptake	Patient without a thyroid	Breasts	1.2E-02	4.5E-02
+82	I-131	sodium iodide	thyroid blocked, 0% uptake	Patient without a thyroid	Gallbladder Wall	3.3E-02	1.2E-01
+82	I-131	sodium iodide	thyroid blocked, 0% uptake	Patient without a thyroid	LLI Wall	3.7E-02	1.4E-01
+82	I-131	sodium iodide	thyroid blocked, 0% uptake	Patient without a thyroid	Small Intestine	2.3E-01	8.6E-01
+82	I-131	sodium iodide	thyroid blocked, 0% uptake	Patient without a thyroid	Stomach	3.5E-01	1.3E+00
+82	I-131	sodium iodide	thyroid blocked, 0% uptake	Patient without a thyroid	ULI Wall	4.2E-02	1.6E-01
+82	I-131	sodium iodide	thyroid blocked, 0% uptake	Patient without a thyroid	Heart Wall	1.9E-02	6.9E-02
+82	I-131	sodium iodide	thyroid blocked, 0% uptake	Patient without a thyroid	Kidneys	2.3E-02	8.4E-02
+82	I-131	sodium iodide	thyroid blocked, 0% uptake	Patient without a thyroid	Liver	9.6E-02	3.6E-01
+82	I-131	sodium iodide	thyroid blocked, 0% uptake	Patient without a thyroid	Lungs	1.5E-02	5.7E-02
+82	I-131	sodium iodide	thyroid blocked, 0% uptake	Patient without a thyroid	Muscle	1.9E-02	6.9E-02
+82	I-131	sodium iodide	thyroid blocked, 0% uptake	Patient without a thyroid	Ovaries	4.0E-02	1.5E-01
+82	I-131	sodium iodide	thyroid blocked, 0% uptake	Patient without a thyroid	Pancreas	3.6E-02	1.3E-01
+82	I-131	sodium iodide	thyroid blocked, 0% uptake	Patient without a thyroid	Red Marrow	1.9E-02	7.1E-02
+82	I-131	sodium iodide	thyroid blocked, 0% uptake	Patient without a thyroid	Bone Surfaces	1.8E-02	6.6E-02
+82	I-131	sodium iodide	thyroid blocked, 0% uptake	Patient without a thyroid	Skin	1.3E-02	4.6E-02
+82	I-131	sodium iodide	thyroid blocked, 0% uptake	Patient without a thyroid	Spleen	2.5E-02	9.3E-02
+82	I-131	sodium iodide	thyroid blocked, 0% uptake	Patient without a thyroid	Testes	2.1E-02	7.9E-02
+82	I-131	sodium iodide	thyroid blocked, 0% uptake	Patient without a thyroid	Thymus	1.4E-02	5.0E-02
+82	I-131	sodium iodide	thyroid blocked, 0% uptake	Patient without a thyroid	Urinary Bladder Wall	8.1E-01	3.0E+00
+82	I-131	sodium iodide	thyroid blocked, 0% uptake	Patient without a thyroid	Uterus	5.6E-02	2.1E-01
+82	I-131	sodium iodide	thyroid blocked, 0% uptake	Patient without a thyroid	Effective Dose Equivalent	1.1E-01	4.0E-01
+83	Xe-127	xenon gas	single inhalation with 30 s breathhold, or injection		Adrenals	1.3E-04	4.6E-04
+83	Xe-127	xenon gas	single inhalation with 30 s breathhold, or injection		Brain	8.3E-05	3.1E-04
+83	Xe-127	xenon gas	single inhalation with 30 s breathhold, or injection		Breasts	8.5E-05	3.2E-04
+83	Xe-127	xenon gas	single inhalation with 30 s breathhold, or injection		Gallbladder Wall	1.2E-04	4.4E-04
+83	Xe-127	xenon gas	single inhalation with 30 s breathhold, or injection		LLI Wall	1.1E-04	4.2E-04
+83	Xe-127	xenon gas	single inhalation with 30 s breathhold, or injection		Small Intestine	1.2E-04	4.3E-04
+83	Xe-127	xenon gas	single inhalation with 30 s breathhold, or injection		Stomach	1.1E-04	4.2E-04
+83	Xe-127	xenon gas	single inhalation with 30 s breathhold, or injection		ULI Wall	1.1E-04	4.2E-04
+83	Xe-127	xenon gas	single inhalation with 30 s breathhold, or injection		Heart Wall	1.4E-04	5.0E-04
+83	Xe-127	xenon gas	single inhalation with 30 s breathhold, or injection		Kidneys	1.1E-04	3.9E-04
+83	Xe-127	xenon gas	single inhalation with 30 s breathhold, or injection		Liver	1.2E-04	4.3E-04
+83	Xe-127	xenon gas	single inhalation with 30 s breathhold, or injection		Lungs	3.6E-04	1.3E-03
+83	Xe-127	xenon gas	single inhalation with 30 s breathhold, or injection		Muscle	9.5E-05	3.5E-04
+83	Xe-127	xenon gas	single inhalation with 30 s breathhold, or injection		Ovaries	1.2E-04	4.4E-04
+83	Xe-127	xenon gas	single inhalation with 30 s breathhold, or injection		Pancreas	1.3E-04	4.7E-04
+83	Xe-127	xenon gas	single inhalation with 30 s breathhold, or injection		Red Marrow	1.0E-04	3.9E-04
+83	Xe-127	xenon gas	single inhalation with 30 s breathhold, or injection		Bone Surfaces	1.5E-04	5.7E-04
+83	Xe-127	xenon gas	single inhalation with 30 s breathhold, or injection		Skin	6.5E-05	2.4E-04
+83	Xe-127	xenon gas	single inhalation with 30 s breathhold, or injection		Spleen	1.1E-04	4.2E-04
+83	Xe-127	xenon gas	single inhalation with 30 s breathhold, or injection		Testes	8.7E-05	3.2E-04
+83	Xe-127	xenon gas	single inhalation with 30 s breathhold, or injection		Thymus	1.1E-04	4.2E-04
+83	Xe-127	xenon gas	single inhalation with 30 s breathhold, or injection		Thyroid	1.0E-04	3.8E-04
+83	Xe-127	xenon gas	single inhalation with 30 s breathhold, or injection		Urinary Bladder Wall	1.1E-04	4.1E-04
+83	Xe-127	xenon gas	single inhalation with 30 s breathhold, or injection		Uterus	1.2E-04	4.4E-04
+83	Xe-127	xenon gas	single inhalation with 30 s breathhold, or injection		Effective Dose Equivalent	1.4E-04	5.3E-04
+84	Xe-127	xenon gas	rebreathing for 5 min		Adrenals	7.8E-04	2.9E-03
+84	Xe-127	xenon gas	rebreathing for 5 min		Brain	5.9E-04	2.2E-03
+84	Xe-127	xenon gas	rebreathing for 5 min		Breasts	5.0E-04	1.8E-03
+84	Xe-127	xenon gas	rebreathing for 5 min		Gallbladder Wall	8.2E-04	3.0E-03
+84	Xe-127	xenon gas	rebreathing for 5 min		LLI Wall	8.0E-04	3.0E-03
+84	Xe-127	xenon gas	rebreathing for 5 min		Small Intestine	8.2E-04	3.0E-03
+84	Xe-127	xenon gas	rebreathing for 5 min		Stomach	7.5E-04	2.8E-03
+84	Xe-127	xenon gas	rebreathing for 5 min		ULI Wall	7.9E-04	2.9E-03
+84	Xe-127	xenon gas	rebreathing for 5 min		Heart Wall	7.6E-04	2.8E-03
+84	Xe-127	xenon gas	rebreathing for 5 min		Kidneys	7.2E-04	2.7E-03
+84	Xe-127	xenon gas	rebreathing for 5 min		Liver	7.4E-04	2.7E-03
+84	Xe-127	xenon gas	rebreathing for 5 min		Lungs	8.2E-04	3.0E-03
+84	Xe-127	xenon gas	rebreathing for 5 min		Muscle	6.3E-04	2.3E-03
+84	Xe-127	xenon gas	rebreathing for 5 min		Ovaries	8.3E-04	3.1E-03
+84	Xe-127	xenon gas	rebreathing for 5 min		Pancreas	8.3E-04	3.1E-03
+84	Xe-127	xenon gas	rebreathing for 5 min		Red Marrow	6.9E-04	2.6E-03
+84	Xe-127	xenon gas	rebreathing for 5 min		Bone Surfaces	1.0E-03	3.8E-03
+84	Xe-127	xenon gas	rebreathing for 5 min		Skin	4.4E-04	1.6E-03
+84	Xe-127	xenon gas	rebreathing for 5 min		Spleen	7.3E-04	2.7E-03
+84	Xe-127	xenon gas	rebreathing for 5 min		Testes	6.2E-04	2.3E-03
+84	Xe-127	xenon gas	rebreathing for 5 min		Thymus	6.9E-04	2.5E-03
+84	Xe-127	xenon gas	rebreathing for 5 min		Thyroid	6.9E-04	2.5E-03
+84	Xe-127	xenon gas	rebreathing for 5 min		Urinary Bladder Wall	7.8E-04	2.9E-03
+84	Xe-127	xenon gas	rebreathing for 5 min		Uterus	8.4E-04	3.1E-03
+84	Xe-127	xenon gas	rebreathing for 5 min		Effective Dose Equivalent	7.6E-04	2.8E-03
+85	Xe-127	xenon gas	rebreathing for 10 min		Adrenals	1.3E-03	4.7E-03
+85	Xe-127	xenon gas	rebreathing for 10 min		Brain	9.5E-04	3.5E-03
+85	Xe-127	xenon gas	rebreathing for 10 min		Breasts	7.9E-04	2.9E-03
+85	Xe-127	xenon gas	rebreathing for 10 min		Gallbladder Wall	1.3E-03	4.9E-03
+85	Xe-127	xenon gas	rebreathing for 10 min		LLI Wall	1.3E-03	4.8E-03
+85	Xe-127	xenon gas	rebreathing for 10 min		Small Intestine	1.3E-03	4.9E-03
+85	Xe-127	xenon gas	rebreathing for 10 min		Stomach	1.2E-03	4.5E-03
+85	Xe-127	xenon gas	rebreathing for 10 min		ULI Wall	1.3E-03	4.7E-03
+85	Xe-127	xenon gas	rebreathing for 10 min		Heart Wall	1.2E-03	4.5E-03
+85	Xe-127	xenon gas	rebreathing for 10 min		Kidneys	1.2E-03	4.3E-03
+85	Xe-127	xenon gas	rebreathing for 10 min		Liver	1.2E-03	4.4E-03
+85	Xe-127	xenon gas	rebreathing for 10 min		Lungs	1.1E-03	4.0E-03
+85	Xe-127	xenon gas	rebreathing for 10 min		Muscle	1.0E-03	3.7E-03
+85	Xe-127	xenon gas	rebreathing for 10 min		Ovaries	1.4E-03	5.0E-03
+85	Xe-127	xenon gas	rebreathing for 10 min		Pancreas	1.3E-03	5.0E-03
+85	Xe-127	xenon gas	rebreathing for 10 min		Red Marrow	1.1E-03	4.1E-03
+85	Xe-127	xenon gas	rebreathing for 10 min		Bone Surfaces	1.6E-03	6.1E-03
+85	Xe-127	xenon gas	rebreathing for 10 min		Skin	7.1E-04	2.6E-03
+85	Xe-127	xenon gas	rebreathing for 10 min		Spleen	1.2E-03	4.4E-03
+85	Xe-127	xenon gas	rebreathing for 10 min		Testes	1.0E-03	3.7E-03
+85	Xe-127	xenon gas	rebreathing for 10 min		Thymus	1.1E-03	4.1E-03
+85	Xe-127	xenon gas	rebreathing for 10 min		Thyroid	1.1E-03	4.1E-03
+85	Xe-127	xenon gas	rebreathing for 10 min		Urinary Bladder Wall	1.3E-03	4.7E-03
+85	Xe-127	xenon gas	rebreathing for 10 min		Uterus	1.4E-03	5.0E-03
+85	Xe-127	xenon gas	rebreathing for 10 min		Effective Dose Equivalent	1.2E-03	4.4E-03
+86	Xe-133	xenon gas	single inhalation with 30 s breathhold, or injection		Adrenals	1.0E-04	3.8E-04
+86	Xe-133	xenon gas	single inhalation with 30 s breathhold, or injection		Brain	9.7E-05	3.6E-04
+86	Xe-133	xenon gas	single inhalation with 30 s breathhold, or injection		Breasts	9.5E-05	3.5E-04
+86	Xe-133	xenon gas	single inhalation with 30 s breathhold, or injection		Gallbladder Wall	1.0E-04	3.8E-04
+86	Xe-133	xenon gas	single inhalation with 30 s breathhold, or injection		LLI Wall	1.0E-04	3.7E-04
+86	Xe-133	xenon gas	single inhalation with 30 s breathhold, or injection		Small Intestine	1.0E-04	3.7E-04
+86	Xe-133	xenon gas	single inhalation with 30 s breathhold, or injection		Stomach	1.0E-04	3.7E-04
+86	Xe-133	xenon gas	single inhalation with 30 s breathhold, or injection		ULI Wall	1.0E-04	3.7E-04
+86	Xe-133	xenon gas	single inhalation with 30 s breathhold, or injection		Heart Wall	1.1E-04	3.9E-04
+86	Xe-133	xenon gas	single inhalation with 30 s breathhold, or injection		Kidneys	9.8E-05	3.6E-04
+86	Xe-133	xenon gas	single inhalation with 30 s breathhold, or injection		Liver	1.0E-04	3.8E-04
+86	Xe-133	xenon gas	single inhalation with 30 s breathhold, or injection		Lungs	8.2E-04	3.0E-03
+86	Xe-133	xenon gas	single inhalation with 30 s breathhold, or injection		Muscle	9.7E-05	3.6E-04
+86	Xe-133	xenon gas	single inhalation with 30 s breathhold, or injection		Ovaries	1.0E-04	3.7E-04
+86	Xe-133	xenon gas	single inhalation with 30 s breathhold, or injection		Pancreas	1.0E-04	3.8E-04
+86	Xe-133	xenon gas	single inhalation with 30 s breathhold, or injection		Red Marrow	1.2E-04	4.4E-04
+86	Xe-133	xenon gas	single inhalation with 30 s breathhold, or injection		Bone Surfaces	1.2E-04	4.5E-04
+86	Xe-133	xenon gas	single inhalation with 30 s breathhold, or injection		Skin	9.0E-05	3.3E-04
+86	Xe-133	xenon gas	single inhalation with 30 s breathhold, or injection		Spleen	1.0E-04	3.7E-04
+86	Xe-133	xenon gas	single inhalation with 30 s breathhold, or injection		Testes	9.5E-05	3.5E-04
+86	Xe-133	xenon gas	single inhalation with 30 s breathhold, or injection		Thymus	1.0E-04	3.7E-04
+86	Xe-133	xenon gas	single inhalation with 30 s breathhold, or injection		Thyroid	9.9E-05	3.7E-04
+86	Xe-133	xenon gas	single inhalation with 30 s breathhold, or injection		Urinary Bladder Wall	1.0E-04	3.7E-04
+86	Xe-133	xenon gas	single inhalation with 30 s breathhold, or injection		Uterus	1.0E-04	3.7E-04
+86	Xe-133	xenon gas	single inhalation with 30 s breathhold, or injection		Effective Dose Equivalent	1.9E-04	7.1E-04
+87	Xe-133	xenon gas	rebreathing for 5 min		Adrenals	6.9E-04	2.6E-03
+87	Xe-133	xenon gas	rebreathing for 5 min		Brain	6.7E-04	2.5E-03
+87	Xe-133	xenon gas	rebreathing for 5 min		Breasts	6.4E-04	2.4E-03
+87	Xe-133	xenon gas	rebreathing for 5 min		Gallbladder Wall	7.0E-04	2.6E-03
+87	Xe-133	xenon gas	rebreathing for 5 min		LLI Wall	7.0E-04	2.6E-03
+87	Xe-133	xenon gas	rebreathing for 5 min		Small Intestine	7.0E-04	2.6E-03
+87	Xe-133	xenon gas	rebreathing for 5 min		Stomach	6.9E-04	2.5E-03
+87	Xe-133	xenon gas	rebreathing for 5 min		ULI Wall	6.9E-04	2.6E-03
+87	Xe-133	xenon gas	rebreathing for 5 min		Heart Wall	6.9E-04	2.6E-03
+87	Xe-133	xenon gas	rebreathing for 5 min		Kidneys	6.8E-04	2.5E-03
+87	Xe-133	xenon gas	rebreathing for 5 min		Liver	6.9E-04	2.5E-03
+87	Xe-133	xenon gas	rebreathing for 5 min		Lungs	1.1E-03	4.2E-03
+87	Xe-133	xenon gas	rebreathing for 5 min		Muscle	6.6E-04	2.5E-03
+87	Xe-133	xenon gas	rebreathing for 5 min		Ovaries	7.0E-04	2.6E-03
+87	Xe-133	xenon gas	rebreathing for 5 min		Pancreas	7.1E-04	2.6E-03
+87	Xe-133	xenon gas	rebreathing for 5 min		Red Marrow	8.3E-04	3.1E-03
+87	Xe-133	xenon gas	rebreathing for 5 min		Bone Surfaces	8.2E-04	3.0E-03
+87	Xe-133	xenon gas	rebreathing for 5 min		Skin	6.2E-04	2.3E-03
+87	Xe-133	xenon gas	rebreathing for 5 min		Spleen	6.9E-04	2.5E-03
+87	Xe-133	xenon gas	rebreathing for 5 min		Testes	6.6E-04	2.4E-03
+87	Xe-133	xenon gas	rebreathing for 5 min		Thymus	6.8E-04	2.5E-03
+87	Xe-133	xenon gas	rebreathing for 5 min		Thyroid	6.8E-04	2.5E-03
+87	Xe-133	xenon gas	rebreathing for 5 min		Urinary Bladder Wall	6.9E-04	2.6E-03
+87	Xe-133	xenon gas	rebreathing for 5 min		Uterus	7.1E-04	2.6E-03
+87	Xe-133	xenon gas	rebreathing for 5 min		Effective Dose Equivalent	7.6E-04	2.8E-03
+88	Xe-133	xenon gas	injection		Adrenals	3.8E-05	1.4E-04
+88	Xe-133	xenon gas	injection		Brain	3.8E-06	1.4E-05
+88	Xe-133	xenon gas	injection		Breasts	4.2E-05	1.5E-04
+88	Xe-133	xenon gas	injection		Gallbladder Wall	1.2E-05	4.4E-05
+88	Xe-133	xenon gas	injection		LLI Wall	3.7E-06	1.4E-05
+88	Xe-133	xenon gas	injection		Small Intestine	4.5E-06	1.7E-05
+88	Xe-133	xenon gas	injection		Stomach	2.2E-05	8.0E-05
+88	Xe-133	xenon gas	injection		ULI Wall	4.8E-06	1.8E-05
+88	Xe-133	xenon gas	injection		Heart Wall	1.8E-03	6.5E-03
+88	Xe-133	xenon gas	injection		Kidneys	1.0E-05	3.8E-05
+88	Xe-133	xenon gas	injection		Liver	3.9E-05	1.4E-04
+88	Xe-133	xenon gas	injection		Lungs	7.1E-03	2.6E-02
+88	Xe-133	xenon gas	injection		Muscle	2.1E-05	7.7E-05
+88	Xe-133	xenon gas	injection		Ovaries	3.7E-06	1.4E-05
+88	Xe-133	xenon gas	injection		Pancreas	3.0E-05	1.1E-04
+88	Xe-133	xenon gas	injection		Red Marrow	1.9E-05	7.0E-05
+88	Xe-133	xenon gas	injection		Bone Surfaces	4.3E-05	1.6E-04
+88	Xe-133	xenon gas	injection		Skin	8.6E-06	3.2E-05
+88	Xe-133	xenon gas	injection		Spleen	2.9E-05	1.1E-04
+88	Xe-133	xenon gas	injection		Testes	3.2E-06	1.2E-05
+88	Xe-133	xenon gas	injection		Thymus	6.8E-05	2.5E-04
+88	Xe-133	xenon gas	injection		Thyroid	1.2E-05	4.6E-05
+88	Xe-133	xenon gas	injection		Urinary Bladder Wall	3.5E-06	1.3E-05
+88	Xe-133	xenon gas	injection		Uterus	3.7E-06	1.4E-05
+88	Xe-133	xenon gas	injection		Effective Dose Equivalent	9.9E-04	3.6E-03
+89	Xe-133	xenon gas	rebreathing for 10 min		Adrenals	1.2E-03	4.3E-03
+89	Xe-133	xenon gas	rebreathing for 10 min		Brain	1.1E-03	4.1E-03
+89	Xe-133	xenon gas	rebreathing for 10 min		Breasts	1.1E-03	3.9E-03
+89	Xe-133	xenon gas	rebreathing for 10 min		Gallbladder Wall	1.2E-03	4.3E-03
+89	Xe-133	xenon gas	rebreathing for 10 min		LLI Wall	1.2E-03	4.3E-03
+89	Xe-133	xenon gas	rebreathing for 10 min		Small Intestine	1.2E-03	4.3E-03
+89	Xe-133	xenon gas	rebreathing for 10 min		Stomach	1.1E-03	4.2E-03
+89	Xe-133	xenon gas	rebreathing for 10 min		ULI Wall	1.2E-03	4.3E-03
+89	Xe-133	xenon gas	rebreathing for 10 min		Heart Wall	1.1E-03	4.2E-03
+89	Xe-133	xenon gas	rebreathing for 10 min		Kidneys	1.1E-03	4.2E-03
+89	Xe-133	xenon gas	rebreathing for 10 min		Liver	1.1E-03	4.2E-03
+89	Xe-133	xenon gas	rebreathing for 10 min		Lungs	1.2E-03	4.4E-03
+89	Xe-133	xenon gas	rebreathing for 10 min		Muscle	1.1E-03	4.1E-03
+89	Xe-133	xenon gas	rebreathing for 10 min		Ovaries	1.2E-03	4.3E-03
+89	Xe-133	xenon gas	rebreathing for 10 min		Pancreas	1.2E-03	4.3E-03
+89	Xe-133	xenon gas	rebreathing for 10 min		Red Marrow	1.4E-03	5.1E-03
+89	Xe-133	xenon gas	rebreathing for 10 min		Bone Surfaces	1.4E-03	5.0E-03
+89	Xe-133	xenon gas	rebreathing for 10 min		Skin	1.0E-03	3.8E-03
+89	Xe-133	xenon gas	rebreathing for 10 min		Spleen	1.1E-03	4.2E-03
+89	Xe-133	xenon gas	rebreathing for 10 min		Testes	1.1E-03	4.0E-03
+89	Xe-133	xenon gas	rebreathing for 10 min		Thymus	1.1E-03	4.1E-03
+89	Xe-133	xenon gas	rebreathing for 10 min		Thyroid	1.1E-03	4.2E-03
+89	Xe-133	xenon gas	rebreathing for 10 min		Urinary Bladder Wall	1.1E-03	4.2E-03
+89	Xe-133	xenon gas	rebreathing for 10 min		Uterus	1.2E-03	4.3E-03
+89	Xe-133	xenon gas	rebreathing for 10 min		Effective Dose Equivalent	1.2E-03	4.4E-03
+90	Hg-197	chlormerodrin			Adrenals	4.1E-02	1.5E-01
+90	Hg-197	chlormerodrin			Brain	2.8E-03	1.0E-02
+90	Hg-197	chlormerodrin			Breasts	4.1E-03	1.5E-02
+90	Hg-197	chlormerodrin			Gallbladder Wall	4.4E-02	1.6E-01
+90	Hg-197	chlormerodrin			LLI Wall	6.1E-03	2.2E-02
+90	Hg-197	chlormerodrin			Small Intestine	1.3E-02	4.7E-02
+90	Hg-197	chlormerodrin			Stomach	1.4E-02	5.3E-02
+90	Hg-197	chlormerodrin			ULI Wall	1.4E-02	5.4E-02
+90	Hg-197	chlormerodrin			Heart Wall	1.1E-02	4.1E-02
+90	Hg-197	chlormerodrin			Kidneys	2.2E+00	8.1E+00
+90	Hg-197	chlormerodrin			Liver	3.5E-01	1.3E+00
+90	Hg-197	chlormerodrin			Lungs	1.1E-02	4.1E-02
+90	Hg-197	chlormerodrin			Muscle	1.1E-02	4.1E-02
+90	Hg-197	chlormerodrin			Ovaries	9.3E-03	3.4E-02
+90	Hg-197	chlormerodrin			Pancreas	3.1E-02	1.1E-01
+90	Hg-197	chlormerodrin			Red Marrow	2.3E-02	8.4E-02
+90	Hg-197	chlormerodrin			Bone Surfaces	2.7E-01	9.8E-01
+90	Hg-197	chlormerodrin			Skin	4.2E-03	1.6E-02
+90	Hg-197	chlormerodrin			Spleen	2.8E-02	1.0E-01
+90	Hg-197	chlormerodrin			Testes	6.0E-03	2.2E-02
+90	Hg-197	chlormerodrin			Thymus	4.2E-03	1.6E-02
+90	Hg-197	chlormerodrin			Thyroid	3.0E-03	1.1E-02
+90	Hg-197	chlormerodrin			Urinary Bladder Wall	1.3E-01	4.9E-01
+90	Hg-197	chlormerodrin			Uterus	8.6E-03	3.2E-02
+90	Hg-197	chlormerodrin			Effective Dose Equivalent	1.8E-01	6.7E-01
+91	Au-198	colloid	normal liver condition		Adrenals	4.1E-01	1.5E+00
+91	Au-198	colloid	normal liver condition		Brain	4.5E-02	1.7E-01
+91	Au-198	colloid	normal liver condition		Breasts	9.9E-02	3.7E-01
+91	Au-198	colloid	normal liver condition		Gallbladder Wall	6.4E-01	2.4E+00
+91	Au-198	colloid	normal liver condition		LLI Wall	7.7E-02	2.9E-01
+91	Au-198	colloid	normal liver condition		Small Intestine	1.5E-01	5.5E-01
+91	Au-198	colloid	normal liver condition		Stomach	2.2E-01	8.3E-01
+91	Au-198	colloid	normal liver condition		ULI Wall	1.9E-01	7.1E-01
+91	Au-198	colloid	normal liver condition		Heart Wall	2.2E-01	8.2E-01
+91	Au-198	colloid	normal liver condition		Kidneys	3.2E-01	1.2E+00
+91	Au-198	colloid	normal liver condition		Liver	7.8E+00	2.9E+01
+91	Au-198	colloid	normal liver condition		Lungs	2.0E-01	7.3E-01
+91	Au-198	colloid	normal liver condition		Muscle	1.1E-01	4.1E-01
+91	Au-198	colloid	normal liver condition		Ovaries	9.5E-02	3.5E-01
+91	Au-198	colloid	normal liver condition		Pancreas	4.3E-01	1.6E+00
+91	Au-198	colloid	normal liver condition		Red Marrow	8.8E-01	3.3E+00
+91	Au-198	colloid	normal liver condition		Bone Surfaces	5.5E-01	2.0E+00
+91	Au-198	colloid	normal liver condition		Skin	7.1E-02	2.6E-01
+91	Au-198	colloid	normal liver condition		Spleen	1.1E+01	3.9E+01
+91	Au-198	colloid	normal liver condition		Testes	4.2E-02	1.6E-01
+91	Au-198	colloid	normal liver condition		Thymus	9.3E-02	3.4E-01
+91	Au-198	colloid	normal liver condition		Thyroid	5.5E-02	2.0E-01
+91	Au-198	colloid	normal liver condition		Urinary Bladder Wall	6.2E-02	2.3E-01
+91	Au-198	colloid	normal liver condition		Uterus	8.4E-02	3.1E-01
+91	Au-198	colloid	normal liver condition		Effective Dose Equivalent	1.4E+00	5.1E+00
+92	Tl-201	thallous chloride		With contaminants	Adrenals	6.3E-02	2.3E-01
+92	Tl-201	thallous chloride		With contaminants	Brain	5.9E-02	2.2E-01
+92	Tl-201	thallous chloride		With contaminants	Breasts	3.6E-02	1.3E-01
+92	Tl-201	thallous chloride		With contaminants	LLI Wall	3.4E-01	1.2E+00
+92	Tl-201	thallous chloride		With contaminants	Small Intestine	4.5E-01	1.7E+00
+92	Tl-201	thallous chloride		With contaminants	Stomach	1.9E-01	6.9E-01
+92	Tl-201	thallous chloride		With contaminants	ULI Wall	3.3E-01	1.2E+00
+92	Tl-201	thallous chloride		With contaminants	Heart Wall	2.8E-01	1.0E+00
+92	Tl-201	thallous chloride		With contaminants	Kidneys	4.6E-01	1.7E+00
+92	Tl-201	thallous chloride		With contaminants	Liver	9.9E-02	3.7E-01
+92	Tl-201	thallous chloride		With contaminants	Lungs	4.7E-02	1.7E-01
+92	Tl-201	thallous chloride		With contaminants	Muscle	4.6E-02	1.7E-01
+92	Tl-201	thallous chloride		With contaminants	Ovaries	1.0E-01	3.7E-01
+92	Tl-201	thallous chloride		With contaminants	Pancreas	7.4E-02	2.7E-01
+92	Tl-201	thallous chloride		With contaminants	Red Marrow	5.5E-02	2.0E-01
+92	Tl-201	thallous chloride		With contaminants	Bone Surfaces	8.8E-02	3.3E-01
+92	Tl-201	thallous chloride		With contaminants	Skin	3.3E-02	1.2E-01
+92	Tl-201	thallous chloride		With contaminants	Spleen	1.8E-01	6.5E-01
+92	Tl-201	thallous chloride		With contaminants	Testes	2.0E-01	7.3E-01
+92	Tl-201	thallous chloride		With contaminants	Thymus	4.6E-02	1.7E-01
+92	Tl-201	thallous chloride		With contaminants	Thyroid	6.2E-01	2.3E+00
+92	Tl-201	thallous chloride		With contaminants	Urinary Bladder Wall	5.2E-02	1.9E-01
+92	Tl-201	thallous chloride		With contaminants	Uterus	8.5E-02	3.1E-01
+92	Tl-201	thallous chloride		With contaminants	Effective Dose Equivalent	1.6E-01	6.0E-01
+92	Tl-201	thallous chloride		With contaminants	Gallbladder Wall	8.3E-02	3.1E-01

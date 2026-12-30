@@ -15,6 +15,7 @@ after('enforcement-manual', E + 'enforcement/guidance', 'the NRC issued Revision
 S.push({ kind: 'index', name: 'Enforcement Manual', what: 'A new change notice is listed', pattern: '/enf-man/((?:cn|revision)[\\w-]+)"', url: E + 'enforcement/guidance/change-notice-index' });
 S.push(T('Management directives', 'https://www.nrc.gov/documents-reports/document-collections/management-directives/volume-8', 'MD', d => '=' + d.label.slice(3)));
 for (const n of ['0240', '0313']) S.push({ kind: 'page', id: 'nureg-br-' + n, name: nm('nureg-br-' + n), url: `${B}nureg-series-publications/brochures-prepared-by-nrc-staff/br${n}` });
+S.push({ kind: 'page', id: 'nureg-cr-6345', name: nm('nureg-cr-6345'), url: `${B}nureg-series-publications/publications-prepared-by-nrc-contractors/cr6345` });
 const RIS = 'https://www.nrc.gov/documents-reports/generic-communications/regulatory-issue-summaries', yr = I.date.slice(0, 4);   // the year page is the one the library was collected in; a new year is reported by the first source
 S.push({ kind: 'index', name: 'RIS', what: 'The # list has started', pattern: '/regulatory-issue-summaries/(20\\d\\d)"', url: RIS }, { kind: 'index', name: 'RIS', what: 'RIS # is listed', pattern: `RIS-(${yr.slice(2)}-\\d+)`, url: `${RIS}/${yr}` },
   { kind: 'index', name: 'Enforcement guidance memoranda', what: 'The NRC changed its list (#)', pattern: '/docs/ML\\w+/(ML\\w+)\\.pdf', url: E + 'enforcement/guidance/appendix-a' });

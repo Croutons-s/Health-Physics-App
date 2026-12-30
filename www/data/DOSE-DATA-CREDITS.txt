@@ -1,0 +1,18 @@
+Effective dose per unit administered activity:
+M. Andersson, L. Johansson, D. Minarik, S. Leide-Svegborn, S. Mattsson,
+Effective dose to adult patients from 338 radiopharmaceuticals estimated using
+ICRP biokinetic data, ICRP/ICRU computational reference phantoms and ICRP 2007
+tissue weighting factors, EJNMMI Physics 1:9 (2014), DOI 10.1186/2197-7364-1-9.
+Values are from the corrected Table S1 in the erratum, EJNMMI Physics 2:22
+(2015), DOI 10.1186/s40658-015-0121-4.
+Licensed under Creative Commons Attribution 4.0 International,
+https://creativecommons.org/licenses/by/4.0/
+Changes made: only the effective doses with ICRP 103 weighting are used, names
+were reworded and grouped, and rows that failed a plausibility check were left
+out. The authors do not endorse this app.
+
+Organ doses and effective dose equivalent:
+M.G. Stabin, J.B. Stubbs, R.E. Toohey, Radiation Dose Estimates for
+Radiopharmaceuticals, NUREG/CR-6345, U.S. Nuclear Regulatory Commission (1996).
+Transcribed from the scanned report on nrc.gov. The full report is in Documents.
+The NRC, the U.S. Department of Energy and the authors do not endorse this app.

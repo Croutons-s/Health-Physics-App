@@ -42,9 +42,10 @@ HP Field Reference puts the regulations, licensing guidance and decay data used 
 |---|---|
 | **Decay calculator** | Current activity, original activity, or time to reach a target activity, with decay product ingrowth |
 | **Isotope lookup** | Half-life, specific activity, decay modes and decay products for 1,269 radionuclides |
+| **Nuclear medicine dose** | Effective dose for 184 radiopharmaceuticals and organ doses for many of them, for a reference adult |
 | **10 CFR** | 21 parts, including Parts 19, 20, 30 to 37, 39, 40, 70, 71 and 150 |
 | **Event reporting** | NRC Operations Center and Regional Office numbers, medical event criteria, and 32 other reporting and notice triggers with their deadlines |
-| **NRC documents** | 150 PDFs: the NRC Enforcement Policy and Enforcement Manual, the Allegation Manual, every NUREG-1556 volume, NUREG-1757, NUREG-2155, inspection procedures, manual chapters, management directives, Regulatory Guide 8.39, and the regulatory issue summaries that apply to byproduct material |
+| **NRC documents** | 151 PDFs: the NRC Enforcement Policy and Enforcement Manual, the Allegation Manual, every NUREG-1556 volume, NUREG-1757, NUREG-2155, inspection procedures, manual chapters, management directives, Regulatory Guide 8.39, and the regulatory issue summaries that apply to byproduct material |
 | **Toolboxes** | Enforcement and allegation documents gathered in one place, with links to the sections used most and to the 10 CFR sections behind them |
 | **Search** | One search across all the regulations and documents |
 
@@ -53,7 +54,7 @@ HP Field Reference puts the regulations, licensing guidance and decay data used 
 
 **10 CFR parts:** 2, 19, 20, 21, 30, 31, 32, 33, 34, 35, 36, 37, 39, 40, 61, 70, 71, 110, 150, 170 and 171
 
-**NUREG:** NUREG-1556 Volumes 1 to 22 (Volume 22 is a draft for comment), NUREG-1757 Volumes 1 to 3, NUREG-2155, NUREG/BR-0240 and NUREG/BR-0313
+**NUREG:** NUREG-1556 Volumes 1 to 22 (Volume 22 is a draft for comment), NUREG-1757 Volumes 1 to 3, NUREG-2155, NUREG/BR-0240, NUREG/BR-0313 and NUREG/CR-6345
 
 **Inspection Procedures:** 40002, 87102, 87103, 87104, 87121 to 87130, 87132, 87133, 87134, 87137, 87139, 87141 to 87144, and 93100
 
@@ -123,6 +124,12 @@ The app has five tabs, and follows your phone's light or dark setting.
 
 The answer appears as you type. Activities are shown in the unit you chose, with the curie or becquerel equivalent below. For an activity on a later date, open **Decay products grown in** to see the activity of each radioactive decay product. That calculation assumes a pure parent source and that no decay product escapes.
 
+### Nuclear medicine dose
+
+Open it from the menu button at the top right. Pick a radiopharmaceutical, then enter the administered activity. `tc99m mdp`, `cardiolite` and `fdg` all work. Some agents also ask for a condition, such as thyroid uptake or kidney function.
+
+You get the effective dose, the organ with the highest dose, and a table of organ doses where one is available, with a link to the page of the NRC report it comes from. All values are estimates for a reference adult. They are not the dose to a particular patient, and are not for treatment planning. There are no values for children, or for newer agents such as Lu-177 and Ga-68 DOTATATE or PSMA.
+
 ### Isotopes
 
 Search by symbol, name or mass number. Each isotope's page shows its half-life, decay constant, specific activity, atomic mass, decay modes and decay products. It also links to the decay calculator and, where the element is listed, to its limits in 10 CFR 20 Appendix B.
@@ -139,7 +146,7 @@ The **Enforcement Toolbox** and **Allegation Toolbox** at the top gather the doc
 
 ### Menu and event reporting
 
-The menu button at the top right has the NRC Operations Center number, event reporting, medical event criteria, NRC phone numbers and the two toolboxes. Tapping a number opens your phone's dialer with it filled in.
+The menu button at the top right has the NRC Operations Center number, nuclear medicine dose, event reporting, medical event criteria, NRC phone numbers and the two toolboxes. Tapping a number opens your phone's dialer with it filled in.
 
 Events are listed by type or by deadline. Each page gives the criteria, who to notify and by when, and links to the 10 CFR sections it is condensed from. These are NRC rules: Agreement State licensees report to their State program.
 
@@ -175,8 +182,10 @@ This check is the only time the app uses the network. It has no accounts, ads or
 | Half-lives and decay modes | [ENSDF](https://www.nndc.bnl.gov/ensdf/), National Nuclear Data Center, Brookhaven National Laboratory | December 7, 2026 |
 | Decay products | ENDF/B-VIII.1 decay sublibrary, with some fractions from ENSDF | |
 | Atomic masses | AME2020 | |
+| Nuclear medicine effective doses | [Andersson et al. 2014](https://doi.org/10.1186/2197-7364-1-9), values from the [2015 erratum](https://doi.org/10.1186/s40658-015-0121-4), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Rows that failed a plausibility check are left out. | September 30, 2015 |
+| Nuclear medicine organ doses | [NUREG/CR-6345](https://www.nrc.gov/docs/ML1513/ML15131A143.pdf) | April 1996 |
 
-Full citations are in [DECAY-DATA-CREDITS.txt](www/data/DECAY-DATA-CREDITS.txt). Versions 1.0 and 1.1 used ICRP Publication 107, so some half-lives and decay fractions differ from theirs.
+Full citations are in [DECAY-DATA-CREDITS.txt](www/data/DECAY-DATA-CREDITS.txt) and [DOSE-DATA-CREDITS.txt](www/data/DOSE-DATA-CREDITS.txt). Versions 1.0 and 1.1 used ICRP Publication 107, so some half-lives and decay fractions differ from theirs.
 
 ## Important notice
 
