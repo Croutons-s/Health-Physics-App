@@ -143,23 +143,64 @@ async function dose(preset) {
 
 /* Isotopes */
 async function isotopes() {
-  const tk = route.tok; title('Isotope half-lives'); const N = await nuc();
-  if (tk !== route.tok) return; main.innerHTML = `<input id="q" type="search" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="Co-60, 99mTc, cesium" aria-label="Search isotopes" value="${esc(store.get('iso', ''))}"><div id="r"></div><p class="mute">${N.nuclides.length} radionuclides. <a href="#/about">Data source</a></p>`;
-  const go = () => { const q = $('#q').value; store.set('iso', q); const L = q.trim() ? D.findNuclides(N.nuclides, q) : COMMON.map(n => N.map.get(n));
-    $('#r').innerHTML = L.length ? `<ul class="list">${L.slice(0, 80).map(n => `<li><a href="#/isotope/${n.n}"><span><strong>${n.n}</strong> ${n.e}</span><span>${hl(n)}</span></a></li>`).join('')}</ul>` : '<p>No radionuclide matches. Stable isotopes are not listed.</p>'; };
+  const tk = route.tok; title('Isotopes'); const [N, L] = await Promise.all([nuc(), json('data/limits.json')]);
+  if (tk !== route.tok) return; main.innerHTML = `<input id="q" type="search" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="Co-60, 99mTc, cesium" aria-label="Search isotopes" value="${esc(store.get('iso', ''))}"><div id="r"></div><p class="mute">${N.nuclides.length} radionuclides. <a href="#/about">Data source</a></p><p class="mute" id="nodata">Limits only, no decay data: ${L.extra.map(x => `<a href="#/isotope/${x}">${x}</a>`).join(', ')}, <a href="#/isotope/unlisted">unlisted radionuclides</a></p>`;
+  const go = () => { const q = $('#q').value; store.set('iso', q); const F = q.trim() ? D.findNuclides(N.nuclides, q) : COMMON.map(n => N.map.get(n));
+    $('#r').innerHTML = F.length ? `<ul class="list">${F.slice(0, 80).map(n => `<li><a href="#/isotope/${n.n}"><span><strong>${n.n}</strong> ${n.e}</span><span>${hl(n)}</span></a></li>`).join('')}</ul>` : '<p>No radionuclide matches. Stable isotopes are not listed.</p>'; };
   $('#q').oninput = go; go();
 }
+/* Regulation values are typed as printed, such as 2E+2, and shown as 200 or 7 × 10⁻⁸ */
+const SUPS = n => [...String(n)].map(c => c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('');
+const reg = v => { const [m, e] = v.split('E'); return e === undefined ? v : +e >= -2 ? (+v).toLocaleString('en-US', { maximumSignificantDigits: 3 }) : `${m}\u00a0×\u00a010${SUPS(+e)}`; };
+const CLASS = { D:'days', W:'weeks', Y:'years' };
+const LIMIT = [['Ingestion ALI','µCi'],['Inhalation ALI','µCi'],['DAC','µCi/ml'],['Effluent, air','µCi/ml'],['Effluent, water','µCi/ml'],['Sewer, monthly average','µCi/ml']];
+function limitTable({ c, v, o = [], wl }) {
+  const m = /^([DWY]), (.*)$/s.exec(c), organ = x => x ? `<small>Set by dose to the ${{ 'LLI wall':'lower large intestine wall', 'St. wall':'stomach wall', 'Bone surf':'bone surfaces' }[x[0]] || x[0].toLowerCase()}. The whole-body (stochastic) ALI is ${reg(x[1])} µCi.</small>` : '';
+  return `<div class="lim"><p>${m ? `<strong>Class ${m[1]} (${CLASS[m[1]]})</strong> ${esc(m[2][0].toUpperCase() + m[2].slice(1))}` : `<strong>${esc(c)}</strong>`}</p><table class="kv">${LIMIT.map(([l, u], i) => v[i] ? `<tr><th>${l}</th><td>${reg(v[i])} ${u}${organ(o[i])}${wl && (i === 1 || i === 2) ? `<small>or ${wl[i - 1]}</small>` : ''}</td></tr>` : '').join('')}</table></div>`;
+}
+const cfrLink = (part, id, t) => `<a href="#/cfr/${part}/${encodeURIComponent(id)}">${t}</a>`;
+function limitsHtml(L, id, n, bp, B) {
+  const x = L.n[id] || {}, none = t => `<span class="mute">Not listed.${t ? ' ' + t : ''}</span>`, sub = (a, t) => `<small>${cfrLink(a[0], a[1], t)}</small>`;
+  const rows = [
+    ['Labeling', x.c ? x.c + ' µCi' : none(`The table gives ${L.cdef.other} µCi for unlisted radionuclides, or ${L.cdef.alpha} µCi for unlisted alpha emitters.`), sub([20, 'Appendix C to Part 20'], 'Part 20 App. C')],
+    ['Exempt quantity', x.q ? x.q + ' µCi' : none(`The table gives ${L.qdef} µCi for unlisted byproduct material that does not emit alpha particles.`), sub([30, '30.71'], '§ 30.71 Schedule B')],
+    ['Exempt concentration', x.a ? [x.a[0] && `Gas: ${reg(x.a[0])} µCi/ml`, x.a[1] && `Liquid or solid: ${reg(x.a[1])} µCi/ml (µCi/g for solids)`].filter(Boolean).join('<br>') : none(n && n.s < 3 * D.YEAR_S ? `The table gives ${reg(L.adef[0])} µCi/ml for gas and ${reg(L.adef[1])} µCi/ml for liquid or solid for unlisted byproduct material that emits beta or gamma radiation and has a half-life under 3 years.` : ''), sub([30, '30.70'], '§ 30.70 Schedule A')],
+    ['Security thresholds', x.s ? `Category 1: ${x.s[0]} TBq (${x.s[1]}\u00a0Ci)<br>Category 2: ${x.s[2]} TBq (${x.s[3]}\u00a0Ci)<small>${x.s[4] ? `Listed as ${x.s[4]}. ` : ''}TBq is the legal value.</small>` : none(), sub([37, 'Appendix A to Part 37'], 'Part 37 App. A')]];
+  return `<h2>Quantity limits</h2><table class="kv">${rows.map(([h, v, s]) => `<tr><th>${h}${s}</th><td>${v}</td></tr>`).join('')}</table>
+  <h2>10 CFR 20 Appendix B limits</h2>${x.n ? `<div class="result warn">${esc(x.n)}</div>` : ''}${x.b ? x.b.map(limitTable).join('') : `<p>No limits are listed for ${esc(id)} by name. <a href="#/isotope/unlisted">See the limits for unlisted radionuclides</a></p>`}
+  <p class="mute">Typed from the CFR and checked against its table pages, which remain the official text.</p>${bp ? `<div class="links">${bp.map((f, i) => `<a href="#/cfr/20/${encodeURIComponent(B.id)}/${f}">CFR table page ${i + 1}</a>`).join('')}</div>` : ''}`;
+}
+const KINDS = [['g','Gamma rays'],['x','X-rays'],['a','Alpha particles'],['b','Beta particles'],['p','Positrons'],['e','Electrons']];
+const keV = e => e >= 1000 ? `${fmt(e / 1000, 5)} MeV` : `${fmt(e, 5)} keV`;
+const pct = i => `${fmt(i, 3)}%`;
+function emissionsHtml(em, eq, N) {
+  const have = KINDS.filter(([k]) => em[k]), notes = { b: em.bm && `Energies are the maximum of each branch. The average beta energy is ${keV(em.bm[0])}.`, p: em.pm && `Energies are the maximum of each branch. The average positron energy is ${keV(em.pm[0])}.`, e: 'Conversion and Auger electrons above 10 keV.' };
+  const block = have.map(([k, l], i) => `<details${i === 0 ? ' open' : ''}><summary>${l}<span>${keV(em[k][0][0])}, ${pct(em[k][0][1])}</span></summary><div class="scroll"><table class="kv tight">${em[k].map(([e, y]) => `<tr><th>${keV(e)}${k === 'g' && e === 511 ? ' (annihilation)' : ''}</th><td>${pct(y)}</td></tr>`).join('')}</table></div>${notes[k] || em.t?.[k] ? `<p class="mute">${[notes[k], em.t?.[k] && `The strongest ${em[k].length} of ${em.t[k]} lines.`].filter(Boolean).join(' ')}</p>` : ''}</details>`).join('');
+  const T = { g:'gamma', a:'alpha', b:'beta, maximum', p:'positron, maximum' }, mix = [];
+  for (const { n, r } of eq) for (const k in T) for (const [e, y] of N.em[n]?.[k] || []) if (y * r >= 1) mix.push([e, T[k], n, y * r]);
+  mix.sort((a, b) => b[3] - a[3]);
+  return `<h2>Emissions</h2>${have.length ? `<p class="mute">Percent is the number emitted per 100 decays of the isotope itself.</p>${block}` : '<p>The data source lists no emissions above 0.01% for this isotope. That can mean its spectrum has not been measured well enough to list.</p>'}
+  ${eq.length ? `<details${have.some(([k]) => k === 'g') ? '' : ' open'}><summary>From short-lived decay products</summary><p class="mute">Per 100 decays of the parent, once ${eq.slice(0, 6).map(x => x.n).join(', ')}${eq.length > 6 ? ' and others' : ''} ${eq.length > 1 ? 'have' : 'has'} grown in. Half-lives under 30 days only.</p>${mix.length ? `<div class="scroll"><table class="kv tight"><tr class="hd"><td>Energy</td><td>Product</td><td>Percent</td></tr>${mix.slice(0, 16).map(([e, t, p, y]) => `<tr><td>${keV(e)}<small>${t}</small></td><td><a href="#/isotope/${p}">${p}</a></td><td>${pct(y)}</td></tr>`).join('')}</table></div>` : '<p>Nothing above 1%.</p>'}</details>` : ''}`;
+}
 async function isotope(id) {
-  const tk = route.tok; const N = await nuc(), n = N.map.get(id); if (!n) return isotopes(); if (tk !== route.tok) return; title(`${n.n} ${n.e}`, 1);
-  const sa = D.specificActivity(n), parents = N.nuclides.filter(p => p.d.some(x => x[0] === id));
-  const B = await json('data/cfr/appb.json'), bp = B.z[n.z];
+  const tk = route.tok; const [N, L, B] = await Promise.all([nuc(), json('data/limits.json'), json('data/cfr/appb.json')]), n = N.map.get(id);
+  if (tk !== route.tok) return;
+  if (id === 'unlisted') { title('Unlisted radionuclides', 1); main.innerHTML = `<h2>10 CFR 20 Appendix B limits</h2><p>For a single radionuclide that Appendix B does not list by name, or a mixture that is not fully known.</p>${L.unlisted.map(([c, v]) => limitTable({ c, v })).join('')}<p class="mute">Read the notes at the end of Appendix B before using these for a mixture.</p><div class="links">${cfrLink(20, B.id, 'Appendix B notes')}</div>`; return; }
+  if (!n && L.extra.includes(id)) { title(id, 1); main.innerHTML = `<p>The app has no decay data for ${esc(id)}, only the regulatory limits.</p>${limitsHtml(L, id, null, null, B)}`; return; }
+  if (!n) return isotopes(); title(`${n.n} ${n.e}`, 1);
+  const E = await json('data/emissions.json'), sa = D.specificActivity(n), parents = N.nuclides.filter(p => p.d.some(x => x[0] === id)), bp = B.z[n.z]; N.em = E.n;
   const link = x => N.map.has(x) ? `<a href="#/isotope/${x}">${x}</a>` : x;
-  if (tk !== route.tok) return; main.innerHTML = `<div class="result">Half-life<b>${hl(n)}</b>${dur(n.s) === hl(n) ? '' : dur(n.s)}</div><a class="b on full" href="#/decay/${n.n}">Calculate decay for ${n.n}</a><table class="kv">
+  if (tk !== route.tok) return; main.innerHTML = `<div class="result">Half-life<b>${hl(n)}</b>${dur(n.s) === hl(n) ? '' : dur(n.s)}</div><a class="b on full" href="#/decay/${n.n}">Calculate decay for ${n.n}</a>
+  <div class="links" id="jump">${[['em','Emissions'],['ql','Quantity limits'],['ab','ALI, DAC, effluent'],['dk','Decay data']].map(([k, l]) => `<button data-to="${k}">${l}</button>`).join('')}</div>
+  <section id="em">${emissionsHtml(E.n[id] || {}, D.inEquilibrium(N.map, id), N)}</section>
+  <section id="lm">${limitsHtml(L, id, n, bp, B)}</section>
+  <section id="dk"><h2>Decay data</h2><table class="kv">
   <tr><th>Decay constant</th><td>${fmt(D.lambda(n))} per second</td></tr><tr><th>Ten half-lives</th><td>${dur(n.s * 10)}</td></tr>
   <tr><th>Specific activity</th><td>${fmt(sa / 3.7e10)} Ci/g<br>${fmt(sa / 1e9)} GBq/g</td></tr><tr><th>Atomic mass</th><td>${n.m.toFixed(4)} u</td></tr></table>
   <h2>Decays to</h2><div class="scroll"><table class="kv"><tr class="hd"><td>Product</td><td>Mode</td><td>Fraction</td></tr>${n.d.map(([p, b, m]) => `<tr><td>${m === 'SF' ? 'Fission products' : link(p)}</td><td>${MODES[m] || esc(m)}</td><td>${fmt(b * 100, 5)}%</td></tr>`).join('')}</table></div>
-  ${parents.length ? `<h2>Produced by decay of</h2><div class="links">${parents.map(p => link(p.n)).join('')}</div>` : ''}
-  ${bp ? `<h2>10 CFR 20 Appendix B limits, ${n.e.toLowerCase()}</h2><div class="links">${bp.map((f, i) => `<a href="#/cfr/20/${encodeURIComponent(B.id)}/${f}">Table page ${i + 1}</a>`).join('')}</div>` : ''}<p class="mute">Half-life, masses and decay modes: ${esc(N.source)}. All calculations use this half-life.</p>`;
+  ${parents.length ? `<h2>Produced by decay of</h2><div class="links">${parents.map(p => link(p.n)).join('')}</div>` : ''}</section><p class="mute">Half-life, masses and decay modes: ${esc(N.source)}. All calculations use this half-life. Emissions: ${esc(E.source)}.</p>`;
+  const [q, ab] = main.querySelectorAll('#lm h2'); q.id = 'ql'; ab.id = 'ab';
+  $('#jump').onclick = e => { const k = e.target.dataset.to; if (k) document.getElementById(k).scrollIntoView(); };
 }
 
 /* 10 CFR */
@@ -383,7 +424,7 @@ async function about() {
   <h2>Nuclear medicine dose</h2><div class="card text"><p>Effective doses: Andersson and others, EJNMMI Physics 2014, corrected 2015. They use adult male and female computer phantoms and ICRP Publication 103 weighting factors.</p><p>Organ doses: NUREG/CR-6345, 1996. They use an older adult male phantom, so the two sets do not match exactly. Many tables assume the bladder is emptied every 4.8 hours.</p>
   <p>Doses by age for F-18 FDG, oral Tc-99m pertechnetate and oral I-131 iodide: Andersson and others, EJNMMI Physics 2025, calculated with IDAC-Dose 2.2 and ICRP reference models from newborn to adult. Its values for a 100-day-old infant are left out because they are identical to the newborn values.</p>
   <p>All other values are for a reference adult. Effective dose is for comparing procedures and for radiation protection, not for one person's risk, and it does not apply to treatment doses. Newer agents such as Lu-177 and Ga-68 DOTATATE or PSMA are not in these sources, so the app links to their FDA labels instead.</p><p>Published values that failed a check are left out, for example where they differ from the earlier published value by more than a factor of 2.</p></div>
-  <h2>10 CFR</h2><div class="card text"><p>Text from the Electronic Code of Federal Regulations (ecfr.gov), current as of ${esc(c.date)}. The Part 20 Appendix B tables are from the 2026 annual edition. Not updated automatically.</p></div><h2>NRC documents</h2><div class="card text"><p>NUREGs, inspection procedures, inspection manual chapters, management directives, regulatory guides, regulatory issue summaries, and the enforcement and allegation policies and manuals as published on nrc.gov, collected ${esc(n.date)}. Not updated automatically.</p></div>
+  <h2>10 CFR</h2><div class="card text"><p>Text from the Electronic Code of Federal Regulations (ecfr.gov), current as of ${esc(c.date)}. The Part 20 Appendix B table pages are from the 2026 annual edition, and the limits typed on the isotope pages were checked against them row by row. Not updated automatically.</p></div><h2>NRC documents</h2><div class="card text"><p>NUREGs, inspection procedures, inspection manual chapters, management directives, regulatory guides, regulatory issue summaries, and the enforcement and allegation policies and manuals as published on nrc.gov, collected ${esc(n.date)}. Not updated automatically.</p></div>
   <h2>Event reporting</h2><div class="card text"><p>Condensed from 10 CFR, with each section linked, and from 49 CFR 171.15 and 173.443 as of December 23, 2026. Contact numbers are from Appendix D to Part 20. The Safety Hotline is from nrc.gov, checked December 29, 2026.</p></div>
   <p>Unofficial reference copies. Confirm against the current regulation and your license conditions before relying on them for compliance.</p><p class="mute">HP Field Reference 1.3</p><details><summary>Decay data credits</summary><pre>${esc(credits)}</pre></details><details><summary>Dose data credits</summary><pre>${esc(dcred)}</pre></details>`;
 }

@@ -41,7 +41,7 @@ HP Field Reference puts the regulations, licensing guidance and decay data used 
 | | |
 |---|---|
 | **Decay calculator** | Current activity, original activity, or time to reach a target activity, with decay product ingrowth |
-| **Isotope lookup** | Half-life, specific activity, decay modes and decay products for 1,269 radionuclides |
+| **Isotope lookup** | Half-life, emissions, specific activity and decay products for 1,269 radionuclides, with the 10 CFR limits for each: ALI, DAC, effluent and sewer (Part 20 Appendix B), labeling quantity, exempt quantity and concentration, and Part 37 security thresholds |
 | **Nuclear medicine dose** | Effective dose for 184 radiopharmaceuticals and organ doses for many of them, for a reference adult, with doses by age for three |
 | **10 CFR** | 21 parts, including Parts 19, 20, 30 to 37, 39, 40, 70, 71 and 150 |
 | **Event reporting** | NRC Operations Center and Regional Office numbers, medical event criteria, and 32 other reporting and notice triggers with their deadlines |
@@ -132,7 +132,16 @@ You get the effective dose, the organ with the highest dose, and a table of orga
 
 ### Isotopes
 
-Search by symbol, name or mass number. Each isotope's page shows its half-life, decay constant, specific activity, atomic mass, decay modes and decay products. It also links to the decay calculator and, where the element is listed, to its limits in 10 CFR 20 Appendix B.
+Search by symbol, name or mass number. Each isotope's page shows its half-life, decay constant, specific activity, atomic mass, decay modes and decay products, with a link to the decay calculator.
+
+The same page lists its emissions (gamma, x-ray, beta, positron, alpha and electron), including those of short-lived decay products such as Ba-137m, and its regulatory limits:
+
+- ALI, DAC, effluent and sewer values from 10 CFR 20 Appendix B, for each inhalation class
+- Labeling quantity from Appendix C
+- Exempt quantity and exempt concentration from 10 CFR 30.71 and 30.70
+- Category 1 and 2 thresholds from 10 CFR 37 Appendix A
+
+Each limit links to the regulation it came from. Where the CFR itself looks misprinted, the page says so.
 
 ### 10 CFR
 
@@ -180,7 +189,8 @@ This check is the only time the app uses the network. It has no accounts, ads or
 | 10 CFR | [eCFR](https://www.ecfr.gov/current/title-10). Part 20 Appendix B tables are from the 2026 annual edition. | December 23, 2026 |
 | NRC documents | [nrc.gov](https://www.nrc.gov) | December 29, 2026 |
 | Half-lives and decay modes | [ENSDF](https://www.nndc.bnl.gov/ensdf/), National Nuclear Data Center, Brookhaven National Laboratory | December 7, 2026 |
-| Decay products | ENDF/B-VIII.1 decay sublibrary, with some fractions from ENSDF | |
+| Decay products and emissions | ENDF/B-VIII.1 decay sublibrary, with some decay fractions from ENSDF | |
+| Limits on isotope pages | 10 CFR 20 Appendices B and C, 10 CFR 30.70 and 30.71, and 10 CFR 37 Appendix A. Appendix B exists only as page images, so its values were typed and checked row by row against the 2026 annual edition. | December 23, 2026 |
 | Atomic masses | AME2020 | |
 | Nuclear medicine effective doses | [Andersson et al. 2014](https://doi.org/10.1186/2197-7364-1-9), values from the [2015 erratum](https://doi.org/10.1186/s40658-015-0121-4), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Rows that failed a plausibility check are left out. | September 30, 2015 |
 | Nuclear medicine doses by age | [Andersson et al. 2025](https://doi.org/10.1186/s40658-025-00774-z), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Values that failed a check are left out. | June 13, 2025 |
