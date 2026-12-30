@@ -20,16 +20,18 @@ export function parse(src, html) {
 
 // fetchText(url) must resolve to the page text or throw. watch is data/docs/watch.json.
 export async function check(fetchText, watch, onStep = () => {}) {
-  const docs = [], cfr = [], failed = []; let done = 0; const total = watch.sources.length + 1;
+  const docs = [], cfr = [], failed = []; let done = 0; const total = watch.sources.length + 2;
   const step = () => onStep(++done, total);
-  try {   // 10 CFR first: every amended section since the bundled text
-    const j = JSON.parse(await fetchText(`https://www.ecfr.gov/api/versioner/v1/versions/title-10.json?issue_date%5Bgte%5D=${watch.cfr.date}`));
-    if (!Array.isArray(j.content_versions)) throw Error('unexpected answer');
-    const seen = new Map();
-    for (const v of j.content_versions) if (watch.cfr.parts.includes(String(v.part)) && v.issue_date > watch.cfr.date) { const k = v.part + '|' + v.identifier, o = seen.get(k); if (!o || o.date < v.issue_date) seen.set(k, { part: String(v.part), id: v.identifier, name: strip(v.name || v.identifier), date: v.issue_date, removed: !!v.removed }); }
-    cfr.push(...seen.values());
-  } catch (e) { failed.push('10 CFR'); }
-  step();
+  for (const [title, w] of [[10, watch.cfr], [49, watch.cfr49]]) {   // the regulations first: every amended section since the bundled text. w.ids, if given, are the only sections stored.
+    try {
+      const j = JSON.parse(await fetchText(`https://www.ecfr.gov/api/versioner/v1/versions/title-${title}.json?issue_date%5Bgte%5D=${w.date}`));
+      if (!Array.isArray(j.content_versions)) throw Error('unexpected answer');
+      const seen = new Map();
+      for (const v of j.content_versions) if (w.parts.includes(String(v.part)) && v.issue_date > w.date && (!w.ids || w.ids.includes(v.identifier))) { const k = v.part + '|' + v.identifier, o = seen.get(k); if (!o || o.date < v.issue_date) seen.set(k, { title, part: String(v.part), id: v.identifier, name: strip(v.name || v.identifier), date: v.issue_date, removed: !!v.removed }); }
+      cfr.push(...seen.values());
+    } catch (e) { failed.push(title + ' CFR'); }
+    step();
+  }
   const queue = watch.sources.slice(), worker = async () => { for (let s; (s = queue.shift());) {
     try {
       const got = parse(s, await fetchText(s.url));

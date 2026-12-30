@@ -1,7 +1,10 @@
 // Records what the NRC pages list today as the baseline for the app's update check. Run after docs.py and cfr.py.
-// usage: node watch.mjs DATA_DIR
+// usage: node watch.mjs DATA_DIR [cfr49]
 import fs from 'fs'; import { parse } from '../www/check.js';
 const D = process.argv[2], I = JSON.parse(fs.readFileSync(D + '/docs/index.json')), C = JSON.parse(fs.readFileSync(D + '/cfr/index.json')), B = 'https://www.nrc.gov/regulations-legislation/', P = B + 'nureg-series-publications/publications-prepared-by-nrc-staff/';
+// 49 CFR is stored in part, so the check also needs to know which sections
+const cfr49 = () => { const I = JSON.parse(fs.readFileSync(D + '/cfr49/index.json')), parts = I.parts.map(p => p.n); return { date: I.date, parts, ids: parts.flatMap(n => JSON.parse(fs.readFileSync(`${D}/cfr49/part-${n}.json`)).sections.map(s => s.id)).filter(x => x !== 'Authority') }; };
+if (process.argv[3] === 'cfr49') { const f = D + '/docs/watch.json', W = JSON.parse(fs.readFileSync(f)); W.cfr49 = cfr49(); fs.writeFileSync(f, JSON.stringify({ cfr: W.cfr, cfr49: W.cfr49, sources: W.sources })); console.log(W.cfr49.ids.length, 'sections of 49 CFR watched'); process.exit(); }   // after cfr49.py alone, without the network
 const get = async u => { const r = await fetch(u); if (!r.ok) throw Error(u + ' ' + r.status); return r.text(); }, by = Object.fromEntries(I.docs.map(d => [d.id, d])), nm = i => by[i].label;
 const T = (name, url, type, key) => { const L = I.docs.filter(d => d.type === type); return { kind: 'table', name, url, rows: Object.fromEntries(L.map(d => [key(d), d.id])), names: Object.fromEntries(L.map(d => [d.id, d.label])) }; };
 const S = [T('Inspection procedures', B + 'inspection-manual/inspection-procedures', 'IP', d => 'IP|' + d.label.slice(3)), T('Inspection manual chapters', B + 'inspection-manual/inspection-manual-chapters', 'IMC', d => 'IMC|' + d.label.slice(4)),
@@ -25,4 +28,4 @@ S.push({ kind: 'page', id: 'nureg-2155', name: nm('nureg-2155'), url: P + 'nureg
 const q = S.slice(); await Promise.all([1, 2, 3].map(async () => { for (let s; (s = q.shift());) s.known = parse(s, await get(s.url)); }));
 for (const s of S) for (const [k, v] of Object.entries(s.known)) { if (!v.length) throw Error('nothing found on ' + s.url); if (k !== 'index' && !v.includes(by[k].ml)) throw Error(`${k}: bundled ${by[k].ml} is not what the NRC lists: ${v}`); }
 const have = new Set(S.flatMap(s => Object.keys(s.known))), miss = I.docs.filter(d => !have.has(d.id)).map(d => d.id); console.log('not covered on their own (a supplement shares its volume page):', miss);
-fs.writeFileSync(D + '/docs/watch.json', JSON.stringify({ cfr: { date: C.date, parts: C.parts.map(p => p.n) }, sources: S })); console.log(S.length, 'pages watched;', have.size - 1, 'documents');
+fs.writeFileSync(D + '/docs/watch.json', JSON.stringify({ cfr: { date: C.date, parts: C.parts.map(p => p.n) }, cfr49: cfr49(), sources: S })); console.log(S.length, 'pages watched;', have.size - 1, 'documents');

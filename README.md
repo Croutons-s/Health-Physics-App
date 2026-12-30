@@ -43,6 +43,7 @@ HP Field Reference puts the regulations, licensing guidance and decay data used 
 | **Decay calculator** | Current activity, original activity, or time to reach a target activity, with decay product ingrowth |
 | **Isotope lookup** | Half-life, emissions, specific activity and decay products for 1,269 radionuclides, with the 10 CFR limits for each: ALI, DAC, effluent and sewer (Part 20 Appendix B), labeling quantity, exempt quantity and concentration, and Part 37 security thresholds |
 | **Nuclear medicine dose** | Effective dose for 184 radiopharmaceuticals and organ doses for many of them, for a reference adult, with doses by age for three |
+| **Transportation** | A shipment check that works out the package type, label, transport index, reportable quantity and a draft shipping paper entry, with quick references for packages, labels, markings, papers, placards, air shipments and receiving, and the 49 CFR sections that apply to radioactive material |
 | **10 CFR** | 21 parts, including Parts 19, 20, 30 to 37, 39, 40, 70, 71 and 150 |
 | **Event reporting** | NRC Operations Center and Regional Office numbers, medical event criteria, and 32 other reporting and notice triggers with their deadlines |
 | **NRC documents** | 151 PDFs: the NRC Enforcement Policy and Enforcement Manual, the Allegation Manual, every NUREG-1556 volume, NUREG-1757, NUREG-2155, inspection procedures, manual chapters, management directives, Regulatory Guide 8.39, and the regulatory issue summaries that apply to byproduct material |
@@ -53,6 +54,8 @@ HP Field Reference puts the regulations, licensing guidance and decay data used 
 <summary><strong>Full list of 10 CFR parts and NRC documents</strong></summary>
 
 **10 CFR parts:** 2, 19, 20, 21, 30, 31, 32, 33, 34, 35, 36, 37, 39, 40, 61, 70, 71, 110, 150, 170 and 171
+
+**49 CFR parts:** 107, 171, 172, 173, 174, 175, 176, 177, 178 and 397, only the sections that apply to radioactive material
 
 **NUREG:** NUREG-1556 Volumes 1 to 22 (Volume 22 is a draft for comment), NUREG-1757 Volumes 1 to 3, NUREG-2155, NUREG/BR-0240, NUREG/BR-0313 and NUREG/CR-6345
 
@@ -140,8 +143,15 @@ The same page lists its emissions (gamma, x-ray, beta, positron, alpha and elect
 - Labeling quantity from Appendix C
 - Exempt quantity and exempt concentration from 10 CFR 30.71 and 30.70
 - Category 1 and 2 thresholds from 10 CFR 37 Appendix A
+- A1, A2, limited quantity and exempt values from 49 CFR 173, and the reportable quantity from 40 CFR 302.4
 
 Each limit links to the regulation it came from. Where the CFR itself looks misprinted, the page says so.
+
+### Transportation
+
+Open it from the menu button at the top right. **Check a shipment** takes one or more isotopes, the activity, the form, and the dose rates at the surface and at 1 m. It gives the package type and UN number, the label and transport index, whether placards are needed, and a draft shipping paper entry with brackets where you need to fill something in. It covers one package at a time. It does not cover LSA, SCO or fissile material, or other hazards in the package.
+
+The rest of the section is quick reference, with each page linked to the regulation it came from.
 
 ### 10 CFR
 
@@ -187,6 +197,8 @@ This check is the only time the app uses the network. It has no accounts, ads or
 | Content | Source | Current as of |
 |---|---|---|
 | 10 CFR | [eCFR](https://www.ecfr.gov/current/title-10). Part 20 Appendix B tables are from the 2026 annual edition. | December 23, 2026 |
+| 49 CFR | [eCFR](https://www.ecfr.gov/current/title-49). The Hazardous Materials Table is cut to its Class 7 rows. | December 28, 2026 |
+| Reportable quantities | [40 CFR 302.4](https://www.ecfr.gov/current/title-40/section-302.4) | December 28, 2026 |
 | NRC documents | [nrc.gov](https://www.nrc.gov) | December 29, 2026 |
 | Half-lives and decay modes | [ENSDF](https://www.nndc.bnl.gov/ensdf/), National Nuclear Data Center, Brookhaven National Laboratory | December 7, 2026 |
 | Decay products and emissions | ENDF/B-VIII.1 decay sublibrary, with some decay fractions from ENSDF | |

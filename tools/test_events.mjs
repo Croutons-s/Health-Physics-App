@@ -1,4 +1,4 @@
-// Checks www/events.js against the bundled 10 CFR text: every cited section exists, and every threshold and deadline is still worded as it was read.
+// Checks www/events.js against the bundled 10 CFR and 49 CFR text: every cited section exists, and every threshold and deadline is still worded as it was read.
 // If this fails after a 10 CFR refresh, read the section again and correct events.js before changing the phrase here. usage: node test_events.mjs DATA_DIR
 import fs from 'fs'; import { EVENTS, HOC, NRESP, REGIONS, GROUPS, TIERS, eventText } from '../www/events.js';
 const D = process.argv[2] + '/cfr/', P = {}; let bad = 0; const ok = (n, x, d = '') => { if (!x) bad++; if (!x) console.log('FAIL', n, d); else count++; }; let count = 0;
@@ -39,6 +39,7 @@ ok('ids are unique', new Set(EVENTS.map(e => e.id)).size === EVENTS.length);
 const A = sec('20', 'Appendix D to Part 20').replace(/[^\d]/g, ''), T = sec('20', 'Appendix D to Part 20'); for (const n of [HOC.tel, HOC.tel2, HOC.fax, ...REGIONS.flatMap(r => r.tel)]) ok('Appendix D lists ' + n, A.includes(n.replace(/\D/g, ''))); ok('email', T.includes(HOC.mail));
 for (const r of REGIONS) for (const s of r.states.replace(/^.*?and U\.S\./, '').split(/, | and /)) if (/^[A-Z]/.test(s)) ok(`${r.n}: ${s}`, T.slice(T.indexOf(r.n + ':')).split(/US ?NRC/)[0].includes(s.trim()), s);
 for (const p of ['35.3045', '37.57', '37.81', '21.21']) ok(p + ' phone number', sec(part(p), p).replace(/\D/g, '').includes('3018165100'));
-if (process.argv[3] === 'live') for (const [u, L] of [['title=49&part=171&section=171.15', ['800-424-8802', '202-267-2675', 'no later than 12 hours', 'evacuated for one hour or more']], ['title=49&part=173&section=173.443', ['240', '24', '0.10', '300 cm']]]) {   // 49 CFR is not bundled
-  const q = new URLSearchParams(u), t = flat(await (await fetch(`https://www.ecfr.gov/api/versioner/v1/full/2026-12-23/title-${q.get('title')}.xml?part=${q.get('part')}&section=${q.get('section')}`)).text()); for (const x of L) ok(q.get('section') + ' says ' + x, t.includes(x)); ok('used', NRESP.tel === '800-424-8802' && NRESP.tel2 === '202-267-2675'); }
+const dot = id => { const p = part(id), f = `${process.argv[2]}/cfr49/part-${p}.json`, x = JSON.parse(fs.readFileSync(f)).sections.find(x => x.id === id); return x && flat(x.html); };
+for (const e of EVENTS) for (const id of e.dot || []) ok(`${e.id}: cites 49 CFR ${id}`, !!dot(id));
+for (const [id, L] of [['171.15', [NRESP.tel, NRESP.tel2, 'no later than 12 hours', 'evacuated for one hour or more', 'admittance to a hospital']], ['171.16', ['DOT Form F 5800.1', 'within 30 days of discovery']], ['173.443', ['240', '24', '0.10', '300 cm']]]) for (const x of L) ok(`49 CFR ${id} says ${x}`, dot(id).includes(x));
 console.log(bad ? 'FAILURES ' + bad : `ALL PASS (${count} checks, ${EVENTS.length} events)`); process.exit(bad ? 1 : 0);
