@@ -4,13 +4,13 @@
 
 # HP Field Reference
 
-**An offline health physics reference and decay calculator for Android, iPhone and iPad**
+**An offline health physics reference and calculators for Android, iPhone and iPad**
 
 ![Android 8.0 or newer](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
 ![iPhone and iPad web app](https://img.shields.io/badge/iPhone%20%2F%20iPad-Web%20App-0b5d4b)
 ![Works offline](https://img.shields.io/badge/works-offline-1f6feb)
 
-[Install](#install) · [How to use it](#how-to-use-it) · [Data sources](#data-sources) · [Development](docs/DEVELOPMENT.md)
+[Web App](https://croutons-s.github.io/Health-Physics-App/) · [Install](#install) · [How to use it](#how-to-use-it) · [Data sources](#data-sources) · [Development](docs/DEVELOPMENT.md)
 
 </div>
 
@@ -19,20 +19,20 @@ HP Field Reference puts the regulations, licensing guidance and decay data used 
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/decay-dark.webp">
-  <img src="docs/screenshots/decay-light.webp" alt="Decay calculator showing 100 mCi of Mo-99 decayed for 24 hours" width="23%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/calculators-dark.webp">
+  <img src="docs/screenshots/calculators-light.webp" alt="Calculators tab showing Decay and field, Medical, and Transportation calculators" width="23%">
 </picture>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/isotope-dark.webp">
-  <img src="docs/screenshots/isotope-light.webp" alt="Cs-137 page with half-life, specific activity and decay products" width="23%">
+  <img src="docs/screenshots/isotope-light.webp" alt="Cs-137 page with half-life, quick calculator and section links, and beta emissions" width="23%">
 </picture>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/cfr-dark.webp">
-  <img src="docs/screenshots/cfr-light.webp" alt="List of 10 CFR parts" width="23%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/regulations-dark.webp">
+  <img src="docs/screenshots/regulations-light.webp" alt="Regulations tab with 10 CFR (NRC) and 49 CFR (DOT) toggle" width="23%">
 </picture>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/documents-dark.webp">
-  <img src="docs/screenshots/documents-light.webp" alt="List of NRC documents with type filters" width="23%">
+  <img src="docs/screenshots/documents-light.webp" alt="Documents tab with search filter, document type chips, and Enforcement and Allegation toolboxes" width="23%">
 </picture>
 
 </div>
@@ -83,7 +83,7 @@ HP Field Reference puts the regulations, licensing guidance and decay data used 
 
 ### iPhone and iPad (Web App)
 
-Open **HP Field Reference** in Safari at `https://croutons-s.github.io/Health-Physics-App/` (no App Store account or Mac needed):
+Open **HP Field Reference** in Safari at [croutons-s.github.io/Health-Physics-App](https://croutons-s.github.io/Health-Physics-App/) (no App Store account or Mac needed):
 
 1. Tap the **Share** button in Safari.
 2. Choose **Add to Home Screen**, then tap **Add**.
@@ -207,7 +207,7 @@ Events are listed by type or by deadline. Each page gives the criteria, who to n
 
 ### Search
 
-Search everything at once, or limit it to 10 CFR, one type of document or a toolbox. Try `leak test`, `20.1301` or `Ir-192`. Tap a result to open that section or page.
+Search everything at once, or limit it to 10 CFR, 49 CFR, one type of document or a toolbox. Try `leak test`, `20.1301` or `Ir-192`. Tap a result to open that section or page.
 
 Suggestions appear as you type. Some fill in a search term, and others open an isotope, a section or a document directly.
 
