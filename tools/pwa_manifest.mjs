@@ -80,7 +80,7 @@ export function readAppVersion(override) {
     const m = xml.match(/android:versionName="([^"]+)"/);
     if (m) return m[1];
   }
-  return '1.4';
+  return '1.5';
 }
 
 export function buildManifest(wwwDir, appVersion = readAppVersion()) {
