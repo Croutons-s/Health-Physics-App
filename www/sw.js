@@ -1,6 +1,6 @@
 // Service worker for HP Field Reference offline PWA.
 // APP_VERSION is stamped by tools/pwa_manifest.mjs whenever app or data files change.
-const APP_VERSION = '1.4-944f63ad';
+const APP_VERSION = '1.4-72750f7d';
 const APP_CACHE = 'hpfield-app-' + APP_VERSION;
 const DATA_CACHE = 'hpfield-data-v1';
 

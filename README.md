@@ -133,9 +133,13 @@ The package name is `com.hpapp.field`.
 
 ## How to use it
 
-The app has five tabs, and follows your phone's light or dark setting.
+The app has five tabs (**Calculators**, **Isotopes**, **Regulations**, **Documents**, and **Search**), and follows your phone's light or dark setting.
 
-### Decay
+### Calculators
+
+The **Calculators** tab gathers all eight calculators in three groups (Decay & field, Medical, and Transportation). You can also jump to decay, exposure rate, shielding, patient release or shipment check straight from an isotope page.
+
+#### Decay
 
 1. Under **Find**, choose what you want to work out: the activity on a later date, the original activity on an earlier date, or the time to reach a target activity.
 2. Type the isotope and pick it from the list, or type its full name. `Co-60`, `60Co` and `cobalt 60` all work.
@@ -144,30 +148,32 @@ The app has five tabs, and follows your phone's light or dark setting.
 
 The answer appears as you type. Activities are shown in the unit you chose, with the curie or becquerel equivalent below. For an activity on a later date, open **Decay products grown in** to see the activity of each radioactive decay product. That calculation assumes a pure parent source and that no decay product escapes.
 
-### Field calculators
-
-Open **Field calculators** from the menu button at the top right (or jump straight from an isotope page).
+#### Field calculators
 
 - **Exposure rate and distance:** inverse square law from a known reading, or point-source estimate from activity and `Γ₂₀` (ENDF/B-VIII.1 photon lines ≥ 20 keV, with an optional custom `Γ` override), plus 2, 5 and 100 mrem/h boundary distances.
 - **Shielding thickness:** calculate transmitted rate or required thickness from a known HVL/TVL, or from isotope + material using NIST narrow-beam attenuation coefficients (lead, steel, concrete, tungsten, water). Narrow-beam estimates omit photon buildup; confirm behind installed shields with a survey meter.
 - **Wipe test (cpm to dpm):** convert count rate or total counts and time to dpm, Bq and µCi for sealed source leak tests (0.005 µCi / 11,100 dpm limit), 100 cm² area smears, and DOT 300 cm² package wipes (24 / 240 dpm/cm² limits), with 95% uncertainty, `Lc` and MDA when count times are entered.
 - **Minimum detectable activity (MDA):** Currie (`C = 2.71`, NUREG-1556 Vol. 9) or MARSSIM (`C = 3`, NUREG-1757 Vol. 2) MDA, critical level (`Lc`) and optional MDC per cm² / 100 cm².
 
-### Patient release (10 CFR 35.75)
+#### Patient release (10 CFR 35.75)
 
-Open **Patient release (35.75)** from the menu button at the top right. Pick one of the 25 radionuclides from Regulatory Guide 8.39 Rev. 1 (or an unlisted radionuclide with auto-filled half-life and `Γ₂₀`), choose the basis (administered activity, retained activity, measured dose rate at 1 m, or Appendix B patient-specific calculation including the two-component I-131 models), and optionally check the breastfeeding Table 3 guidance.
+Pick one of the 25 radionuclides from Regulatory Guide 8.39 Rev. 1 (or an unlisted radionuclide with auto-filled half-life and `Γ₂₀`), choose the basis (administered activity, retained activity, measured dose rate at 1 m, or Appendix B patient-specific calculation including the two-component I-131 models), and optionally check the breastfeeding Table 3 guidance.
 
 The page reports the release status, hold time to reach the limit if above 5 mSv, written instruction requirement (§ 35.75(b)), record trigger clauses (§ 35.2075(a)/(b)), I-131 internal dose estimate (Eq. B-6), and sample instructions. Agreement States may have different requirements.
 
-### Bookmarks and recents
+#### Nuclear medicine dose
 
-Tap the star button in the top bar on any regulation section or part, isotope, PDF document page, calculator, event page or transport reference page to pin it. Tap the bookmarks button in the top bar (or open **Bookmarks & recents** from the menu) to jump back in one tap, reorder or remove bookmarks, pin recent pages, or clear recents. Pinned items also appear in quick strips on the matching list tabs and on the empty Search tab.
-
-### Nuclear medicine dose
-
-Open it from the menu button at the top right. Pick a radiopharmaceutical, then enter the administered activity. `tc99m mdp`, `cardiolite` and `fdg` all work. Some agents also ask for a condition, such as thyroid uptake or kidney function.
+Pick a radiopharmaceutical, then enter the administered activity. `tc99m mdp`, `cardiolite` and `fdg` all work. Some agents also ask for a condition, such as thyroid uptake or kidney function.
 
 You get the effective dose, the organ with the highest dose, and a table of organ doses where one is available, with a link to the page of the NRC report it comes from. F-18 FDG, oral Tc-99m pertechnetate and oral I-131 iodide also have values from newborn to adult, from a paper linked on the page. All values are estimates for reference models. They are not the dose to a particular patient, and are not for treatment planning. For newer agents such as Lu-177 and Ga-68 DOTATATE or PSMA, and for some agents with children's doses, the page links to the FDA label, which needs a connection.
+
+#### Shipment check (49 CFR)
+
+**Shipment check** takes one or more isotopes, the activity, the form, and the dose rates at the surface and at 1 m. It gives the package type and UN number, the label and transport index, whether placards are needed, and a draft shipping paper entry with brackets where you need to fill something in. It covers one package at a time. It does not cover LSA, SCO or fissile material, or other hazards in the package. Quick reference pages for packages, labels, markings, papers, placards, air shipments and receiving are under **Transportation (49 CFR)** in the top-right menu.
+
+### Bookmarks and recents
+
+Tap the star button in the top bar on any regulation section or part, isotope, PDF document page, calculator, event page or transport reference page to pin it. Tap the bookmarks button in the top bar to jump back in one tap, reorder or remove bookmarks, pin recent pages, or clear recents. Pinned items also appear in quick strips on the matching list tabs and on the empty Search tab.
 
 ### Isotopes
 
@@ -183,25 +189,19 @@ The same page lists its emissions (gamma, x-ray, beta, positron, alpha and elect
 
 Each limit links to the regulation it came from. Where the CFR itself looks misprinted, the page says so.
 
-### Transportation
+### Regulations
 
-Open it from the menu button at the top right. **Check a shipment** takes one or more isotopes, the activity, the form, and the dose rates at the surface and at 1 m. It gives the package type and UN number, the label and transport index, whether placards are needed, and a draft shipping paper entry with brackets where you need to fill something in. It covers one package at a time. It does not cover LSA, SCO or fissile material, or other hazards in the package.
-
-The rest of the section is quick reference, with each page linked to the regulation it came from.
-
-### 10 CFR
-
-Pick a part, then a section. Type in the filter box to narrow the list by section title.
+Switch between **10 CFR (NRC)** and **49 CFR (DOT)** at the top. Pick a part, then a section. Type in the filter box to narrow the list by section title.
 
 ### Documents
 
-Choose a type at the top, or filter by number or title. In a document, you can jump to a page, open its contents list and zoom. The app remembers the page you were on.
+Filter by number or title at the top, or swipe across the document type row to narrow the list. In a document, you can jump to a page, open its contents list and zoom. The app remembers the page you were on.
 
-The **Enforcement Toolbox** and **Allegation Toolbox** at the top gather the documents for that work, whatever their type. Each document also stays in its usual category. The Allegation Toolbox also has the NRC Safety Hotline number.
+The compact **Enforcement Toolbox** and **Allegation Toolbox** cards gather the documents for that work, whatever their type. Each document also stays in its usual category. The Allegation Toolbox also has the NRC Safety Hotline number.
 
 ### Menu and event reporting
 
-The menu button at the top right has the NRC Operations Center number, bookmarks and recents, field calculators, patient release (35.75), transportation, the shipment check, nuclear medicine dose, event reporting, medical event criteria, NRC phone numbers and the two toolboxes. Tapping a number opens your phone's dialer with it filled in.
+The menu button at the top right has the NRC Operations Center call button followed by two short groups: **Field reference** (Event reporting, Transportation (49 CFR), NRC phone numbers) and **App** (Offline storage on the web app, updates, and Sources). Tapping a number opens your phone's dialer with it filled in.
 
 Events are listed by type or by deadline. Each page gives the criteria, who to notify and by when, and links to the 10 CFR sections it is condensed from. These are NRC rules: Agreement State licensees report to their State program.
 

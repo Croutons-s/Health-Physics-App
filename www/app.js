@@ -58,9 +58,9 @@ function complete(inp, source, pick) {
 
 /* Decay calculator */
 async function decay(preset) {
-  const tk = route.tok; title('Decay calculator'); const N = await nuc(), s = { mode:'now', n:'Co-60', a:'', u:'mCi', u2:'mCi', t0:'', t1:'', target:'', el:'', eu:'d', how:'dates', ...store.get('decay', {}) };
+  const tk = route.tok; title('Decay calculator', 1); const N = await nuc(), s = { mode:'now', n:'Co-60', a:'', u:'mCi', u2:'mCi', t0:'', t1:'', target:'', el:'', eu:'d', how:'dates', ...store.get('decay', {}) };
   if (preset && N.map.has(preset)) s.n = preset;
-  if (tk !== route.tok) return; main.innerHTML = `<section class="card"><label for="mode">Find</label><select id="mode">${opts([['now','Activity on a later date'],['orig','Original activity on an earlier date'],['when','Time to reach a target activity']], s.mode)}</select>
+  if (tk !== route.tok) return; setPage({ u: preset ? '#/decay/' + encodeURIComponent(preset) : '#/decay', t: preset ? `Decay (${preset})` : 'Decay calculator', k: 'Calculator', s: 'Activity decay and ingrowth' }); main.innerHTML = `<section class="card"><label for="mode">Find</label><select id="mode">${opts([['now','Activity on a later date'],['orig','Original activity on an earlier date'],['when','Time to reach a target activity']], s.mode)}</select>
   <label for="n">Isotope</label><input id="n" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(s.n)}"><div id="ni" class="mute"></div>
   <label for="a" id="al"></label><div class="row"><input id="a" inputmode="decimal" value="${esc(s.a)}"><select id="u" class="u" aria-label="Activity unit">${opts(Object.keys(D.ACT_UNITS), s.u)}</select></div>
   <div id="tg"><label for="target">Target activity</label><div class="row"><input id="target" inputmode="decimal" value="${esc(s.target)}"><select id="u2" class="u" aria-label="Target unit">${opts(Object.keys(D.ACT_UNITS), s.u2)}</select></div></div></section>
@@ -229,8 +229,11 @@ const cased = t => /[a-z]/.test(t) ? t : t.toLowerCase().replace(/[a-z]+/g, (w, 
 const CFR = { 10: { dir: 'cfr', url: 'cfr', name: '10 CFR' }, 49: { dir: 'cfr49', url: 'dot', name: '49 CFR' } };   // t is the CFR title. Part 171 exists in both.
 const changes = (u, t) => (u?.cfr || []).filter(c => (c.title || 10) === t);
 async function cfr(t = 10) {
-  const B = CFR[t], tk = route.tok; title(B.name, t === 49); const I = await json(`data/${B.dir}/index.json`), u = await updates(), ch = new Set(changes(u, t).map(c => c.part)), ban = await uBanner();
-  if (tk !== route.tok) return; main.innerHTML = `<p class="mute">eCFR text current as of ${esc(I.date)}</p>${pinnedStrip([B.name])}${ban}${t === 10 ? '' : '<p>DOT rules for radioactive material. Sections that cover only other hazardous materials are left out. For the full parts, see ecfr.gov.</p>'}<ul class="list num">${I.parts.map(p => `<li><a href="#/${B.url}/${p.n}"><strong><span class="vh">Part </span>${p.n}</strong><span>${esc(cased(p.title))}</span>${ch.has(p.n) ? '<span class="new">Changed</span>' : ''}</a></li>`).join('')}</ul>${t === 10 ? '<h2>DOT rules</h2><ul class="list num"><li><a href="#/dot"><strong>49</strong><span>49 CFR, Transportation</span></a></li></ul>' : ''}`;
+  const B = CFR[t], tk = route.tok; title('Regulations'); const I = await json(`data/${B.dir}/index.json`), u = await updates(), ch = new Set(changes(u, t).map(c => c.part)), ban = await uBanner();
+  const isWarn = ban.includes('class="result warn"');
+  const metaLine = isWarn ? `<p class="meta-row">eCFR text current as of ${esc(I.date)}</p>${ban}` : `<p class="meta-row">eCFR text current as of ${esc(I.date)} · ${ban.replace(/^<p class="mute">|<\/p>$/g, '')}</p>`;
+  const toggle = `<div class="seg" role="group" aria-label="CFR title"><a class="b${t === 10 ? ' on' : ''}" href="#/cfr"${t === 10 ? ' aria-current="page"' : ''}>10 CFR (NRC)</a><a class="b${t === 49 ? ' on' : ''}" href="#/dot"${t === 49 ? ' aria-current="page"' : ''}>49 CFR (DOT)</a></div>`;
+  if (tk !== route.tok) return; main.innerHTML = `${toggle}${pinnedStrip([B.name])}${metaLine}${t === 10 ? '' : '<p class="meta-row">DOT rules for radioactive material only. <a href="#/transport">Transportation quick reference</a></p>'}<ul class="list num">${I.parts.map(p => `<li><a href="#/${B.url}/${p.n}"><strong><span class="vh">Part </span>${p.n}</strong><span>${esc(cased(p.title))}</span>${ch.has(p.n) ? '<span class="new">Changed</span>' : ''}</a></li>`).join('')}</ul>`;
 }
 async function cfrPart(n, t = 10) {
   const B = CFR[t], tk = route.tok; const P = await json(`data/${B.dir}/part-${n}.json`); if (tk !== route.tok) return; title((t === 10 ? '' : B.name + ' ') + 'Part ' + n, 1); let g = null;
@@ -260,17 +263,17 @@ function highlight(root, q, mode) {
 /* Documents */
 const TYPES = { NUREG:'NUREG', IP:'Inspection Procedures (IP)', IMC:'Inspection Manual Chapters (IMC)', MD:'Management Directives (MD)', RG:'Regulatory Guides', RIS:'Regulatory Issue Summaries (RIS)', EGM:'Enforcement Guidance Memoranda (EGM)', OTH:'Policies, manuals and notices' }, SHORT = { NUREG:'NUREG', IP:'IP', IMC:'IMC', MD:'MD', RG:'RG', RIS:'RIS', EGM:'EGM', OTH:'Other' }, ABOUT = { RIS:'Only those that apply to byproduct material and that the NRC has not withdrawn. Each reflects the rules on its date, so check older ones against the current regulation.', EGM:'Only those in effect that apply to byproduct material.' };
 const SERIES = { 'NUREG-1556':'NUREG-1556, Materials Licenses', 'NUREG-1757':'NUREG-1757, Decommissioning', 'NUREG-2155':'NUREG-2155, Part 37 Security', 'NUREG/BR-0':'NUREG/BR, Brochures', 'NUREG/CR-6':'NUREG/CR, Contractor Reports' };
-const boxes = () => `<div class="boxes">${BOXES.map(b => `<a class="card box" href="#/toolbox/${b.id}"><strong>${b.name}</strong><span>${b.sub}</span></a>`).join('')}</div>`;
+const boxes = () => `<div class="boxes slim">${BOXES.map(b => `<a class="card box" href="#/toolbox/${b.id}"><strong>${b.name}</strong><span>${b.sub}</span></a>`).join('')}</div>`;
 async function docs() {
   const tk = route.tok; title('Documents'); const I = await json('data/docs/index.json'), nw = new Set(((await updates())?.docs || []).map(d => d.id)), ban = await uBanner(); let type = store.get('dtype', 'all');
-  if (tk !== route.tok) return; main.innerHTML = `${boxes()}${pinnedStrip(['Document', 'Toolbox'])}<div class="seg types" role="group" aria-label="Document type">${['all', ...Object.keys(TYPES)].map(k => `<button class="b" data-k="${k}">${k === 'all' ? 'All' : SHORT[k]}</button>`).join('')}</div><input id="q" type="search" placeholder="Filter by number or title" aria-label="Filter documents">${ban}<div id="r"></div><p class="mute">${I.docs.length} documents from nrc.gov, collected ${esc(I.date)}. <a href="#/about">Sources</a></p>`;
+  if (tk !== route.tok) return; main.innerHTML = `<input id="q" type="search" placeholder="Filter ${I.docs.length} NRC documents" aria-label="Filter documents"><div class="seg types" role="group" aria-label="Document type">${['all', ...Object.keys(TYPES)].map(k => `<button class="b" data-k="${k}">${k === 'all' ? 'All' : SHORT[k]}</button>`).join('')}</div>${boxes()}${pinnedStrip(['Document', 'Toolbox'])}${ban}<div id="r"></div><p class="mute">${I.docs.length} documents from nrc.gov, collected ${esc(I.date)}. <a href="#/about">Sources</a></p>`;
   const go = () => { const w = $('#q').value.toLowerCase().split(/\s+/).filter(Boolean); let h = '', g = null;
     for (const k of Object.keys(TYPES)) { if (type !== 'all' && type !== k) continue; const L = I.docs.filter(d => d.type === k && w.every(x => (d.label + ' ' + d.title).toLowerCase().includes(x))); if (!L.length) continue;
       h += `<h2>${TYPES[k]}</h2>${ABOUT[k] ? `<p class="mute">${ABOUT[k]}</p>` : ''}`; g = null; let open = false;
       for (const d of L) { const ser = k === 'NUREG' ? d.label.slice(0, 10) : d.grp || ''; if (ser !== g) { h += (open ? '</ul>' : '') + (ser ? `<h3>${SERIES[ser] || ser}</h3>` : '') + '<ul class="list two">'; g = ser; open = true; }
         h += `<li><a href="#/doc/${d.id}"><span><strong>${esc(k === 'NUREG' ? d.label.replace(/^NUREG-1\d+ /, '') : d.label)}</strong> ${esc(d.title)}${d.st ? `<small class="st">${esc(d.st)}</small>` : ''}</span>${nw.has(d.id) ? '<span class="new">Newer version</span>' : `<span>${esc(d.date || '')}</span>`}</a></li>`; }
       h += '</ul>'; }
-    $('#r').innerHTML = h || '<p>No document matches.</p>'; document.querySelectorAll('.seg button').forEach(b => { b.classList.toggle('on', b.dataset.k === type); b.setAttribute('aria-pressed', b.dataset.k === type); }); };
+    $('#r').innerHTML = h || '<p>No document matches.</p>'; document.querySelectorAll('.seg button').forEach(b => { b.classList.toggle('on', b.dataset.k === type); b.setAttribute('aria-pressed', b.dataset.k === type); }); $('.seg button.on')?.scrollIntoView({ inline: 'nearest', block: 'nearest' }); };
   $('#q').oninput = go; $('.seg').onclick = e => { const b = e.target.closest('button'); if (b) { type = b.dataset.k; store.set('dtype', type); go(); } }; go();
 }
 async function toolbox(id) {
@@ -390,7 +393,7 @@ async function transport(id) {
   ${p.ev ? `<ul class="list"><li><a href="#/event/${p.ev}"><span>Who to call, and the reporting criteria</span></a></li></ul>` : ''}<h2>Read the regulation</h2>${dotLinks(p.s)}<p class="mute">Condensed from the regulations, 49 CFR current as of ${esc(I.date)}. The regulation controls.</p>`;
 }
 async function ship(preset) {
-  const tk = route.tok; title('Shipment check', 1); setPage({ u: preset ? '#/ship/' + encodeURIComponent(preset) : '#/ship', t: 'Shipment check', k: 'Transportation', s: '49 CFR package check' }); const [S, N, L] = await Promise.all([json('data/transport.json'), nuc(), json('data/limits.json')]);
+  const tk = route.tok; title('Shipment check', 1); setPage({ u: preset ? '#/ship/' + encodeURIComponent(preset) : '#/ship', t: 'Shipment check', k: 'Calculator', s: '49 CFR package check' }); const [S, N, L] = await Promise.all([json('data/transport.json'), nuc(), json('data/limits.json')]);
   const s = { items: [{ k: 'Cs-137', a: '', u: 'mCi' }], form: 'ns', art: 'no', count: '1', g: '', surf: '', m1: '', ru: 'mrem/h', dom: true, ...store.get('ship', {}) };
   if (!Array.isArray(s.items) || !s.items.length) s.items = [{ k: 'Cs-137', a: '', u: 'mCi' }];
   const plain = t => t.toLowerCase().replace(/[^a-z0-9]+/g, ''), byN = n => S.n.filter(e => e.n === n.n);
@@ -465,14 +468,17 @@ const fIsoComplete = (inp, N, pick) => {
   inp.addEventListener('focus', () => { picked = inp.value; setTimeout(() => { if (document.activeElement === inp) inp.select(); }); });
   inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.defaultPrevented) inp.blur(); });
 };
-function fieldHub() {
-  title('Field calculators', 1); setPage({ u: '#/field', t: 'Field calculators', k: 'Calculator', s: 'Exposure, shielding, wipes and MDA' });
-  main.innerHTML = `<ul class="list ev">${F.FIELD_TOOLS.map(x => `<li><a href="#/field/${x.id}"><strong>${esc(x.t)}</strong><span>${esc(x.w)}</span></a></li>`).join('')}</ul>
-  <h2>More calculators</h2><ul class="list ev"><li><a href="#/decay"><strong>Decay calculator</strong><span>Activity decay, original activity, and ingrowth</span></a></li><li><a href="#/release"><strong>Patient release (10 CFR 35.75)</strong><span>Regulatory Guide 8.39 thresholds, instructions and records</span></a></li></ul>
-  <p class="mute">Calculations use bundled ENSDF / ENDF/B-VIII.1 decay data and NIST SRD 126 narrow-beam attenuation coefficients. Verify critical measurements and compliance decisions against primary sources.</p>`;
+const calcRow = (href, t, w) => `<li><a href="${href}"><span><strong>${esc(t)}</strong><small>${esc(w)}</small></span></a></li>`;
+function calculators() {
+  title('Calculators');
+  main.innerHTML = `${pinnedStrip(['Calculator'])}
+  <h2>Decay &amp; field</h2><ul class="list ev">${calcRow('#/decay', 'Decay calculator', 'Activity decay, original activity, target time and ingrowth')}${F.FIELD_TOOLS.map(x => calcRow('#/field/' + x.id, x.t, x.w)).join('')}</ul>
+  <h2>Medical</h2><ul class="list ev">${calcRow('#/release', 'Patient release (10 CFR 35.75)', 'RG 8.39 thresholds, Appendix B, breastfeeding and records')}${calcRow('#/dose', 'Nuclear medicine dose', 'Effective and organ doses for 184 radiopharmaceuticals')}</ul>
+  <h2>Transportation</h2><ul class="list ev">${calcRow('#/ship', 'Shipment check (49 CFR)', 'Package type, UN number, label, transport index and shipping paper')}</ul>
+  <p class="mute">Calculations use bundled ENSDF / ENDF/B-VIII.1 decay data, NIST SRD 126 narrow-beam attenuation coefficients, RG 8.39 Rev. 1, and 49 CFR. Verify critical measurements and compliance decisions against primary sources.</p>`;
 }
 async function fieldTool(tool, preset) {
-  const meta = F.FIELD_TOOLS.find(x => x.id === tool); if (!meta) return fieldHub();
+  const meta = F.FIELD_TOOLS.find(x => x.id === tool); if (!meta) return calculators();
   const tk = route.tok; title(meta.t, 1); setPage({ u: '#/field/' + tool, t: meta.t, k: 'Calculator', s: meta.w });
 
   if (tool === 'exposure') {
@@ -859,7 +865,7 @@ function savedPage() {
 /* Menu */
 const menu = $('#menu'), mbtn = $('#more');
 const closeMenu = window.closeMenu = () => { if (menu.hidden) return false; menu.hidden = true; mbtn.setAttribute('aria-expanded', 'false'); return true; };   // MainActivity also calls this for the phone's Back button
-menu.innerHTML = `${call(HOC.tel, 'NRC Operations Center<br>')}<ul>${[['#/saved','Bookmarks & recents'],['#/field','Field calculators'],['#/release','Patient release (35.75)'],['#/transport','Transportation'],['#/ship','Shipment check'],['#/dose','Nuclear medicine dose'],['#/events','Event reporting'],['#/event/medical','Medical event criteria'],['#/contacts','NRC phone numbers'],['#/toolbox/ENF','Enforcement Toolbox'],['#/toolbox/ALG','Allegation Toolbox'],...(ENV.isWeb ? [['#/offline','Offline storage']] : []),['#/updates', ENV.hasNet ? 'Check for updates' : 'App & data updates'],['#/about','Sources']].map(([u, t]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul>`;
+menu.innerHTML = `${call(HOC.tel, 'NRC Operations Center<br>')}<div class="mhd">Field reference</div><ul class="mgrp">${[['#/events','Event reporting'],['#/transport','Transportation (49 CFR)'],['#/contacts','NRC phone numbers']].map(([u, t]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul><div class="mhd">App</div><ul class="mgrp">${[...(ENV.isWeb ? [['#/offline','Offline storage']] : []),['#/updates', ENV.hasNet ? 'Check for updates' : 'App & data updates'],['#/about','Sources']].map(([u, t]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul>`;
 mbtn.onclick = () => { if (closeMenu()) return; menu.hidden = false; mbtn.setAttribute('aria-expanded', 'true'); };
 menu.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
 document.addEventListener('pointerdown', e => { if (!menu.hidden && !menu.contains(e.target) && !mbtn.contains(e.target)) closeMenu(); });
@@ -1080,7 +1086,7 @@ const HINT = { all:'Finds every word, in any order. "Add" also finds "adds" and 
 async function* ahead(L, path) { for (let i = 0; i < L.length; i++) { for (const x of L.slice(i, i + 6)) json(path(x)).catch(() => {}); yield [L[i], await json(path(L[i]))]; } }
 // The words of a 10 CFR section. Much quicker than parsing it as a page; tools/test_plain.mjs checks that the result is the same.
 const plain = s => (s.head + ' ' + sectionText(s.html)).replace(/\s+/g, ' ');
-const SEARCH_TOOLS = [...F.FIELD_TOOLS.map(x => ({ t: x.t, w: x.w, u: '#/field/' + x.id })), { t: 'Field calculators', w: 'Exposure rate, shielding, wipe test and MDA', u: '#/field' }, { t: 'Patient release (10 CFR 35.75)', w: 'RG 8.39 release limits, instructions, breastfeeding and records', u: '#/release' }];
+const SEARCH_TOOLS = [{ t: 'Calculators', w: 'Decay, field, medical and transportation calculators', u: '#/calculators' }, { t: 'Decay calculator', w: 'Activity decay, original activity, target time and ingrowth', u: '#/decay' }, ...F.FIELD_TOOLS.map(x => ({ t: x.t, w: x.w, u: '#/field/' + x.id })), { t: 'Patient release (10 CFR 35.75)', w: 'RG 8.39 release limits, instructions, breastfeeding and records', u: '#/release' }, { t: 'Nuclear medicine dose', w: 'Effective and organ doses for 184 radiopharmaceuticals', u: '#/dose' }, { t: 'Shipment check (49 CFR)', w: 'Package type, UN number, label, transport index and shipping paper', u: '#/ship' }];
 async function search(q0 = '') {
   const mode = MATCH[store.get('match', 'all')] ? store.get('match', 'all') : 'all'; title('Search'); main.innerHTML = `<form id="f" class="row"><input id="q" type="search" placeholder="Leak test, 20.1301, survey meter" aria-label="Search regulations and guidance" value="${esc(q0)}"><button class="b u">Search</button></form>
   <label for="in">Search in</label><select id="in">${opts([['all','Everything'],['cfr','10 CFR'],['dot','49 CFR'],...Object.entries(TYPES),...BOXES.map(b => [b.id, b.name])], store.get('in', 'all'))}</select>
@@ -1137,14 +1143,14 @@ const shade = () => document.body.classList.toggle('under', main.scrollTop > 4);
 // Hide the tab bar while the on-screen keyboard is open, so it does not cover the field being typed in.
 const tall = {}; const fit = () => { const vv = window.visualViewport, h = vv && (!vv.scale || vv.scale < 1.05) ? vv.height : innerHeight, w = innerWidth; tall[w] = Math.max(tall[w] || 0, h); document.body.classList.toggle('kb', h < tall[w] - 150); };
 fit(); addEventListener('resize', fit); window.visualViewport?.addEventListener('resize', fit);
-const TOP_TABS = new Set(['decay','isotopes','cfr','dot','docs','events','search']);
+const TOP_TABS = new Set(['calculators','isotopes','cfr','dot','docs','search']);
 async function route() {
   route.tok = Symbol(); const tok = route.tok; closeMenu(); cleanup?.(); cleanup = null; main.onscroll = shade; main.scrollTop = 0; shade();
   const dec = x => { try { return decodeURIComponent(x); } catch { return x; } };
-  const [, a = 'decay', b, c, d, e] = location.hash.split('/').map(dec);
+  const [, a = 'calculators', b, c, d, e] = location.hash.split('/').map(dec);
   setPage(null, TOP_TABS.has(a));
-  const tab = { isotope:'isotopes', about:'docs', updates:'docs', offline:'docs', doc:'docs', toolbox:'docs', event:'events', dose:'decay', field:'decay', release:'decay', dot:'cfr' }[a] || a; main.className = a === 'doc' ? 'doc' : ''; document.querySelectorAll('nav a').forEach(x => { const on = x.hash === '#/' + tab; x.classList.toggle('on', on); if (on) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
-  try { await ({ decay: () => decay(b), field: () => b ? fieldTool(b, c) : fieldHub(), release: () => releasePage(b), saved: () => savedPage(), dose: () => dose(b), isotopes, isotope: () => isotope(b), cfr: () => c ? cfrSec(b, c, d, e) : b ? cfrPart(b) : cfr(), dot: () => c ? cfrSec(b, c, d, e, 49) : b ? cfrPart(b, 49) : cfr(49), transport: () => transport(b), ship: () => ship(b), docs, doc: () => docPage(b, +c), toolbox: () => toolbox(b), search: () => search(b), events, event: () => eventPage(b), contacts, offline: () => offlinePage(), updates: () => updatesPage(), about }[a] || (() => decay()))(); }
+  const tab = { calculators:'calculators', decay:'calculators', field:'calculators', release:'calculators', dose:'calculators', ship:'calculators', isotope:'isotopes', about:'docs', updates:'docs', offline:'docs', doc:'docs', toolbox:'docs', event:'events', dot:'cfr' }[a] || a; main.className = a === 'doc' ? 'doc' : ''; document.querySelectorAll('nav a').forEach(x => { const on = x.hash === '#/' + tab; x.classList.toggle('on', on); if (on) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
+  try { await ({ calculators: () => calculators(), decay: () => decay(b), field: () => b ? fieldTool(b, c) : calculators(), release: () => releasePage(b), saved: () => savedPage(), dose: () => dose(b), isotopes, isotope: () => isotope(b), cfr: () => c ? cfrSec(b, c, d, e) : b ? cfrPart(b) : cfr(), dot: () => c ? cfrSec(b, c, d, e, 49) : b ? cfrPart(b, 49) : cfr(49), transport: () => transport(b), ship: () => ship(b), docs, doc: () => docPage(b, +c), toolbox: () => toolbox(b), search: () => search(b), events, event: () => eventPage(b), contacts, offline: () => offlinePage(), updates: () => updatesPage(), about }[a] || (() => calculators()))(); }
   catch (e) {
     if (tok === route.tok) {
       if (ENV.isWeb && (!navigator.onLine || /failed to fetch|load failed|networkerror|missing file|could not load|importing a module|dynamically imported/i.test(e.message))) {
@@ -1156,4 +1162,4 @@ async function route() {
     console.error(e);
   }
 }
-$('#back').onclick = () => { if (history.length > 1) history.back(); else location.hash = '#/decay'; }; addEventListener('hashchange', route); route();
+$('#back').onclick = () => { if (history.length > 1) history.back(); else location.hash = '#/calculators'; }; addEventListener('hashchange', route); route();
