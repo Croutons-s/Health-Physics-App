@@ -1,0 +1,83 @@
+name: Deploy Web App (GitHub Pages)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run syntax checks and offline tests
+        run: |
+          set -euo pipefail
+          for f in www/*.js; do node --check "$f"; done
+          for f in \
+            tools/test_decay.mjs \
+            tools/test_dose.mjs \
+            tools/test_events.mjs \
+            tools/test_limits.mjs \
+            tools/test_match.mjs \
+            tools/test_ship.mjs \
+            tools/test_toolbox.mjs \
+            tools/test_transport.mjs \
+            tools/test_field.mjs \
+            tools/test_release.mjs \
+            tools/test_saved.mjs \
+            tools/test_offline.mjs; do
+            echo "=== $f ==="
+            node "$f" www/data
+          done
+
+      - name: Stage site artifact
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          cp -r www _site
+          touch _site/.nojekyll
+          node tools/pwa_manifest.mjs _site
+          node tools/pwa_manifest.mjs --check _site
+          SIZE_MB="$(du -sm _site | awk '{print $1}')"
+          echo "Site size: ${SIZE_MB} MB"
+          if [ "$SIZE_MB" -ge 900 ]; then
+            echo "::error::Site size (${SIZE_MB} MB) is too close to the 1 GB GitHub Pages limit."
+            exit 1
+          fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

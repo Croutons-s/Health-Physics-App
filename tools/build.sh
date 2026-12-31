@@ -10,7 +10,7 @@ ESB="${ESBUILD:-$HOME/esb/node_modules/.bin/esbuild}"
 B=$(mktemp -d)
 # Compile the scripts down so phones with an older WebView can run them (needs: npm i esbuild in ~/esb, or ESBUILD=/path/to/esbuild)
 cp -r ../www "$B/www"
-for f in app.js decay.js check.js match.js suggest.js events.js toolbox.js dose.js ship.js transport.js field.js release.js saved.js lib/pdf.min.mjs lib/pdf.worker.min.mjs; do "$ESB" "../www/$f" --target=chrome83 --minify --legal-comments=inline --log-level=error --outfile="$B/www/$f"; done
+for f in app.js decay.js check.js match.js suggest.js events.js toolbox.js dose.js ship.js transport.js field.js release.js saved.js offline.js lib/pdf.min.mjs lib/pdf.worker.min.mjs; do "$ESB" "../www/$f" --target=chrome83 --minify --legal-comments=inline --log-level=error --outfile="$B/www/$f"; done
 [ -n "$3" ] && cp -r "$B/www" "$3"
 "$BT/aapt2" compile --dir res -o "$B/res.zip"
 "$BT/aapt2" link -I "$J" --manifest AndroidManifest.xml -A "$B/www" -0 png -o "$B/u.apk" "$B/res.zip"
