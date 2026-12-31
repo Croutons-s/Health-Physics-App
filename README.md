@@ -224,7 +224,7 @@ There are two kinds of update:
 - **New versions of the app** come from this page (on Android, through Obtainium or by hand). On iPhone and iPad, the web app checks for new versions in the background when opened with service and offers a reload banner when ready; open **Offline storage** afterward to download any changed regulations or PDFs.
 - **New versions of the source documents** are flagged inside the Android app. When you open it with service, it checks nrc.gov and ecfr.gov about once a week and marks anything that has changed. It links to the new version but doesn't replace the copy on your phone.
 
-To check right away or turn off the weekly check on Android, open **10 CFR** or **Documents** and tap the update line near the top.
+To check right away or turn off the weekly check on Android, open **Regulations** or **Documents** and tap the update line near the top.
 
 These checks are the only time the app uses the network (along with downloading offline packs in the web app). It has no accounts, ads or tracking.
 
